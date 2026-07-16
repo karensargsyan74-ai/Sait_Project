@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class types — Lesson 13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .topbar{padding:12px 18px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=AM" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=AM">Դասեր և առաջադրանքներ</a>
+      <a class="menu-item soon" href="#" title="Շուտով">Թեստեր</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM" class="active">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Մոդուլ 1: Java Programming Language</h1>
+      <h2>Դասերի տիպերը Java-ում<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Class types</span></h2>
+
+<h3>13.1. Ակնարկ. Java-ում ինչ դասերի տիպեր կան</h3>
+<p>Մինչ այժմ մենք հիմնականում աշխատել ենք սովորական դասերի հետ։ Բայց Java-ն տրամադրում է մի քանի մասնագիտացված դասերի տիպեր, որոնցից յուրաքանչյուրը լուծում է իր կոնկրետ խնդիրը.</p>
+<table>
+<thead>
+<tr>
+<th>Տիպ</th>
+<th>Հիմնական նշանակություն</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Սովորական դաս</td>
+<td>Ընդհանուր նշանակության, վիճակով և վարքագծով</td>
+</tr>
+<tr>
+<td>Ինտերֆեյս (<code>interface</code>)</td>
+<td>Վարքագծի պայմանագիր առանց վիճակի</td>
+</tr>
+<tr>
+<td>Ներդրված/ներքին դաս</td>
+<td>Տրամաբանական խմբավորում, կապված արտաքին դասի հետ</td>
+</tr>
+<tr>
+<td><code>enum</code></td>
+<td>Անվանված հաստատունների ֆիքսված հավաքածու</td>
+</tr>
+<tr>
+<td><code>record</code></td>
+<td>Անփոփոխ տվյալների կոնտեյներ (Java 16+)</td>
+</tr>
+<tr>
+<td><code>sealed</code>-դաս/ինտերֆեյս</td>
+<td>Սահմանափակ, հստակ թվարկված ժառանգորդների հիերարխիա (Java 17+)</td>
+</tr>
+</tbody>
+</table>
+<p>Մանրամասն դիտարկենք յուրաքանչյուր տիպ։</p>
+<hr />
+<h3>13.2. Ինտերֆեյսներ (interface)</h3>
+<p><strong>Ինտերֆեյսը</strong> պայմանագիր է, որը նկարագրում է, <strong>ինչ</strong> պետք է կարողանա անել դասը, բայց ոչ <strong>ինչպես</strong> հենց (հիմնական դեպքում)։ Ինտերֆեյսն իրականացնող դասը պարտավոր է տրամադրել դրա բոլոր մեթոդների իրականացումը։</p>
+<pre><code class="language-java">interface Drawable {
+    void draw(); // աբստրակտ մեթոդ, առանց մարմնի (անուղղակիորեն public abstract)
+}
+
+class Circle implements Drawable {
+    @Override
+    public void draw() {
+        System.out.println(&quot;Նկարում ենք շրջան&quot;);
+    }
+}
+</code></pre>
+<p><strong>Ինտերֆեյսների հիմնական առանձնահատկությունները.</strong></p>
+<ul>
+<li>Ինտերֆեյսի բոլոր դաշտերն անուղղակիորեն <code>public static final</code> են (այսինքն՝ հաստատուններ)։</li>
+<li>Բոլոր սովորական մեթոդներն անուղղակիորեն <code>public abstract</code> են (Java 8-ից առաջ)։</li>
+<li>Դասը կարող է միաժամանակ իրականացնել (<code>implements</code>) <strong>մի քանի</strong> ինտերֆեյս — սա Java-ի եղանակն է դասերի բազմակի ժառանգման բացակայությունը շրջանցելու համար (թեման քննարկվել է ՕԿԾ-ում).</li>
+</ul>
+<pre><code class="language-java">interface Flyable { void fly(); }
+interface Swimmable { void swim(); }
+
+class Duck implements Flyable, Swimmable {
+    public void fly() { System.out.println(&quot;Բադը թռչում է&quot;); }
+    public void swim() { System.out.println(&quot;Բադը լողում է&quot;); }
+}
+</code></pre>
+<p><strong>Ինտերֆեյսի լռելյայն (<code>default</code>) և ստատիկ մեթոդներ (Java 8+).</strong></p>
+<pre><code class="language-java">interface Greeter {
+    void greet(String name); // աբստրակտ մեթոդ
+
+    default void greetLoudly(String name) { // default-մեթոդ — ունի մարմին!
+        greet(name.toUpperCase() + &quot;!!!&quot;);
+    }
+
+    static Greeter simple() { // ինտերֆեյսի ստատիկ մեթոդ
+        return name -&gt; System.out.println(&quot;Բարև, &quot; + name);
+    }
+}
+</code></pre>
+<p><code>default</code>-մեթոդները թույլ են տալիս ինտերֆեյսին ավելացնել նոր ֆունկցիոնալություն՝ առանց կոտրելու արդեն գոյություն ունեցող, այս ինտերֆեյսն իրականացնող դասերը (առանց <code>default</code>-ի, ինտերֆեյսում նոր մեթոդի ավելացումը կստիպեր վերագրել բոլոր իրականացնող դասերը)։</p>
+<hr />
+<h3>13.3. Ներդրված և ներքին դասեր</h3>
+<p>Java-ն տարբերակում է այլ դասի ներսում հայտարարված <strong>չորս</strong> տեսակի դասեր.</p>
+<p><strong>1. Ստատիկ ներդրված դաս (static nested class)</strong> — արդեն դիտարկել ենք մոդիֆիկատորներին նվիրված թեմայում.</p>
+<pre><code class="language-java">class Outer {
+    static class StaticNested { ... }
+}
+</code></pre>
+<p><strong>2. Ներքին դաս (inner class, առանց <code>static</code>)</strong> — ունի անուղղակի հղում արտաքին դասի օբյեկտին, ուստի չի կարող գոյություն ունենալ առանց դրա.</p>
+<pre><code class="language-java">class Outer {
+    private int value = 10;
+
+    class Inner {
+        void show() {
+            System.out.println(value); // ունի մուտք արտաքին օբյեկտի դաշտերին
+        }
+    }
+}
+
+Outer outer = new Outer();
+Outer.Inner inner = outer.new Inner(); // ստեղծումը պահանջում է Outer-ի օբյեկտ!
+</code></pre>
+<p><strong>3. Լոկալ դաս (local class)</strong> — հայտարարված ուղղակիորեն մեթոդի ներսում, տեսանելի է միայն դրա ներսում.</p>
+<pre><code class="language-java">void method() {
+    class LocalHelper { // տեսանելի է միայն այս մեթոդի ներսում
+        void help() { System.out.println(&quot;Օգնում եմ&quot;); }
+    }
+    new LocalHelper().help();
+}
+</code></pre>
+<p><strong>4. Անանուն դաս (anonymous class)</strong> — անուն չունեցող դաս, հայտարարվող և անմիջապես ինստանցավորվող մեկ արտահայտության մեջ, հաճախ ինտերֆեյսի միանվագ իրականացման համար.</p>
+<pre><code class="language-java">Drawable circle = new Drawable() { // Drawable ինտերֆեյսի անանուն իրականացում
+    @Override
+    public void draw() {
+        System.out.println(&quot;Անանուն շրջան&quot;);
+    }
+};
+</code></pre>
+<p>Lambda-արտահայտությունների հայտնվելով (Java 8+), պարզ ֆունկցիոնալ ինտերֆեյսների համար անանուն դասերը աստիճանաբար զիջում են ավելի կոմպակտ lambda-շարահյուսությանը, բայց մնում են օգտակար, երբ անհրաժեշտ է իրականացնել մի քանի մեթոդով ինտերֆեյս կամ պահել լրացուցիչ վիճակ։</p>
+<hr />
+<h3>13.4. enum — թվարկումներ</h3>
+<p><strong><code>enum</code></strong>-ը նկարագրում է անվանված հաստատունների ֆիքսված, նախապես հայտնի հավաքածու.</p>
+<pre><code class="language-java">enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+</code></pre>
+<pre><code class="language-java">Day today = Day.MONDAY;
+
+switch (today) {
+    case MONDAY -&gt; System.out.println(&quot;Երկուշաբթի&quot;);
+    case FRIDAY -&gt; System.out.println(&quot;Ուրբաթ!&quot;);
+    default -&gt; System.out.println(&quot;Սովորական օր&quot;);
+}
+</code></pre>
+<p><strong>Java-ում <code>enum</code>-ը լիարժեք դաս է</strong>, ոչ պարզապես ամբողջ թվերի հավաքածու (ինչպես որոշ լեզուներում)։ Այն կարող է ունենալ դաշտեր, կոնստրուկտորներ և մեթոդներ.</p>
+<pre><code class="language-java">enum Planet {
+    MERCURY(3.3e23, 2.4e6),
+    VENUS(4.9e24, 6.1e6),
+    EARTH(5.9e24, 6.4e6);
+
+    private final double mass;   // կիլոգրամ
+    private final double radius; // մետր
+
+    Planet(double mass, double radius) { // enum-ի կոնստրուկտոր — միշտ private է (անուղղակիորեն)
+        this.mass = mass;
+        this.radius = radius;
+    }
+
+    double surfaceGravity() {
+        final double G = 6.67300E-11;
+        return G * mass / (radius * radius);
+    }
+}
+</code></pre>
+<pre><code class="language-java">System.out.println(Planet.EARTH.surfaceGravity()); // հաշվարկված արժեք Երկրի համար
+</code></pre>
+<p><strong><code>enum</code>-ի օգտակար ներկառուցված մեթոդները.</strong></p>
+<pre><code class="language-java">Day.MONDAY.name();     // &quot;MONDAY&quot; — հաստատունի տողային ներկայացում
+Day.MONDAY.ordinal();  // 0 — հաստատունի հերթական համարը (ինդեքսը) հայտարարման մեջ
+Day.values();           // թվարկման բոլոր հաստատունների զանգված
+Day.valueOf(&quot;FRIDAY&quot;);  // Day.FRIDAY — հաստատունի ստացում տողային անունով
+</code></pre>
+<hr />
+<h3>13.5. record — անփոփոխ տվյալների կոնտեյներներ (Java 16+)</h3>
+<p><strong><code>record</code></strong>-ը հատուկ, կոմպակտ ձև է դասի հայտարարման համար, նախատեսված անփոփոխ տվյալներ պահելու համար (թեման համառոտ հիշատակվել է մոդիֆիկատորներին նվիրված նախորդ թեմայում).</p>
+<pre><code class="language-java">public record Point(int x, int y) {}
+</code></pre>
+<p>Այս մեկ տողն ավտոմատ գեներացնում է.</p>
+<ul>
+<li><code>private final</code> դաշտեր <code>x</code> և <code>y</code>։</li>
+<li>Հրապարակային կոնստրուկտոր, որն ընդունում է երկու արժեքն էլ։</li>
+<li>Մուտքի մեթոդներ <code>x()</code> և <code>y()</code> (ուշադրություն դարձրեք. <strong>ոչ</strong> <code>getX()</code>/<code>getY()</code>, այլ պարզապես <code>x()</code>/<code>y()</code>)։</li>
+<li>Վերասահմանված <code>equals()</code>, <code>hashCode()</code> (որոնք համեմատում են բոլոր դաշտերի պարունակությունը)։</li>
+<li>Վերասահմանված <code>toString()</code> (<code>Point[x=1, y=2]</code> ձևաչափով)։</li>
+</ul>
+<pre><code class="language-java">Point p1 = new Point(3, 4);
+System.out.println(p1.x());        // 3
+System.out.println(p1);            // Point[x=3, y=4]
+
+Point p2 = new Point(3, 4);
+System.out.println(p1.equals(p2)); // true — համեմատում պարունակությամբ, «տուփից» դուրս
+</code></pre>
+<p><strong>Կոմպակտ կոնստրուկտորը</strong> թույլ է տալիս ավելացնել վավերացում առանց պարամետրերի կրկնակի թվարկման.</p>
+<pre><code class="language-java">public record Point(int x, int y) {
+    public Point { // կոմպակտ կոնստրուկտոր — առանց պարամետրերի ցանկի փակագծերում!
+        if (x &lt; 0 || y &lt; 0) {
+            throw new IllegalArgumentException(&quot;Կոորդինատները չեն կարող լինել բացասական&quot;);
+        }
+    }
+}
+</code></pre>
+<p><strong>Կարևոր սահմանափակում.</strong> record-ի բոլոր դաշտերն անուղղակիորեն <code>final</code> են, լրացուցիչ օբյեկտի դաշտեր (չնշված վերնագրում) ավելացնել հնարավոր չէ — record-ը հատուկ նախագծված է տվյալների պարզ, ամբողջովին անփոփոխ կրիչների համար։</p>
+<hr />
+<h3>13.6. sealed-դասեր և ինտերֆեյսներ (Java 17+)</h3>
+<p><strong><code>sealed</code></strong>-ը սահմանափակում է, թե հենց որ դասերն ունեն տվյալ դասից ժառանգելու կամ տվյալ ինտերֆեյսն իրականացնելու իրավունք — ի տարբերություն սովորական ժառանգման, որտեղ ցանկացած ոք կարող է ժառանգել հրապարակային ոչ-final դասից.</p>
+<pre><code class="language-java">public sealed interface Shape permits Circle, Square, Triangle {}
+
+public final class Circle implements Shape {
+    double radius;
+}
+
+public final class Square implements Shape {
+    double side;
+}
+
+public final class Triangle implements Shape {
+    double base, height;
+}
+</code></pre>
+<p><code>permits</code>-ում թվարկված յուրաքանչյուր դաս պարտավոր է հայտարարվել երեք եղանակներից մեկով. <code>final</code> (հնարավոր չէ հետագայում ժառանգել), <code>sealed</code> (շարունակում է սահմանափակել իր ժառանգորդներին) կամ <code>non-sealed</code> (հանում է սահմանափակումը, թույլատրելով ազատ ժառանգում հետագայում)։</p>
+<p><strong>Հիմնական գործնական առավելությունը</strong> — կոմպիլյատորը կարողանում է ստուգել <code>switch</code>-արտահայտության մեջ բոլոր տարբերակների մշակման <strong>սպառիչությունը (exhaustiveness)</strong>, ինչի մասին արդեն խոսել ենք Statements թեմայում.</p>
+<pre><code class="language-java">double getArea(Shape shape) {
+    return switch (shape) {
+        case Circle c -&gt; Math.PI * c.radius * c.radius;
+        case Square s -&gt; s.side * s.side;
+        case Triangle t -&gt; 0.5 * t.base * t.height;
+        // default ՊԵՏՔ ՉԷ — կոմպիլյատորը գիտի Shape-ի բոլոր հնարավոր տարբերակները
+    };
+}
+</code></pre>
+<p>Եթե հետագայում ավելացվի նոր դաս, որն իրականացնում է <code>Shape</code>, կոմպիլյատորը <strong>կստիպի</strong> թարմացնել permits-ցանկը և բոլոր առնչվող <code>switch</code>-կառուցվածքները — «մոռացել ենք մշակել նոր դեպքը» տիպային սխալն արդեն կոմպիլյացիայի փուլում անհնար է դառնում։</p>
+<hr />
+<h3>13.7. Խորացված մակարդակ. Middle/Senior ծրագրավորողների համար</h3>
+<p><strong>1. Ֆունկցիոնալ ինտերֆեյսներ և <code>@FunctionalInterface</code> անոտացիա</strong></p>
+<p><strong>Ֆունկցիոնալ ինտերֆեյսը</strong> ինտերֆեյս է, որը պարունակում է ուղիղ <strong>մեկ</strong> աբստրակտ մեթոդ (կարող է ունենալ ցանկացած քանակությամբ <code>default</code>/<code>static</code> մեթոդներ)։ Հենց այդպիսի ինտերֆեյսներն են, որ կարելի է իրականացնել lambda-արտահայտությունների միջոցով.</p>
+<pre><code class="language-java">@FunctionalInterface // ոչ պարտադիր, բայց օգտակար անոտացիա
+interface Calculator {
+    int calculate(int a, int b); // միակ աբստրակտ մեթոդը
+}
+
+Calculator sum = (a, b) -&gt; a + b; // lambda անանուն դասի փոխարեն
+</code></pre>
+<p><code>@FunctionalInterface</code>-ը կոմպիլյացիայի համար պարտադիր չէ, բայց ստիպում է կոմպիլյատորին ստուգել, որ ինտերֆեյսում իսկապես ուղիղ մեկ աբստրակտ մեթոդ կա — պաշտպանություն երկրորդ աբստրակտ մեթոդի պատահական ավելացումից, ինչը կկոտրեր lambda-ների հետ համատեղելիությունը։</p>
+<p><strong>2. Diamond problem և ինտերֆեյսների default-մեթոդներ — ինչպես է Java-ն ստիպում հստակորեն լուծել հակասությունը</strong></p>
+<p>Եթե դասն իրականացնում է երկու ինտերֆեյս <strong>նույնական</strong> <code>default</code>-մեթոդով, կոմպիլյատորն <strong>ինքնաբերաբար չի ընտրում</strong>, թե որն օգտագործել — սա ստիպում է ծրագրավորողին հստակորեն լուծել հակասությունը.</p>
+<pre><code class="language-java">interface A { default void hello() { System.out.println(&quot;A&quot;); } }
+interface B { default void hello() { System.out.println(&quot;B&quot;); } }
+
+class C implements A, B {
+    // ԿՈՄՊԻԼՅԱՑԻԱՅԻ ՍԽԱԼ առանց վերասահմանման. &quot;class C inherits unrelated defaults for hello() from A and B&quot;
+    @Override
+    public void hello() {
+        A.super.hello(); // կոնկրետ իրականացման հստակ ընտրություն ԻնտերֆեյսիԱնուն.super.մեթոդ()-ի միջոցով
+    }
+}
+</code></pre>
+<p>Սա Java-ի սկզբունքային ճարտարապետական որոշում է — ի տարբերություն C++-ում բազմակի ժառանգման հակասությունների անուղղակի լուծման, այստեղ հակասությունն ամեն ժամանակ հայտնաբերվում է կոմպիլյացիայի փուլում և պահանջում ծրագրավորողի հստակ որոշում։</p>
+<p><strong>3. <code>enum</code>-ը որպես Singleton օրինաչափության իրականացման ամենահուսալի եղանակ</strong></p>
+<p>Ջոշուա Բլոխն «Effective Java»-ում խորհուրդ է տալիս Singleton-ն իրականացնել <code>enum</code>-ի միջոցով՝ մեկ հաստատունով — սա միակ եղանակն է, երաշխավորված պաշտպանված ռեֆլեքսիայի կամ դեսերիալիզացիայի միջոցով կրկնակի օրինակ ստեղծելուց, ինչին դժվար է հասնել այլ եղանակներով.</p>
+<pre><code class="language-java">public enum Singleton {
+    INSTANCE;
+
+    public void doSomething() { ... }
+}
+
+Singleton.INSTANCE.doSomething(); // մուտքի միակ կետը
+</code></pre>
+<p>JVM-ը երաշխավորում է, որ <code>enum</code>-ի հաստատունները ստեղծվում են ուղիղ մեկ անգամ, և այս երաշխիքը տարածվում է նույնիսկ սերիալիզացիայի վրա (<code>enum</code>-ի ստանդարտ սերիալիզացիայի մեխանիզմը դեսերիալիզացիայի ժամանակ նոր օրինակներ չի ստեղծում) և ռեֆլեքսիայից պաշտպանության վրա (<code>enum</code>-ի կոնստրուկտորը ռեֆլեքսիայի միջոցով կանչելու փորձը նետում է ընդհատում)։</p>
+<p><strong>4. <code>EnumMap</code> և <code>EnumSet</code> — մասնագիտացված, արդյունավետ կոլեկցիաներ enum-ի համար</strong></p>
+<p>Enum-բանալիներով սովորական <code>HashMap</code>/<code>HashSet</code>-ի փոխարեն, Java-ն տրամադրում է մասնագիտացված <code>EnumMap</code>/<code>EnumSet</code>, ներքուստ իրականացված որպես զանգված (ինդեքսավորված հաստատունի <code>ordinal()</code>-ով) — սա տալիս է զգալիորեն ավելի բարձր արտադրողականություն և ավելի քիչ հիշողության սպառում, համեմատած հեշ-հիմքով կոլեկցիաների հետ.</p>
+<pre><code class="language-java">EnumMap&lt;Day, String&gt; schedule = new EnumMap&lt;&gt;(Day.class);
+schedule.put(Day.MONDAY, &quot;Հանդիպում ժամը 10:00&quot;);
+</code></pre>
+<p><strong>5. record-ի դեկոնստրուկցիա pattern matching-ում (Java 21+)</strong></p>
+<p>Record-պատերնները թույլ են տալիս ոչ միայն ստուգել տիպը, այլև անմիջապես «քանդել» record-ի դաշտերը ուղիղ <code>switch</code>-ի կամ <code>instanceof</code>-ի պայմանում.</p>
+<pre><code class="language-java">record Point(int x, int y) {}
+
+static String describe(Object obj) {
+    return switch (obj) {
+        case Point(int x, int y) when x == y -&gt; &quot;Կետ անկյունագծի վրա. (&quot; + x + &quot;, &quot; + y + &quot;)&quot;;
+        case Point(int x, int y) -&gt; &quot;Կետ. (&quot; + x + &quot;, &quot; + y + &quot;)&quot;;
+        default -&gt; &quot;Ոչ կետ&quot;;
+    };
+}
+</code></pre>
+<p>Սա զգալիորեն կրճատում է ձևանմուշային կոդը, որը նախկինում պահանջում էր <code>.x()</code>-ի և <code>.y()</code>-ի առանձին կանչեր տիպի ստուգումից հետո։</p>
+<p><strong>6. Ինչու է record-ը JavaBean-համատեղելի framework-ների համար հարմար չէ առանց հարմարեցման</strong></p>
+<p>Շատ ամուր հաստատված Java-framework-ներ (որոշ ORM-ներ, սերիալիզացիայի գրադարաններ) պատմականորեն ակնկալում են դասական <strong>JavaBean</strong>-պայմանագիր՝ <code>getX()</code>/<code>setX()</code>, ոչ թե <code>x()</code>՝ ընդհանրապես առանց սեթերների։ Record-ը, լինելով անփոփոխ և օգտագործելով մուտքի մեթոդներ առանց <code>get</code> նախածանցի, «տուփից» չի համապատասխանում այս պայմանագրին — այդպիսի գրադարանների հետ ինտեգրման ժամանակ երբեմն պահանջվում է լրացուցիչ կարգավորում (հատուկ (դե)սերիալիզատորներ, հատուկ անոտացիաներ), կամ record-ի նատիվ աջակցություն ավելացրած ավելի նոր տարբերակների գրադարանների օգտագործում։</p>
+<hr />
+<h3>13.8. Այս թեմայի հիմնական տերմինները</h3>
+<table>
+<thead>
+<tr>
+<th>Տերմին</th>
+<th>Նշանակություն</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ինտերֆեյս</td>
+<td>Վարքագծի պայմանագիր; դասը կարող է իրականացնել մի քանի ինտերֆեյս</td>
+</tr>
+<tr>
+<td><code>default</code>-մեթոդ</td>
+<td>Ինտերֆեյսի մեթոդ «լռելյայն» իրականացմամբ (Java 8+)</td>
+</tr>
+<tr>
+<td>Անանուն դաս</td>
+<td>Անուն չունեցող դաս, հայտարարվող և ստեղծվող մեկ արտահայտության մեջ</td>
+</tr>
+<tr>
+<td><code>enum</code></td>
+<td>Լիարժեք դաս, որը նկարագրում է անվանված հաստատունների ֆիքսված հավաքածու</td>
+</tr>
+<tr>
+<td><code>record</code></td>
+<td>Կոմպակտ անփոփոխ դաս-կոնտեյներ տվյալների համար (Java 16+)</td>
+</tr>
+<tr>
+<td><code>sealed</code></td>
+<td>Ժառանգման թույլատրված դասերի ցանկի սահմանափակում (Java 17+)</td>
+</tr>
+<tr>
+<td>Ֆունկցիոնալ ինտերֆեյս</td>
+<td>Ինտերֆեյս ուղիղ մեկ աբստրակտ մեթոդով, համատեղելի lambda-ների հետ</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>13.9. Համառոտ ամփոփում</h3>
+<ul>
+<li>Ինտերֆեյսները նկարագրում են վարքագծի պայմանագիր; դասը կարող է իրականացնել մի քանի ինտերֆեյս, ինչը մասամբ փոխհատուցում է դասերի բազմակի ժառանգման բացակայությունը։</li>
+<li>Ինտերֆեյսների <code>default</code>-մեթոդները (Java 8+) թույլ են տալիս ավելացնել նոր ֆունկցիոնալություն՝ չկոտրելով համատեղելիությունը գոյություն ունեցող իրականացումների հետ։</li>
+<li>Java-ն տարբերակում է ստատիկ ներդրված, ներքին, լոկալ և անանուն դասեր — յուրաքանչյուրն իր մուտքի և ստեղծման կանոններով։</li>
+<li><code>enum</code>-ը լիարժեք դաս է հաստատունների ֆիքսված հավաքածուով, կարող է ունենալ դաշտեր, կոնստրուկտորներ և մեթոդներ։</li>
+<li><code>record</code>-ն ավտոմատ գեներացնում է կոնստրուկտոր, մուտքի մեթոդներ, <code>equals()</code>/<code>hashCode()</code>/<code>toString()</code> անփոփոխ տվյալների համար։</li>
+<li><code>sealed</code>-ը սահմանափակում է ժառանգորդների հիերարխիան, թույլ տալով կոմպիլյատորին երաշխավորել <code>switch</code>-ում մշակման սպառիչությունը։</li>
+<li>Խորացված մակարդակում. ֆունկցիոնալ ինտերֆեյսներն ու <code>@FunctionalInterface</code>-ը lambda-արտահայտությունների հիմքում են; ինտերֆեյսների բազմակի իրականացման ժամանակ default-մեթոդների հակասությունը Java-ն ստիպում է հստակորեն լուծել; <code>enum</code>-ը Singleton-ի ամենահուսալի իրականացումն է; <code>EnumMap</code>/<code>EnumSet</code>-ը enum-բանալիների համար ավելի արդյունավետ է սովորական հեշ-կոլեկցիաներից; record-պատերնները (Java 21+) թույլ են տալիս դեկոնստրուկցնել record-ը ուղիղ <code>switch</code>-ում։</li>
+</ul>
+      <div class="next-topic">
+        <em>Հաջորդ թեմա՝</em> </em><em>Exceptions</em><em> — կքննարկենք ընդհատումների մշակումը. try-catch-finally, checked/unchecked ընդհատումներ, try-with-resources և սեփական ընդհատումների ստեղծում։
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

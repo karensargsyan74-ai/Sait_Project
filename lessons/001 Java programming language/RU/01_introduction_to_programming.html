@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Programming — Lesson 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU" class="active">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Модуль 1: Java Programming Language</h1>
+      <h2>Введение в программирование<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Introduction to Programming</span></h2>
+
+<h3>1.1. Что такое программирование</h3>
+<p><strong>Программирование</strong> — это процесс создания инструкций (программ), которые компьютер может выполнить для решения конкретной задачи. Программа — это последовательность команд, записанных на языке, понятном компьютеру (точнее — понятном компилятору или интерпретатору, которые переводят эти команды в машинный код).</p>
+<p>Компьютер сам по себе не «умеет думать» — он лишь выполняет то, что ему точно и однозначно указали. Поэтому ключевой навык программиста — это умение раскладывать сложную задачу на простые, чёткие шаги, которые не допускают двойного толкования.</p>
+<p><strong>Пример из жизни.</strong> Представим, что нужно объяснить роботу, как заварить чай:</p>
+<ol>
+<li>Взять чайник.</li>
+<li>Налить в него воду.</li>
+<li>Включить чайник и подождать, пока вода закипит.</li>
+<li>Взять чашку и положить в неё пакетик чая.</li>
+<li>Залить кипятком.</li>
+<li>Подождать 3 минуты.</li>
+<li>Вынуть пакетик.</li>
+</ol>
+<p>Это и есть <strong>алгоритм</strong> — точная последовательность действий для достижения результата. Программа — это записанный на языке программирования алгоритм.</p>
+<hr />
+<h3>1.2. Алгоритмы: свойства и способы записи</h3>
+<p>Хороший алгоритм обладает следующими свойствами:</p>
+<ul>
+<li><strong>Дискретность</strong> — алгоритм состоит из отдельных, чётко разделённых шагов.</li>
+<li><strong>Определённость (детерминированность)</strong> — каждый шаг однозначен, не допускает разных трактовок.</li>
+<li><strong>Конечность</strong> — алгоритм должен завершиться за конечное число шагов.</li>
+<li><strong>Массовость</strong> — алгоритм решает не одну конкретную задачу, а целый класс однотипных задач (например, сортировка не одного конкретного списка чисел, а любого списка).</li>
+<li><strong>Результативность</strong> — алгоритм обязательно приводит к результату.</li>
+</ul>
+<p><strong>Способы записи алгоритмов:</strong></p>
+<ol>
+<li><strong>Словесное описание</strong> — как в примере с чаем выше.</li>
+<li><strong>Блок-схема</strong> — графическое представление с помощью стандартных фигур (прямоугольник — действие, ромб — условие, овал — начало/конец).</li>
+<li><strong>Псевдокод</strong> — упрощённая запись, похожая на код, но без строгого синтаксиса конкретного языка.</li>
+<li><strong>Код на языке программирования</strong> — финальная, исполняемая форма.</li>
+</ol>
+<p><strong>Пример псевдокода</strong> для нахождения большего из двух чисел:</p>
+<pre><code>НАЧАЛО
+  ввести a, b
+  ЕСЛИ a &gt; b ТО
+      вывести a
+  ИНАЧЕ
+      вывести b
+  КОНЕЦ ЕСЛИ
+КОНЕЦ
+</code></pre>
+<hr />
+<h3>1.3. Как компьютер выполняет программы</h3>
+<p>Компьютер понимает только <strong>машинный код</strong> — последовательности нулей и единиц. Однако писать программы напрямую в машинном коде крайне неудобно и медленно, поэтому были созданы <strong>языки программирования высокого уровня</strong> (Java, Python, C++, C# и др.), которые ближе к человеческому языку и логике.</p>
+<p>Чтобы превратить код, написанный человеком, в машинный код, используются специальные программы-переводчики:</p>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Как работает</th>
+<th>Примеры языков</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Компилятор</strong></td>
+<td>Переводит весь исходный код в машинный код (или байт-код) заранее, до запуска программы. Создаёт исполняемый файл.</td>
+<td>C, C++, Java (частично)</td>
+</tr>
+<tr>
+<td><strong>Интерпретатор</strong></td>
+<td>Построчно читает и сразу выполняет код во время запуска, без создания отдельного исполняемого файла.</td>
+<td>Python, JavaScript</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Java занимает промежуточное положение</strong> — это гибридный подход:</p>
+<ol>
+<li>Исходный код (<code>.java</code>) компилируется специальной программой <strong>javac</strong> в промежуточный <strong>байт-код</strong> (<code>.class</code>).</li>
+<li>Байт-код выполняется виртуальной машиной Java — <strong>JVM (Java Virtual Machine)</strong> — которая интерпретирует его или дополнительно компилирует «на лету» (JIT — Just-In-Time компиляция) в машинный код конкретного процессора.</li>
+</ol>
+<p>Такой подход даёт Java главное преимущество — <strong>платформонезависимость</strong>, выраженную девизом:</p>
+<blockquote>
+<p><strong>«Write Once, Run Anywhere» (WORA)</strong> — «Написано один раз — работает везде».</p>
+</blockquote>
+<p>Один и тот же байт-код может выполняться на Windows, Linux, macOS — на любой системе, где установлена JVM, без необходимости переписывать или перекомпилировать код.</p>
+<hr />
+<h3>1.4. Экосистема Java: JDK, JRE, JVM</h3>
+<p>Начинающие часто путают три похожие аббревиатуры:</p>
+<ul>
+<li><strong>JVM (Java Virtual Machine)</strong> — виртуальная машина, которая непосредственно выполняет байт-код. Это «сердце» платформы Java.</li>
+<li><strong>JRE (Java Runtime Environment)</strong> — среда выполнения. Включает JVM плюс стандартные библиотеки классов, необходимые для запуска уже готовых Java-программ. Если вам нужно только <strong>запускать</strong> Java-приложения — достаточно JRE.</li>
+<li><strong>JDK (Java Development Kit)</strong> — комплект разработчика. Включает в себя JRE плюс инструменты для <strong>написания и компиляции</strong> кода: компилятор <code>javac</code>, отладчик, документацию и т.д. Если вы <strong>пишете</strong> код на Java — вам нужен JDK.</li>
+</ul>
+<p>Схематично:</p>
+<pre><code>JDK
+ └── JRE
+      └── JVM
+</code></pre>
+<hr />
+<h3>1.5. Жизненный цикл простой Java-программы</h3>
+<p>Рассмотрим путь от исходного кода до результата на экране:</p>
+<p><strong>Шаг 1.</strong> Пишем код в файле <code>HelloWorld.java</code>:</p>
+<pre><code class="language-java">public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello, World!&quot;);
+    }
+}
+</code></pre>
+<p><strong>Шаг 2.</strong> Компилируем файл с помощью компилятора <code>javac</code>:</p>
+<pre><code>javac HelloWorld.java
+</code></pre>
+<p>В результате появляется файл <code>HelloWorld.class</code>, содержащий байт-код.</p>
+<p><strong>Шаг 3.</strong> Запускаем программу с помощью команды <code>java</code>, которая передаёт байт-код в JVM для выполнения:</p>
+<pre><code>java HelloWorld
+</code></pre>
+<p><strong>Результат в консоли:</strong></p>
+<pre><code>Hello, World!
+</code></pre>
+<p>Разберём этот код построчно:</p>
+<ul>
+<li><code>public class HelloWorld</code> — объявление класса с именем <code>HelloWorld</code>. В Java весь код обязательно находится внутри класса, а имя класса должно совпадать с именем файла.</li>
+<li><code>public static void main(String[] args)</code> — это специальный метод <code>main</code>, точка входа в программу. Именно с этого метода JVM начинает выполнение.</li>
+<li><code>System.out.println(...)</code> — команда, которая выводит текст в консоль и переводит строку.</li>
+</ul>
+<p>Более подробно структуру класса и метод <code>main</code> мы разберём в следующей теме — <strong>Java Class Structure</strong>.</p>
+<hr />
+<h3>1.6. Почему именно Java</h3>
+<p>Java, созданная компанией Sun Microsystems (сейчас развивается Oracle) в 1995 году, остаётся одним из самых востребованных языков программирования благодаря:</p>
+<ul>
+<li><strong>Платформонезависимости</strong> — код работает на любой ОС с установленной JVM.</li>
+<li><strong>Строгой типизации и объектно-ориентированному подходу</strong> — это дисциплинирует код и снижает количество ошибок.</li>
+<li><strong>Автоматическому управлению памятью</strong> — встроенный сборщик мусора (Garbage Collector) сам освобождает память, которая больше не используется, программисту не нужно делать это вручную (в отличие от C/C++).</li>
+<li><strong>Огромной экосистеме</strong> — тысячи готовых библиотек и фреймворков (Spring, Hibernate и др.) для любых задач: веб-разработка, мобильные приложения (Android), бэкенд крупных систем, big data и т.д.</li>
+<li><strong>Надёжности и безопасности</strong> — Java изначально проектировалась с учётом требований безопасности (что было особенно важно для встраиваемых систем и апплетов в браузере).</li>
+</ul>
+<hr />
+<h3>1.7. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Алгоритм</td>
+<td>Точная конечная последовательность шагов для решения задачи</td>
+</tr>
+<tr>
+<td>Исходный код</td>
+<td>Код программы, написанный человеком на языке программирования</td>
+</tr>
+<tr>
+<td>Компилятор</td>
+<td>Программа, переводящая исходный код в машинный код или байт-код</td>
+</tr>
+<tr>
+<td>Байт-код</td>
+<td>Промежуточный код, понятный JVM, но не привязанный к конкретной ОС</td>
+</tr>
+<tr>
+<td>JVM</td>
+<td>Виртуальная машина, исполняющая байт-код Java</td>
+</tr>
+<tr>
+<td>JRE</td>
+<td>Среда выполнения Java-программ (JVM + библиотеки)</td>
+</tr>
+<tr>
+<td>JDK</td>
+<td>Комплект разработчика (JRE + инструменты компиляции)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>1.8. Краткое резюме</h3>
+<ul>
+<li>Программирование — это перевод человеческой логики решения задачи в набор точных команд для компьютера.</li>
+<li>Основа любой программы — алгоритм, обладающий свойствами дискретности, определённости, конечности и результативности.</li>
+<li>Java использует гибридную модель: компиляция в байт-код + выполнение через JVM, что даёт платформонезависимость.</li>
+<li>JDK нужен для разработки, JRE — для запуска, JVM — исполняет байт-код.</li>
+<li>Простейшая программа на Java состоит из класса и метода <code>main</code>, с которого начинается выполнение.</li>
+</ul>
+      <div class="next-topic">
+        <em>Следующая тема:</em> </em><em>Java Class Structure</em><em> — подробно разберём структуру класса, модификаторы доступа и организацию Java-файла.
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Operators — Lesson 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .topbar{padding:12px 18px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=EN" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=EN">Lessons & Tasks</a>
+      <a class="menu-item soon" href="#" title="Coming soon">Tests</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN" class="active">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Module 1: Java Programming Language</h1>
+      <h2>Java Operators</h2>
+
+<h3>5.1. What Is an Operator</h3>
+<p>An <strong>operator</strong> is a special symbol (or set of symbols) that performs an operation on one, two, or three operands and returns a result. For example, in the expression <code>a + b</code>, the <code>+</code> symbol is the operator, and <code>a</code> and <code>b</code> are the operands.</p>
+<p>Java operators fall into several broad groups:</p>
+<ul>
+<li>Arithmetic</li>
+<li>Assignment operators</li>
+<li>Comparison (relational) operators</li>
+<li>The <code>instanceof</code> operator</li>
+<li>Logical</li>
+<li>Bitwise</li>
+<li>Conditional (ternary)</li>
+</ul>
+<p>Let's look at each group in detail.</p>
+<hr />
+<h3>5.2. Arithmetic Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Name</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Addition</td>
+<td><code>5 + 3</code></td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Subtraction</td>
+<td><code>5 - 3</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplication</td>
+<td><code>5 * 3</code></td>
+<td><code>15</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Division</td>
+<td><code>5 / 3</code></td>
+<td><code>1</code> (for integer types!)</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Modulo (remainder)</td>
+<td><code>5 % 3</code></td>
+<td><code>2</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>An important detail about the <code>/</code> operator:</strong> the operator itself is the same for all numeric types, but the result depends on the types of the operands. If <strong>both</strong> operands are integer types (<code>int</code>, <code>long</code>, <code>byte</code>, <code>short</code>), the result is also an integer, and the fractional part is <strong>discarded</strong> (not rounded). If at least one operand is <code>float</code> or <code>double</code>, division is performed exactly, with a fractional part:</p>
+<pre><code class="language-java">int result1 = 5 / 3;         // 1, not 1.67 — both operands are int
+double result2 = 5 / 3;      // still 1.0! The division already happened as integer division, then got assigned to double
+double result3 = 5.0 / 3;    // 1.6666666666666667 — one operand is double, so division is exact
+float result4 = 5f / 3f;     // 1.6666666 — both operands are float, also exact division
+</code></pre>
+<p><strong>Division by zero:</strong></p>
+<pre><code class="language-java">int x = 5 / 0;       // ArithmeticException: / by zero (a runtime error!)
+double y = 5.0 / 0;  // Infinity (for double, dividing by 0.0 does not throw an exception)
+double z = 0.0 / 0;  // NaN (Not a Number)
+</code></pre>
+<p><strong>The <code>%</code> operator (remainder)</strong> is often used to check whether a number is even, or for cyclic iteration:</p>
+<pre><code class="language-java">if (number % 2 == 0) {
+    System.out.println(&quot;Even number&quot;);
+}
+</code></pre>
+<hr />
+<h3>5.3. Unary Operators</h3>
+<p>Unary operators work with a single operand:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Name</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Unary plus (rarely used in practice)</td>
+<td><code>+5</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Unary minus (sign flip)</td>
+<td><code>-5</code></td>
+</tr>
+<tr>
+<td><code>++</code></td>
+<td>Increment (add 1)</td>
+<td><code>a++</code> or <code>++a</code></td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td>Decrement (subtract 1)</td>
+<td><code>a--</code> or <code>--a</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>Logical NOT</td>
+<td><code>!true</code> → <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The difference between postfix and prefix increment</strong> is a key nuance often asked about in interviews:</p>
+<ul>
+<li><strong>Prefix (<code>++a</code>)</strong> — increments the value first, then returns the already-incremented value.</li>
+<li><strong>Postfix (<code>a++</code>)</strong> — returns the current value first, then increments it.</li>
+</ul>
+<pre><code class="language-java">int a = 5;
+int b = ++a; // a becomes 6 first, then b gets the value 6
+System.out.println(a + &quot; &quot; + b); // 6 6
+
+int c = 5;
+int d = c++; // d gets the current value 5, then c becomes 6
+System.out.println(c + &quot; &quot; + d); // 6 5
+</code></pre>
+<hr />
+<h3>5.4. Assignment Operators</h3>
+<p>The basic assignment operator is <code>=</code>. Java also has <strong>compound assignment operators</strong>, which combine an operation and an assignment into a single symbol:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Equivalent to</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+=</code></td>
+<td><code>a = a + b</code></td>
+<td><code>a += 5;</code></td>
+</tr>
+<tr>
+<td><code>-=</code></td>
+<td><code>a = a - b</code></td>
+<td><code>a -= 5;</code></td>
+</tr>
+<tr>
+<td><code>*=</code></td>
+<td><code>a = a * b</code></td>
+<td><code>a *= 5;</code></td>
+</tr>
+<tr>
+<td><code>/=</code></td>
+<td><code>a = a / b</code></td>
+<td><code>a /= 5;</code></td>
+</tr>
+<tr>
+<td><code>%=</code></td>
+<td><code>a = a % b</code></td>
+<td><code>a %= 5;</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>An important hidden feature of compound operators</strong> — they perform an implicit type cast, unlike a plain assignment:</p>
+<pre><code class="language-java">byte b = 10;
+b = b + 5;   // COMPILE ERROR: the result of b + 5 has type int and can't be assigned to byte without an explicit cast
+b += 5;      // OK! The compound operator performs the cast itself: b = (byte)(b + 5)
+</code></pre>
+<p>This is a classic question on Java certification exams — many people mistakenly assume <code>a += b</code> and <code>a = a + b</code> are exactly the same.</p>
+<hr />
+<h3>5.5. Comparison (Relational) Operators</h3>
+<p>These return a value of type <code>boolean</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>Equal to</td>
+<td><code>5 == 5</code> → <code>true</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>Not equal to</td>
+<td><code>5 != 3</code> → <code>true</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Greater than</td>
+<td><code>5 &gt; 3</code> → <code>true</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Less than</td>
+<td><code>5 &lt; 3</code> → <code>false</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>Greater than or equal to</td>
+<td><code>5 &gt;= 5</code> → <code>true</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>Less than or equal to</td>
+<td><code>5 &lt;= 3</code> → <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The most important pitfall: <code>==</code> with objects.</strong> For primitives, <code>==</code> compares values. But for reference types (objects), <code>==</code> compares <strong>references</strong> (memory addresses), not the objects' contents:</p>
+<pre><code class="language-java">String s1 = new String(&quot;Hello&quot;);
+String s2 = new String(&quot;Hello&quot;);
+System.out.println(s1 == s2);       // false! These are different objects in memory
+System.out.println(s1.equals(s2));  // true — the equals() method compares content
+</code></pre>
+<p>To compare the content of objects (including strings), use the <code>.equals()</code> method, not <code>==</code>. This is one of the most common mistakes made by beginning Java developers. We'll cover this in more detail in the <strong>Java String class</strong> topic.</p>
+<hr />
+<h3>5.6. The instanceof Operator</h3>
+<p><strong><code>instanceof</code></strong> is an operator that checks whether an object is an instance of a particular class (or one of its subclasses), or whether it implements a particular interface. It returns a value of type <code>boolean</code>. In terms of meaning, it sits alongside the comparison operators — it also answers a yes-or-no question, just about an object's type rather than about numbers.</p>
+<pre><code class="language-java">Object obj = &quot;Hello&quot;;
+
+System.out.println(obj instanceof String);   // true — obj really does refer to a String
+System.out.println(obj instanceof Integer);  // false — obj is not an Integer
+</code></pre>
+<p><strong>The main practical use</strong> is checking a type <strong>before</strong> an explicit cast, to avoid a runtime <code>ClassCastException</code>:</p>
+<pre><code class="language-java">Object obj = &quot;Some text&quot;;
+
+if (obj instanceof String) {
+    String s = (String) obj;   // safe to cast, since we already checked
+    System.out.println(s.length());
+}
+</code></pre>
+<p>If you try to cast an object to a type it doesn't match, the program will crash with an error:</p>
+<pre><code class="language-java">Object obj = &quot;Some text&quot;;
+Integer number = (Integer) obj; // ClassCastException: class String cannot be cast to class Integer
+</code></pre>
+<p><strong>Pattern matching for instanceof (since Java 16)</strong> offers a more compact, modern syntax, where a variable of the needed type is declared right inside the check, with no separate explicit cast:</p>
+<pre><code class="language-java">if (obj instanceof String s) {
+    System.out.println(s.length()); // s is already ready to use as a String
+}
+</code></pre>
+<p>Here, <code>s</code> automatically becomes available inside the <code>if</code> block if the check succeeds — the compiler performs the cast for you behind the scenes.</p>
+<p><strong>An important detail:</strong> <code>instanceof</code> applied to <code>null</code> always returns <code>false</code> rather than throwing an error:</p>
+<pre><code class="language-java">String s = null;
+System.out.println(s instanceof String); // false, not an exception
+</code></pre>
+<hr />
+<h3>5.7. Logical Operators</h3>
+<p>These work with operands of type <code>boolean</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Name</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>Logical AND (short-circuit)</td>
+<td><code>true &amp;&amp; false</code> → <code>false</code></td>
+</tr>
+<tr>
+<td><code>||</code></td>
+<td>Logical OR (short-circuit)</td>
+<td><code>true || false</code> → <code>true</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>Logical NOT</td>
+<td><code>!true</code> → <code>false</code></td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>Logical AND (no short-circuit)</td>
+<td><code>true &amp; false</code> → <code>false</code></td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>Logical OR (no short-circuit)</td>
+<td><code>true | false</code> → <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>"Short-circuit evaluation"</strong> is a key feature of <code>&amp;&amp;</code> and <code>||</code>:</p>
+<ul>
+<li>For <code>&amp;&amp;</code>: if the left operand is <code>false</code>, the right operand is <strong>never even evaluated</strong> (the result is already known to be <code>false</code>).</li>
+<li>For <code>||</code>: if the left operand is <code>true</code>, the right operand is <strong>never even evaluated</strong> (the result is already known to be <code>true</code>).</li>
+</ul>
+<pre><code class="language-java">public boolean check() {
+    System.out.println(&quot;check() was called&quot;);
+    return true;
+}
+
+boolean result = false &amp;&amp; check(); // check() will NOT be called — nothing will print to the console
+</code></pre>
+<p>This is actively used in practice to guard against errors:</p>
+<pre><code class="language-java">String s = null;
+if (s != null &amp;&amp; s.length() &gt; 0) { // if s == null, s.length() is never even called — no NullPointerException
+    System.out.println(&quot;The string is not empty&quot;);
+}
+</code></pre>
+<p>The <code>&amp;</code> and <code>|</code> operators (without doubling) also work with <code>boolean</code>, but they <strong>always</strong> evaluate both operands regardless of the left one's result — so they're used far less often.</p>
+<hr />
+<h3>5.8. Bitwise and Shift Operators</h3>
+<p>These work at the level of individual bits of integer types:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Name</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>Bitwise AND</td>
+<td><code>5 &amp; 3</code> → <code>1</code></td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>Bitwise OR</td>
+<td><code>5 | 3</code> → <code>7</code></td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Bitwise exclusive OR (XOR)</td>
+<td><code>5 ^ 3</code> → <code>6</code></td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Bitwise NOT (flips all bits)</td>
+<td><code>~5</code> → <code>-6</code></td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>Left shift</td>
+<td><code>5 &lt;&lt; 1</code> → <code>10</code></td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Right shift, sign-preserving</td>
+<td><code>-8 &gt;&gt; 1</code> → <code>-4</code></td>
+</tr>
+<tr>
+<td><code>&gt;&gt;&gt;</code></td>
+<td>Right shift, sign-ignoring</td>
+<td><code>-8 &gt;&gt;&gt; 1</code> → a large positive number</td>
+</tr>
+</tbody>
+</table>
+<p>This group of operators is used much less often in everyday code (mostly for performance optimizations, working with flags, and low-level tasks), so we won't go into much depth here — it's enough to know they exist.</p>
+<hr />
+<h3>5.9. The Ternary (Conditional) Operator</h3>
+<p>The only operator in Java that works with <strong>three</strong> operands. It's a compact replacement for a simple <code>if-else</code> construct:</p>
+<pre><code>condition ? value_if_true : value_if_false
+</code></pre>
+<pre><code class="language-java">int age = 20;
+String status = (age &gt;= 18) ? &quot;Adult&quot; : &quot;Minor&quot;;
+System.out.println(status); // Adult
+</code></pre>
+<p>The equivalent using <code>if-else</code>:</p>
+<pre><code class="language-java">String status;
+if (age &gt;= 18) {
+    status = &quot;Adult&quot;;
+} else {
+    status = &quot;Minor&quot;;
+}
+</code></pre>
+<p>The ternary operator is convenient for short expressions, but overusing it (especially nested ternary operators) is not recommended — it sharply hurts code readability.</p>
+<hr />
+<h3>5.10. Operator Precedence</h3>
+<p>When several operators appear in a single expression, the order in which they're evaluated matters. A simplified precedence table (from highest to lowest):</p>
+<table>
+<thead>
+<tr>
+<th>Precedence</th>
+<th>Operators</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (highest)</td>
+<td><code>++</code>, <code>--</code> (postfix), parentheses <code>()</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>++</code>, <code>--</code> (prefix), unary <code>+</code>, <code>-</code>, <code>!</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>*</code>, <code>/</code>, <code>%</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>+</code>, <code>-</code> (binary)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&gt;&gt;&gt;</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>instanceof</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>==</code>, <code>!=</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>&amp;</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>^</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>|</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>&amp;&amp;</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>||</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>?:</code> (ternary)</td>
+</tr>
+<tr>
+<td>14 (lowest)</td>
+<td><code>=</code>, <code>+=</code>, <code>-=</code>, and other compound assignments</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">int result = 5 + 3 * 2;      // 11, not 16 — multiplication happens before addition
+int result2 = (5 + 3) * 2;   // 16 — parentheses raise the priority
+</code></pre>
+<p><strong>Tip:</strong> even when precedence seems obvious, using parentheses to make evaluation order explicit makes code more readable and protects against mistakes — especially in complex expressions mixing bitwise and logical operators.</p>
+<hr />
+<h3>5.11. Key Terms From This Topic</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operator</td>
+<td>A symbol that performs an operation on operands</td>
+</tr>
+<tr>
+<td>Operand</td>
+<td>A value on which an operation is performed</td>
+</tr>
+<tr>
+<td><code>instanceof</code></td>
+<td>An operator that checks whether an object belongs to a type/class/interface</td>
+</tr>
+<tr>
+<td>Short-circuit evaluation</td>
+<td>Skipping evaluation of the right operand of <code>&amp;&amp;</code>/<code>||</code> when the result is already determined</td>
+</tr>
+<tr>
+<td>Operator precedence</td>
+<td>The order in which operators are evaluated in an expression without explicit parentheses</td>
+</tr>
+<tr>
+<td>Ternary operator</td>
+<td>The conditional <code>?:</code> operator, which works with three operands</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>5.12. Summary</h3>
+<ul>
+<li>Arithmetic operators behave differently for integer and floating-point numbers — integer <code>/</code> division discards the fractional part.</li>
+<li>The difference between <code>a++</code> and <code>++a</code> is about exactly when the increment happens relative to the value being returned.</li>
+<li>Compound assignment operators (<code>+=</code>, <code>-=</code>, etc.) perform an implicit type cast, unlike writing the full expression with <code>=</code>.</li>
+<li>To compare the content of objects, use <code>.equals()</code>, not <code>==</code>, which compares references.</li>
+<li><code>instanceof</code> checks an object's type and returns a <code>boolean</code>; it's often used before an explicit cast to avoid a <code>ClassCastException</code>.</li>
+<li><code>&amp;&amp;</code> and <code>||</code> use short-circuit evaluation — this isn't just an optimization, it's an important safeguard (e.g., against <code>NullPointerException</code>).</li>
+<li>Operator precedence determines the order in which complex expressions are evaluated; parentheses help avoid ambiguity.</li>
+</ul>
+      <div class="next-topic">
+        <em>Next topic:</em> </em><em>Java Statements</em><em> — we'll cover conditional constructs (<code>if</code>, <code>switch</code>) and loops (<code>for</code>, <code>while</code>, <code>do-while</code>).
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

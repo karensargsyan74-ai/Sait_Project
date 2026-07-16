@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Object Oriented Programming in Java — Lesson 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .topbar{padding:12px 18px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=EN" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=EN">Lessons & Tasks</a>
+      <a class="menu-item soon" href="#" title="Coming soon">Tests</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN" class="active">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Module 1: Java Programming Language</h1>
+      <h2>Object Oriented Programming in Java</h2>
+
+<h3>10.1. What Object-Oriented Programming Is</h3>
+<p><strong>Object-oriented programming (OOP)</strong> is a programming paradigm where code is organized around <strong>objects</strong> that bundle together data (state) and behavior (methods), rather than around a sequence of instructions. Java has been designed as an OOP language from the start — we've already been implicitly using OOP principles since the first topic of this course, whenever we created classes and objects.</p>
+<p>OOP rests on <strong>four pillars</strong>:</p>
+<ol>
+<li><strong>Encapsulation</strong> — hiding an object's internal state</li>
+<li><strong>Inheritance</strong> — reusing and extending code through a class hierarchy</li>
+<li><strong>Polymorphism</strong> — the ability for objects of different classes to be handled uniformly</li>
+<li><strong>Abstraction</strong> — extracting essential characteristics while hiding implementation details</li>
+</ol>
+<p>Let's cover each principle in detail, with practical examples.</p>
+<hr />
+<h3>10.2. Encapsulation</h3>
+<p><strong>Encapsulation</strong> is bundling data together with the methods that operate on it inside a single class, while restricting direct access to that internal state from outside. We already touched on this in the topic on class structure (access modifiers).</p>
+<p><strong>A bad example (no encapsulation):</strong></p>
+<pre><code class="language-java">public class BankAccount {
+    public double balance; // direct access from outside — dangerous!
+}
+
+BankAccount account = new BankAccount();
+account.balance = -1000; // nothing stops you from setting an invalid value!
+</code></pre>
+<p><strong>A correct example (with encapsulation):</strong></p>
+<pre><code class="language-java">public class BankAccount {
+    private double balance; // hidden from direct access
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) {
+            throw new IllegalArgumentException(&quot;Amount must be positive&quot;);
+        }
+        balance += amount;
+    }
+
+    public void withdraw(double amount) {
+        if (amount &gt; balance) {
+            throw new IllegalArgumentException(&quot;Insufficient funds&quot;);
+        }
+        balance -= amount;
+    }
+}
+</code></pre>
+<p>Now the balance can <strong>only</strong> be changed through controlled methods that validate the operation — the class's invariant (the balance can never become invalid) is guaranteed to hold.</p>
+<p><strong>A practical rule:</strong> fields should almost always be <code>private</code>, with access provided through public methods (getters/setters) that include any necessary validation. This isn't bureaucracy for its own sake — it's the single point of control over changes to an object's state.</p>
+<hr />
+<h3>10.3. Inheritance</h3>
+<p><strong>Inheritance</strong> lets one class (a <strong>subclass</strong>) take on the fields and methods of another class (a <strong>superclass</strong>), while also adding to or overriding its behavior:</p>
+<pre><code class="language-java">class Animal {
+    protected String name;
+
+    public Animal(String name) {
+        this.name = name;
+    }
+
+    public void eat() {
+        System.out.println(name + &quot; is eating&quot;);
+    }
+}
+
+class Dog extends Animal {
+    public Dog(String name) {
+        super(name); // calling the parent's constructor — required as the first line
+    }
+
+    public void bark() {
+        System.out.println(name + &quot; is barking&quot;);
+    }
+}
+</code></pre>
+<pre><code class="language-java">Dog dog = new Dog(&quot;Rex&quot;);
+dog.eat();  // inherited from Animal: &quot;Rex is eating&quot;
+dog.bark(); // Dog's own method: &quot;Rex is barking&quot;
+</code></pre>
+<p><strong>The <code>super</code> keyword</strong> is used to:</p>
+<ul>
+<li>call the parent's constructor: <code>super(name)</code> — required as the first line of the constructor;</li>
+<li>call an overridden parent method: <code>super.eat()</code>.</li>
+</ul>
+<p><strong>Java only supports single inheritance of classes</strong> — a class can extend only <strong>one</strong> superclass (unlike C++, where multiple inheritance of classes is possible). This is a deliberate architectural choice, made specifically to avoid the so-called "diamond problem" (see section 10.9). If no superclass is explicitly specified via <code>extends</code>, a class implicitly extends <code>Object</code> — the base class of every class in Java.</p>
+<hr />
+<h3>10.4. Overriding Methods and the @Override Annotation</h3>
+<p><strong>Overriding</strong> is when a subclass provides its own implementation of a method already defined in the superclass, with <strong>exactly the same</strong> signature:</p>
+<pre><code class="language-java">class Animal {
+    public void makeSound() {
+        System.out.println(&quot;Some sound&quot;);
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    public void makeSound() { // overriding the parent's method
+        System.out.println(&quot;Meow&quot;);
+    }
+}
+</code></pre>
+<p><strong>The <code>@Override</code> annotation</strong> isn't required by the compiler, but it's <strong>strongly recommended</strong> to always use it: it forces the compiler to verify that the method really does override a parent method (matching name and parameters). Without it, a typo in the method name goes unnoticed — the compiler simply creates a new, independent method instead of overriding:</p>
+<pre><code class="language-java">class Cat extends Animal {
+    public void makeSond() { // typo! Without @Override, this compiles as a NEW method
+        System.out.println(&quot;Meow&quot;);
+    }
+}
+</code></pre>
+<p><strong>The rules of overriding:</strong></p>
+<ul>
+<li>The signature (name + parameters) must match exactly.</li>
+<li>The access modifier of the overriding method <strong>cannot be more restrictive</strong> than the parent's (you can go from <code>protected</code> to <code>public</code>, but not from <code>public</code> to <code>protected</code>).</li>
+<li>An overriding method can't throw more checked exceptions than the original.</li>
+</ul>
+<hr />
+<h3>10.5. Polymorphism</h3>
+<p><strong>Polymorphism</strong> is the ability to work with objects of different classes through a common interface (the parent type), while the code that actually runs is that of the object's <strong>concrete</strong> class, not the type declared for the variable:</p>
+<pre><code class="language-java">class Animal {
+    public void makeSound() {
+        System.out.println(&quot;Some sound&quot;);
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println(&quot;Woof&quot;);
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println(&quot;Meow&quot;);
+    }
+}
+</code></pre>
+<pre><code class="language-java">Animal[] animals = { new Dog(), new Cat(), new Animal() };
+
+for (Animal animal : animals) {
+    animal.makeSound(); // the ACTUAL method of the concrete object is called, not Animal's
+}
+// Output:
+// Woof
+// Meow
+// Some sound
+</code></pre>
+<p>Notice that the loop variable's type is <code>Animal</code>, but the version of the method that actually runs belongs to the object's <strong>real</strong> type (<code>Dog</code>, <code>Cat</code>). This is called <strong>dynamic (late) binding</strong> — the decision about which exact method to call is made at runtime, not at compile time.</p>
+<p><strong>The practical value of polymorphism</strong> is that you can write code that works with an abstraction (<code>Animal</code>) without knowing in advance about every concrete subclass that might appear in the future. This is the foundation of extensible, maintainable architectures.</p>
+<hr />
+<h3>10.6. Abstraction: Abstract Classes</h3>
+<p><strong>Abstraction</strong> means extracting essential behavior without specifying implementation details. In Java, abstraction can be expressed via <strong>abstract classes</strong> and <strong>interfaces</strong> (interfaces are covered in detail in the <strong>Class types</strong> topic; here we cover only the minimum needed for a complete picture of OOP).</p>
+<p>An <strong>abstract class</strong> can't be instantiated directly (<code>new AbstractClass()</code> triggers a compile error) — it exists solely so that other classes can extend it:</p>
+<pre><code class="language-java">abstract class Shape {
+    abstract double getArea(); // an abstract method — no body, just a signature
+
+    void printArea() { // a regular method — with an implementation, inherited as-is
+        System.out.println(&quot;Area: &quot; + getArea());
+    }
+}
+
+class Circle extends Shape {
+    private double radius;
+
+    Circle(double radius) { this.radius = radius; }
+
+    @Override
+    double getArea() { // required to implement the abstract method
+        return Math.PI * radius * radius;
+    }
+}
+</code></pre>
+<pre><code class="language-java">Shape shape = new Circle(5);
+shape.printArea(); // &quot;Area: 78.53981633974483&quot;
+
+Shape s = new Shape(); // COMPILE ERROR: Shape is abstract, can't create an instance
+</code></pre>
+<p><strong>When to use an abstract class:</strong> when there's shared logic (regular methods) you want to reuse across subclasses, and at the same time there's part of the behavior each subclass must implement its own way.</p>
+<hr />
+<h3>10.7. The Object Class and Its Key Methods</h3>
+<p>Every class in Java implicitly extends <code>java.lang.Object</code>, unless another superclass is specified. <code>Object</code> provides several important methods that often need to be overridden:</p>
+<p><strong><code>toString()</code></strong> — returns a string representation of the object; by default it prints not-very-useful information (<code>ClassName@hashcode</code>):</p>
+<pre><code class="language-java">class Point {
+    int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+
+    @Override
+    public String toString() {
+        return &quot;Point(&quot; + x + &quot;, &quot; + y + &quot;)&quot;;
+    }
+}
+
+Point p = new Point(3, 4);
+System.out.println(p); // without overriding: Point@1b6d3586
+                        // with overriding: Point(3, 4)
+</code></pre>
+<p><strong><code>equals()</code></strong> — by default compares references (like <code>==</code>), but for meaningful comparison of objects it should be overridden:</p>
+<pre><code class="language-java">class Point {
+    int x, y;
+    // ...
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Point)) return false;
+        Point other = (Point) obj;
+        return this.x == other.x &amp;&amp; this.y == other.y;
+    }
+}
+</code></pre>
+<p><strong><code>hashCode()</code></strong> — used by collections like <code>HashMap</code>/<code>HashSet</code> for fast lookups. <strong>The golden rule:</strong> if you override <code>equals()</code>, you <strong>must</strong> also override <code>hashCode()</code> — otherwise, objects considered equal by <code>equals()</code> might get different hash codes, and collections will start behaving incorrectly (more on this in section 10.9).</p>
+<hr />
+<h3>10.8. Composition as an Alternative to Inheritance</h3>
+<p>Inheritance isn't the only way to reuse code. <strong>Composition</strong> means including an object of one class as a field in another class, instead of extending it:</p>
+<pre><code class="language-java">// Inheritance (&quot;is-a&quot;) — is a Car an Engine? No, that's wrong!
+class Car extends Engine { ... } // bad design
+
+// Composition (&quot;has-a&quot;) — a Car HAS an Engine, this is correct
+class Car {
+    private Engine engine; // composition: Car contains an Engine, rather than being one
+
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    void start() {
+        engine.turnOn(); // delegate the behavior to the engine object
+    }
+}
+</code></pre>
+<p><strong>The "is-a" vs. "has-a" principle</strong> helps you choose between inheritance and composition:</p>
+<ul>
+<li>If the relationship between classes is <strong>"is-a"</strong> — for example, a <code>Dog</code> <strong>is an</strong> <code>Animal</code> — inheritance is appropriate.</li>
+<li>If the relationship is <strong>"has-a"</strong> — for example, a <code>Car</code> <strong>has an</strong> <code>Engine</code> — composition is appropriate.</li>
+</ul>
+<hr />
+<h3>10.9. Going Deeper: For Middle/Senior Developers</h3>
+<p><strong>1. Why Java Has No Multiple Inheritance of Classes — the Diamond Problem</strong></p>
+<p>The classic problem with multiple inheritance is the "diamond problem": if class <code>D</code> inherits from both <code>B</code> and <code>C</code>, and both <code>B</code> and <code>C</code> inherit from <code>A</code> and override the same method differently, it's unclear which version <code>D</code> should inherit. Java solves this radically — by forbidding multiple inheritance of <strong>classes</strong> altogether, while allowing multiple implementation of <strong>interfaces</strong> (interfaces, since Java 8, can also have default methods — <code>default</code> methods — but the compiler <strong>forces</strong> you to resolve any conflict between them explicitly, rather than choosing automatically).</p>
+<p><strong>2. Violating the equals()/hashCode() Contract — a Source of Hard-to-Find Bugs</strong></p>
+<p>The <code>equals()</code>/<code>hashCode()</code> contract requires: if <code>a.equals(b) == true</code>, then <code>a.hashCode() == b.hashCode()</code> <strong>must also hold</strong>. The reverse isn't required (different objects can share the same hash — this is called a "collision" and is acceptable). Violating this contract causes an object added to a <code>HashSet</code> to seem to "disappear" — the <code>contains()</code> method can return <code>false</code> even though an equal (by <code>equals()</code>) object was added earlier:</p>
+<pre><code class="language-java">class BadPoint {
+    int x, y;
+    @Override
+    public boolean equals(Object o) { /* compares x and y */ }
+    // hashCode() is NOT overridden — it uses the default, based on the object's memory address!
+}
+
+Set&lt;BadPoint&gt; set = new HashSet&lt;&gt;();
+set.add(new BadPoint(1, 2));
+System.out.println(set.contains(new BadPoint(1, 2))); // false! Even though equals() would return true
+</code></pre>
+<p>Modern IDEs automatically generate a consistent <code>equals()</code>/<code>hashCode()</code> pair — use that generation instead of writing it by hand, to avoid mistakes like this.</p>
+<p><strong>3. Calling Overridable Methods From a Constructor — a Hidden Danger</strong></p>
+<p>Calling a method that could be overridden in a subclass, from inside the superclass's constructor, is a well-known anti-pattern:</p>
+<pre><code class="language-java">class Base {
+    Base() {
+        init(); // DANGEROUS: calls the overridden version, if there is one
+    }
+    void init() { System.out.println(&quot;Base init&quot;); }
+}
+
+class Derived extends Base {
+    private String value = &quot;ready&quot;;
+
+    @Override
+    void init() {
+        System.out.println(&quot;Derived init, value = &quot; + value); // value is NOT initialized yet!
+    }
+}
+
+new Derived(); // prints: &quot;Derived init, value = null&quot; — not &quot;ready&quot;!
+</code></pre>
+<p>The order of initialization: the <code>Base</code> constructor runs first (which calls <code>Derived</code>'s overridden <code>init()</code>), and only <strong>after that</strong> are <code>Derived</code>'s own fields initialized — so at the moment <code>init()</code> is called, the <code>value</code> field hasn't received its value yet. The rule: avoid calling overridable (not <code>private</code>, not <code>final</code>, not <code>static</code>) methods from a constructor.</p>
+<p><strong>4. Composition Over Inheritance — a Principle From "Effective Java"</strong></p>
+<p>Joshua Bloch, in his classic book "Effective Java," states the principle: <strong>"Favor composition over inheritance."</strong> The reason is that inheritance <strong>breaks encapsulation</strong>: a subclass is tightly bound to the implementation details of its parent, and changing the parent class can silently break the logic of its subclasses (this is called the <strong>"fragile base class problem"</strong>). Composition is more flexible: a class uses another class's object through an explicitly defined interface, without depending on its internal implementation.</p>
+<p><strong>5. The Liskov Substitution Principle (LSP)</strong></p>
+<p>One of the SOLID principles: an object of a subclass should be substitutable for an object of the superclass <strong>without breaking the correctness of the program</strong>. A classic violation is trying to make <code>Square</code> a subclass of <code>Rectangle</code>:</p>
+<pre><code class="language-java">class Rectangle {
+    protected int width, height;
+    void setWidth(int w) { width = w; }
+    void setHeight(int h) { height = h; }
+    int getArea() { return width * height; }
+}
+
+class Square extends Rectangle {
+    @Override
+    void setWidth(int w) { width = w; height = w; } // a square must have equal sides
+    @Override
+    void setHeight(int h) { width = h; height = h; }
+}
+</code></pre>
+<pre><code class="language-java">Rectangle r = new Square(5);
+r.setWidth(10);
+r.setHeight(20);
+System.out.println(r.getArea()); // expected 200 (10*20), got 400 — Square violated Rectangle's expectations!
+</code></pre>
+<p>Although mathematically a square is a special case of a rectangle, from an OOP-behavior standpoint <code>Square</code> <strong>violates</strong> <code>Rectangle</code>'s contract (independently changeable width and height), meaning inheritance here is the wrong design. This is a vivid example of how an "is-a" relationship in the real world doesn't always translate into correct inheritance in code.</p>
+<p><strong>6. Final Classes and Methods — Deliberately Forbidding Inheritance/Overriding</strong></p>
+<p>The <code>final</code> modifier, applied to a class, forbids extending it (<code>String</code> is a classic example of a <code>final</code> class in Java, precisely for the safety and immutability reasons discussed in the String topic). Applied to a method, it forbids overriding it in subclasses. This is a deliberate architectural tool: if a class wasn't designed for extension, it's better to explicitly forbid inheritance via <code>final</code> than to leave that possibility open "just in case" — careless inheritance from a class that wasn't designed for it often ends up breaking invariants (the fragile base class problem again).</p>
+<hr />
+<h3>10.10. Key Terms From This Topic</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encapsulation</td>
+<td>Hiding an object's internal state, allowing access only through controlled methods</td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>A mechanism for reusing and extending behavior through a class hierarchy</td>
+</tr>
+<tr>
+<td>Polymorphism</td>
+<td>Working uniformly with objects of different classes through a common type, with dynamic binding</td>
+</tr>
+<tr>
+<td>Abstraction</td>
+<td>Extracting essential behavior without implementation details (abstract classes, interfaces)</td>
+</tr>
+<tr>
+<td>Fragile base class problem</td>
+<td>A problem where changes in a parent class break the behavior of its subclasses</td>
+</tr>
+<tr>
+<td>LSP (Liskov Substitution Principle)</td>
+<td>A subclass's object should be substitutable for the superclass's object without breaking correctness</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>10.11. Summary</h3>
+<ul>
+<li>OOP rests on four pillars: encapsulation, inheritance, polymorphism, abstraction.</li>
+<li>Encapsulation protects an object's state through <code>private</code> fields and controlled access via methods.</li>
+<li>Java only supports single inheritance of classes; <code>super</code> calls the parent's constructor/method.</li>
+<li>Polymorphism works through dynamic binding — the method that runs belongs to the object's real type, not the variable's declared type.</li>
+<li><code>Object</code> provides <code>toString()</code>, <code>equals()</code>, <code>hashCode()</code> — overriding them should be consistent (especially <code>equals()</code> and <code>hashCode()</code> together).</li>
+<li>Composition ("has-a") is often preferable to inheritance ("is-a") — it avoids the fragile base class problem and doesn't break encapsulation.</li>
+<li>At an advanced level: the diamond problem explains why classes can't have multiple inheritance; calling overridable methods from a constructor is dangerous; LSP helps evaluate whether an inheritance hierarchy is correct; <code>final</code> is a deliberate tool for forbidding extension.</li>
+</ul>
+      <div class="next-topic">
+        <em>Next topic:</em> </em><em>Methods</em><em> — we'll cover methods in detail: parameters, overloading, varargs, and returning values.
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

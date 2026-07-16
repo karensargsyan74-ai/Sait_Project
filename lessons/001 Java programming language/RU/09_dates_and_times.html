@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dates and times</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .topbar{padding:12px 18px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU" class="active">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Модуль 1: Язык программирования Java</h1>
+      <h2>Даты и время в Java<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Dates and times</span></h2>
+
+<h3>9.1. Проблемы старого API (Date и Calendar)</h3>
+<p>До Java 8 для работы с датами использовались классы <code>java.util.Date</code> и <code>java.util.Calendar</code>, которые сегодня считаются образцом неудачного дизайна API и по возможности не должны использоваться в новом коде. Кратко перечислим их основные проблемы:</p>
+<ul>
+<li><strong><code>Date</code> изменяем (mutable)</strong> — можно случайно изменить дату, которая уже используется в другом месте программы.</li>
+<li><strong>Не потокобезопасны</strong> — использование из нескольких потоков одновременно приводит к трудноуловимым багам.</li>
+<li><strong>Странная нумерация:</strong> месяцы нумеруются с <code>0</code> (январь = 0, декабрь = 11), а годы отсчитываются от 1900:</li>
+</ul>
+<pre><code class="language-java">Date date = new Date(2024 - 1900, 0, 15); // &quot;15 января 2024&quot;, очень нелогично!
+</code></pre>
+<ul>
+<li><strong>Смешение понятий:</strong> <code>Date</code> фактически хранит момент времени (миллисекунды от эпохи), но по названию и части методов выглядит как «календарная дата», что вводит в заблуждение.</li>
+</ul>
+<p><strong>Начиная с Java 8</strong>, появился новый, полностью переработанный API — пакет <strong><code>java.time</code></strong> (также известный как <strong>JSR-310</strong>, разработанный при активном участии автора популярной сторонней библиотеки Joda-Time). Именно этот API мы и разбираем в этой теме — старый <code>Date</code>/<code>Calendar</code> рассматриваем только для общего понимания и работы с legacy-кодом.</p>
+<hr />
+<h3>9.2. Основные классы java.time</h3>
+<p>Ключевая идея нового API — <strong>разделение понятий</strong> даты, времени и момента времени на отдельные, узкоспециализированные классы:</p>
+<table>
+<thead>
+<tr>
+<th>Класс</th>
+<th>Что представляет</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LocalDate</code></td>
+<td>Только дата, без времени и часового пояса</td>
+<td><code>2024-03-15</code></td>
+</tr>
+<tr>
+<td><code>LocalTime</code></td>
+<td>Только время, без даты</td>
+<td><code>14:30:00</code></td>
+</tr>
+<tr>
+<td><code>LocalDateTime</code></td>
+<td>Дата + время, без часового пояса</td>
+<td><code>2024-03-15T14:30:00</code></td>
+</tr>
+<tr>
+<td><code>ZonedDateTime</code></td>
+<td>Дата + время + часовой пояс</td>
+<td><code>2024-03-15T14:30:00+03:00[Europe/Moscow]</code></td>
+</tr>
+<tr>
+<td><code>Instant</code></td>
+<td>Точный момент времени (метка времени, timestamp)</td>
+<td><code>2024-03-15T11:30:00Z</code></td>
+</tr>
+<tr>
+<td><code>Duration</code></td>
+<td>Промежуток времени в секундах/наносекундах (для времени)</td>
+<td><code>PT2H30M</code> (2 часа 30 минут)</td>
+</tr>
+<tr>
+<td><code>Period</code></td>
+<td>Промежуток в годах/месяцах/днях (для дат)</td>
+<td><code>P1Y2M10D</code> (1 год 2 месяца 10 дней)</td>
+</tr>
+</tbody>
+</table>
+<p>Все классы <code>java.time</code> <strong>неизменяемы (immutable)</strong> и <strong>потокобезопасны</strong> — это принципиальное архитектурное решение, устраняющее главные проблемы старого API.</p>
+<hr />
+<h3>9.3. LocalDate — работа с датами</h3>
+<pre><code class="language-java">LocalDate today = LocalDate.now();                  // текущая дата
+LocalDate specific = LocalDate.of(2024, 3, 15);      // 15 марта 2024 — месяцы теперь с 1, не с 0!
+LocalDate parsed = LocalDate.parse(&quot;2024-03-15&quot;);    // парсинг из строки формата ISO
+
+System.out.println(today);
+System.out.println(specific.getYear());    // 2024
+System.out.println(specific.getMonth());   // MARCH (перечисление Month, а не число!)
+System.out.println(specific.getDayOfWeek()); // FRIDAY
+</code></pre>
+<p><strong>Арифметика с датами</strong> — благодаря неизменяемости, все методы возвращают <strong>новый</strong> объект, не изменяя исходный:</p>
+<pre><code class="language-java">LocalDate date = LocalDate.of(2024, 3, 15);
+
+LocalDate nextWeek = date.plusWeeks(1);      // 2024-03-22
+LocalDate lastMonth = date.minusMonths(1);   // 2024-02-15
+LocalDate nextYear = date.plusYears(1);      // 2025-03-15
+
+System.out.println(date); // 2024-03-15 — исходный объект НЕ изменился!
+</code></pre>
+<p><strong>Сравнение дат:</strong></p>
+<pre><code class="language-java">LocalDate date1 = LocalDate.of(2024, 3, 15);
+LocalDate date2 = LocalDate.of(2024, 6, 1);
+
+System.out.println(date1.isBefore(date2)); // true
+System.out.println(date1.isAfter(date2));  // false
+System.out.println(date1.isEqual(date2));  // false
+</code></pre>
+<hr />
+<h3>9.4. LocalTime и LocalDateTime</h3>
+<pre><code class="language-java">LocalTime now = LocalTime.now();
+LocalTime specific = LocalTime.of(14, 30, 0); // 14:30:00
+
+LocalDateTime dateTime = LocalDateTime.now();
+LocalDateTime combined = LocalDateTime.of(2024, 3, 15, 14, 30);
+// или объединить LocalDate + LocalTime:
+LocalDateTime combined2 = LocalDate.of(2024, 3, 15).atTime(14, 30);
+</code></pre>
+<p>Методы <code>plus</code>/<code>minus</code> и сравнения работают аналогично <code>LocalDate</code>:</p>
+<pre><code class="language-java">LocalDateTime dt = LocalDateTime.of(2024, 3, 15, 14, 30);
+LocalDateTime later = dt.plusHours(3).plusMinutes(45); // методы можно &quot;цеплять&quot; цепочкой
+System.out.println(later); // 2024-03-15T18:15
+</code></pre>
+<hr />
+<h3>9.5. Форматирование и парсинг: DateTimeFormatter</h3>
+<p>Для преобразования даты в строку и обратно (по нестандартному формату) используется класс <code>DateTimeFormatter</code>:</p>
+<pre><code class="language-java">LocalDate date = LocalDate.of(2024, 3, 15);
+
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;dd.MM.yyyy&quot;);
+String formatted = date.format(formatter);
+System.out.println(formatted); // &quot;15.03.2024&quot;
+
+LocalDate parsedBack = LocalDate.parse(&quot;15.03.2024&quot;, formatter);
+</code></pre>
+<p><strong>Основные символы шаблона:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>yyyy</code></td>
+<td>Год (4 цифры)</td>
+<td>2024</td>
+</tr>
+<tr>
+<td><code>MM</code></td>
+<td>Месяц (2 цифры)</td>
+<td>03</td>
+</tr>
+<tr>
+<td><code>MMMM</code></td>
+<td>Месяц полным словом</td>
+<td>March</td>
+</tr>
+<tr>
+<td><code>dd</code></td>
+<td>День месяца (2 цифры)</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>HH</code></td>
+<td>Час (24-часовой формат)</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>mm</code></td>
+<td>Минуты</td>
+<td>30</td>
+</tr>
+<tr>
+<td><code>ss</code></td>
+<td>Секунды</td>
+<td>00</td>
+</tr>
+<tr>
+<td><code>EEEE</code></td>
+<td>День недели полным словом</td>
+<td>Friday</td>
+</tr>
+</tbody>
+</table>
+<p>Также доступны готовые стандартные форматы:</p>
+<pre><code class="language-java">LocalDate date = LocalDate.of(2024, 3, 15);
+System.out.println(date.format(DateTimeFormatter.ISO_LOCAL_DATE)); // &quot;2024-03-15&quot;
+</code></pre>
+<hr />
+<h3>9.6. Instant — точная метка времени</h3>
+<p><code>Instant</code> представляет точку на временной шкале, отсчитываемую от так называемой <strong>Unix-эпохи</strong> (00:00:00 1 января 1970 года по UTC) — то есть, по сути, это аналог привычного "timestamp":</p>
+<pre><code class="language-java">Instant now = Instant.now();
+System.out.println(now); // 2024-03-15T11:30:00.123456Z (всегда в UTC!)
+
+Instant epoch = Instant.EPOCH; // 1970-01-01T00:00:00Z
+
+long epochSeconds = now.getEpochSecond(); // количество секунд с начала эпохи
+</code></pre>
+<p><strong>Ключевое отличие <code>Instant</code> от <code>LocalDateTime</code>:</strong> <code>Instant</code> не имеет понятия "часовой пояс" или "календарь" вообще — это просто число (количество секунд/наносекунд от эпохи). <code>Instant</code> идеально подходит для внутреннего хранения меток времени (логи, временные метки в базе данных), а <code>LocalDateTime</code>/<code>ZonedDateTime</code> — для отображения даты человеку.</p>
+<hr />
+<h3>9.7. ZonedDateTime и работа с часовыми поясами</h3>
+<pre><code class="language-java">ZonedDateTime zonedNow = ZonedDateTime.now(); // текущее время в системном часовом поясе
+ZonedDateTime moscowTime = ZonedDateTime.now(ZoneId.of(&quot;Europe/Moscow&quot;));
+
+System.out.println(moscowTime); // 2024-03-15T14:30:00+03:00[Europe/Moscow]
+</code></pre>
+<p><strong>Перевод момента времени между часовыми поясами:</strong></p>
+<pre><code class="language-java">ZonedDateTime moscow = ZonedDateTime.of(2024, 3, 15, 14, 30, 0, 0, ZoneId.of(&quot;Europe/Moscow&quot;));
+ZonedDateTime newYork = moscow.withZoneSameInstant(ZoneId.of(&quot;America/New_York&quot;));
+
+System.out.println(moscow);  // 2024-03-15T14:30+03:00[Europe/Moscow]
+System.out.println(newYork); // 2024-03-15T07:30-04:00[America/New_York] — тот же момент времени!
+</code></pre>
+<p><code>withZoneSameInstant()</code> сохраняет тот же физический момент времени, просто "смотрит" на него из другого часового пояса — местное время при этом меняется.</p>
+<hr />
+<h3>9.8. Duration и Period — измерение промежутков</h3>
+<p><strong><code>Duration</code></strong> — для промежутков времени, измеряемых в часах/минутах/секундах (используется с <code>LocalTime</code>, <code>LocalDateTime</code>, <code>Instant</code>):</p>
+<pre><code class="language-java">LocalDateTime start = LocalDateTime.of(2024, 3, 15, 9, 0);
+LocalDateTime end = LocalDateTime.of(2024, 3, 15, 17, 30);
+
+Duration duration = Duration.between(start, end);
+System.out.println(duration.toHours());   // 8
+System.out.println(duration.toMinutes()); // 510
+</code></pre>
+<p><strong><code>Period</code></strong> — для промежутков в годах/месяцах/днях (используется с <code>LocalDate</code>):</p>
+<pre><code class="language-java">LocalDate birthDate = LocalDate.of(1995, 6, 20);
+LocalDate today = LocalDate.now();
+
+Period age = Period.between(birthDate, today);
+System.out.println(age.getYears() + &quot; лет, &quot; + age.getMonths() + &quot; месяцев&quot;);
+</code></pre>
+<hr />
+<h3>9.9. Углублённый уровень: для Middle/Senior разработчиков</h3>
+<p><strong>1. Почему нужно хранить время в базе данных как <code>Instant</code>/UTC, а не в локальном времени</strong></p>
+<p>Одна из самых частых ошибок в реальных проектах — хранение времени в локальном часовом поясе сервера или пользователя. Правильная практика: <strong>всегда хранить время в UTC</strong> (<code>Instant</code> или <code>TIMESTAMP WITH TIME ZONE</code> в базе данных), а конвертацию в локальное время пользователя выполнять только на уровне отображения (presentation layer). Это избавляет от целого класса проблем: переход на летнее время, смена часового пояса пользователя, серверы в разных регионах.</p>
+<pre><code class="language-java">// Правильно: храним момент времени в UTC
+Instant createdAt = Instant.now();
+saveToDatabase(createdAt);
+
+// При отображении — конвертируем под конкретного пользователя
+ZonedDateTime userView = createdAt.atZone(ZoneId.of(user.getTimeZone()));
+</code></pre>
+<p><strong>2. Ловушка: сравнение LocalDateTime без учёта часового пояса</strong></p>
+<p><code>LocalDateTime</code> <strong>не знает</strong> о часовых поясах — сравнение <code>LocalDateTime</code> из разных часовых поясов без явного приведения может привести к логическим ошибкам:</p>
+<pre><code class="language-java">// ОПАСНО: сравниваем &quot;голое&quot; время без контекста часового пояса
+LocalDateTime meetingTime = LocalDateTime.of(2024, 3, 15, 10, 0);
+// Это 10:00 — но 10:00 ГДЕ? Для пользователя в Москве и в Нью-Йорке это РАЗНЫЕ моменты времени!
+</code></pre>
+<p>Если приложение работает с пользователями в разных часовых поясах (что почти всегда так для веб/мобильных приложений), почти всегда правильнее использовать <code>ZonedDateTime</code> или <code>Instant</code>, а не <code>LocalDateTime</code>, — последний уместен только когда часовой пояс действительно не имеет значения (например, дата рождения, где важна только календарная дата).</p>
+<p><strong>3. <code>SimpleDateFormat</code> не потокобезопасен — а <code>DateTimeFormatter</code> да</strong></p>
+<p>Классическая проблема легаси-кода: старый <code>java.text.SimpleDateFormat</code> <strong>не потокобезопасен</strong>, и его совместное использование из нескольких потоков (например, как <code>static</code> поле) приводит к трудноуловимым багам с повреждением данных:</p>
+<pre><code class="language-java">// ОПАСНО в многопоточном коде:
+private static final SimpleDateFormat FORMAT = new SimpleDateFormat(&quot;dd.MM.yyyy&quot;);
+</code></pre>
+<p>Новый <code>DateTimeFormatter</code>, напротив, <strong>иммутабелен и потокобезопасен</strong> — его можно безопасно объявлять как <code>static final</code> и использовать из любого количества потоков одновременно, без блокировок:</p>
+<pre><code class="language-java">// Безопасно в многопоточном коде:
+private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern(&quot;dd.MM.yyyy&quot;);
+</code></pre>
+<p><strong>4. Класс Clock — для тестируемости кода, работающего с "текущим временем"</strong></p>
+<p>Прямой вызов <code>LocalDate.now()</code> или <code>Instant.now()</code> внутри бизнес-логики делает код <strong>плохо тестируемым</strong> — тест не может контролируемо подставить "текущее время". Решение — внедрение зависимости через класс <code>Clock</code>:</p>
+<pre><code class="language-java">public class OrderService {
+    private final Clock clock;
+
+    public OrderService(Clock clock) { // Clock передаётся через конструктор
+        this.clock = clock;
+    }
+
+    public boolean isExpired(LocalDate deadline) {
+        return LocalDate.now(clock).isAfter(deadline); // используем clock, а не LocalDate.now() напрямую
+    }
+}
+
+// В продакшене:
+new OrderService(Clock.systemDefaultZone());
+
+// В тесте — фиксируем конкретное время:
+Clock fixedClock = Clock.fixed(Instant.parse(&quot;2024-03-15T10:00:00Z&quot;), ZoneOffset.UTC);
+new OrderService(fixedClock); // теперь isExpired() ведёт себя предсказуемо в тесте
+</code></pre>
+<p><strong>5. ChronoUnit — гибкое вычисление разницы между датами</strong></p>
+<p>Помимо <code>Period</code>/<code>Duration</code>, для более гибких вычислений (например, разница именно в неделях или именно в часах между произвольными временными объектами) используется перечисление <code>ChronoUnit</code>:</p>
+<pre><code class="language-java">LocalDate d1 = LocalDate.of(2024, 1, 1);
+LocalDate d2 = LocalDate.of(2024, 3, 15);
+
+long daysBetween = ChronoUnit.DAYS.between(d1, d2);   // 74
+long weeksBetween = ChronoUnit.WEEKS.between(d1, d2); // 10
+long monthsBetween = ChronoUnit.MONTHS.between(d1, d2); // 2
+</code></pre>
+<p><strong>6. TemporalAdjusters — вычисление "особых" дат</strong></p>
+<p>Для типовых, но не совсем тривиальных вычислений (найти первый понедельник месяца, последний день месяца и т.д.) есть готовые адаптеры в классе <code>TemporalAdjusters</code>, избавляющие от ручного написания такой логики:</p>
+<pre><code class="language-java">LocalDate today = LocalDate.of(2024, 3, 15);
+
+LocalDate firstDayOfMonth = today.with(TemporalAdjusters.firstDayOfMonth());
+LocalDate lastDayOfMonth = today.with(TemporalAdjusters.lastDayOfMonth());
+LocalDate nextMonday = today.with(TemporalAdjusters.next(DayOfWeek.MONDAY));
+
+System.out.println(lastDayOfMonth); // 2024-03-31
+</code></pre>
+<p><strong>7. Совместимость со старым API: методы toInstant() / from()</strong></p>
+<p>Если приходится работать с legacy-кодом, использующим <code>java.util.Date</code>, для конвертации в новый API используются мостовые методы, добавленные в сами старые классы начиная с Java 8:</p>
+<pre><code class="language-java">Date legacyDate = new Date(); // старый класс
+Instant instant = legacyDate.toInstant(); // конвертация в новый API
+
+Date backToLegacy = Date.from(instant); // и обратно, если нужно передать в старый API
+</code></pre>
+<hr />
+<h3>9.10. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>java.time</code></td>
+<td>Современный API для работы с датами и временем (Java 8+, JSR-310)</td>
+</tr>
+<tr>
+<td><code>Instant</code></td>
+<td>Точная метка времени в UTC, отсчитываемая от Unix-эпохи</td>
+</tr>
+<tr>
+<td><code>LocalDateTime</code></td>
+<td>Дата и время без привязки к часовому поясу</td>
+</tr>
+<tr>
+<td><code>ZonedDateTime</code></td>
+<td>Дата, время и часовой пояс вместе</td>
+</tr>
+<tr>
+<td><code>Duration</code> / <code>Period</code></td>
+<td>Промежутки времени: в часах/минутах (Duration) и годах/месяцах/днях (Period)</td>
+</tr>
+<tr>
+<td><code>Clock</code></td>
+<td>Абстракция источника текущего времени, используемая для тестируемости кода</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>9.11. Краткое резюме</h3>
+<ul>
+<li>Старый API (<code>Date</code>, <code>Calendar</code>) изменяем, не потокобезопасен и имеет запутанную нумерацию месяцев/годов — в новом коде используется <code>java.time</code>.</li>
+<li>Ключевые классы: <code>LocalDate</code> (только дата), <code>LocalTime</code> (только время), <code>LocalDateTime</code> (дата+время без пояса), <code>ZonedDateTime</code> (с поясом), <code>Instant</code> (точная метка времени в UTC).</li>
+<li>Все классы <code>java.time</code> неизменяемы и потокобезопасны; методы <code>plus</code>/<code>minus</code> возвращают новый объект.</li>
+<li><code>DateTimeFormatter</code> используется для форматирования/парсинга по шаблону и, в отличие от старого <code>SimpleDateFormat</code>, потокобезопасен.</li>
+<li><code>Duration</code> измеряет промежутки в часах/минутах/секундах, <code>Period</code> — в годах/месяцах/днях.</li>
+<li>На продвинутом уровне: время в БД лучше хранить в UTC через <code>Instant</code>, а не в локальном времени; сравнение "голых" <code>LocalDateTime</code> без учёта пояса — источник логических багов; класс <code>Clock</code> делает код с "текущим временем" тестируемым; <code>ChronoUnit</code> и <code>TemporalAdjusters</code> дают гибкие вычисления разниц и особых дат.</li>
+</ul>
+      <div class="next-topic">
+        <em>Следующая тема:</em> </em><em>Object Oriented Programming in Java</em><em> — разберём ключевые принципы ООП: инкапсуляцию, наследование, полиморфизм и абстракцию на практике.
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

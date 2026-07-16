@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Class Structure — Lesson 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU" class="active">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Модуль 1: Java Programming Language</h1>
+      <h2>Структура класса в Java<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Java Class Structure</span></h2>
+
+<h3>2.1. Класс — основная единица кода в Java</h3>
+<p>Java — объектно-ориентированный язык, и <strong>класс</strong> — это фундаментальный строительный блок любой Java-программы. Весь исполняемый код обязательно находится внутри какого-либо класса — в Java не существует функций или переменных «сами по себе», вне класса (в отличие, например, от Python или C).</p>
+<p><strong>Класс</strong> — это шаблон (чертёж), описывающий, какими данными (полями) и поведением (методами) будут обладать объекты этого типа.</p>
+<p>Простейший класс:</p>
+<pre><code class="language-java">public class Car {
+    // поля (состояние объекта)
+    String color;
+    int speed;
+
+    // метод (поведение объекта)
+    void accelerate() {
+        speed = speed + 10;
+    }
+}
+</code></pre>
+<hr />
+<h3>2.2. Структура Java-файла</h3>
+<p>Полноценный <code>.java</code>-файл может состоять из следующих частей, идущих в строго определённом порядке:</p>
+<pre><code class="language-java">// 1. Объявление пакета (необязательно)
+package com.example.myapp;
+
+// 2. Импорты (необязательно)
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// 3. Объявление класса (обязательно)
+public class MyClass {
+    // 4. Поля класса
+    private int value;
+
+    // 5. Конструкторы
+    public MyClass(int value) {
+        this.value = value;
+    }
+
+    // 6. Методы
+    public int getValue() {
+        return value;
+    }
+}
+</code></pre>
+<p>Разберём каждую часть подробно.</p>
+<hr />
+<h3>2.3. Package (пакет)</h3>
+<p><code>package</code> — это способ группировки связанных классов, аналог папок в файловой системе. Пакет должен быть объявлен <strong>первой непустой строкой</strong> файла (если он есть).</p>
+<pre><code class="language-java">package com.company.project;
+</code></pre>
+<p>Название пакета принято писать в нижнем регистре, часто в виде обратного доменного имени (<code>com.company.project</code>), чтобы избежать конфликтов имён между разными организациями.</p>
+<p>Если <code>package</code> не указан, класс попадает в <strong>пакет по умолчанию (default package)</strong> — это допустимо для маленьких учебных программ, но не используется в реальных проектах.</p>
+<hr />
+<h3>2.4. Import (импорт)</h3>
+<p><code>import</code> подключает классы из других пакетов, чтобы можно было использовать их без указания полного пути.</p>
+<pre><code class="language-java">import java.util.ArrayList;   // импорт конкретного класса
+import java.util.*;           // импорт всех классов пакета java.util
+</code></pre>
+<p>Без импорта пришлось бы каждый раз писать полное имя класса:</p>
+<pre><code class="language-java">java.util.ArrayList&lt;Integer&gt; list = new java.util.ArrayList&lt;&gt;();
+</code></pre>
+<p>Пакет <code>java.lang</code> (содержащий базовые классы вроде <code>String</code>, <code>System</code>, <code>Math</code>) импортируется автоматически всегда, без явного <code>import</code>.</p>
+<hr />
+<h3>2.5. Объявление класса и модификаторы доступа</h3>
+<p>Общий синтаксис объявления класса:</p>
+<pre><code class="language-java">[модификатор доступа] class ИмяКласса {
+    // тело класса
+}
+</code></pre>
+<p><strong>Модификаторы доступа для класса верхнего уровня:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Модификатор</th>
+<th>Кто имеет доступ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td>Класс виден из любого другого пакета</td>
+</tr>
+<tr>
+<td><em>(отсутствует, package-private)</em></td>
+<td>Класс виден только внутри своего пакета</td>
+</tr>
+</tbody>
+</table>
+<p>Важное правило: если класс объявлен как <code>public</code>, имя файла <strong>обязательно</strong> должно совпадать с именем класса (с учётом регистра), и в одном файле может быть только <strong>один</strong> <code>public</code>-класс.</p>
+<pre><code class="language-java">// Файл: Animal.java
+public class Animal {   // OK — имя файла совпадает с именем класса
+    ...
+}
+</code></pre>
+<hr />
+<h3>2.6. Модификаторы доступа для членов класса (полей и методов)</h3>
+<p>Внутри класса у полей, методов и конструкторов также есть модификаторы доступа, определяющие уровень видимости:</p>
+<table>
+<thead>
+<tr>
+<th>Модификатор</th>
+<th style="text-align: center;">Тот же класс</th>
+<th style="text-align: center;">Тот же пакет</th>
+<th style="text-align: center;">Класс-наследник (другой пакет)</th>
+<th style="text-align: center;">Весь мир</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>private</code></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><em>(package-private, без модификатора)</em></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<p>Пример:</p>
+<pre><code class="language-java">public class Account {
+    private double balance;      // доступно только внутри класса Account
+
+    public double getBalance() { // доступно отовсюду
+        return balance;
+    }
+}
+</code></pre>
+<p>Такой подход — скрытие поля <code>balance</code> за <code>private</code> и предоставление доступа только через публичный метод <code>getBalance()</code> — называется <strong>инкапсуляцией</strong> и является одним из ключевых принципов ООП. Подробно инкапсуляцию разберём в теме «Object Oriented Programming in Java».</p>
+<hr />
+<h3>2.7. Поля класса (fields)</h3>
+<p>Поля — это переменные, объявленные внутри класса, но вне метода. Они описывают <strong>состояние</strong> объекта.</p>
+<pre><code class="language-java">public class Student {
+    String name;
+    int age;
+    double gpa;
+}
+</code></pre>
+<p>Каждый созданный объект класса <code>Student</code> будет иметь свой собственный набор значений этих полей.</p>
+<p>Подробно типы данных для полей разберём в следующей теме — <strong>Java Data Types</strong>.</p>
+<hr />
+<h3>2.8. Конструкторы</h3>
+<p><strong>Конструктор</strong> — специальный метод, который вызывается автоматически при создании объекта (<code>new</code>), и используется для инициализации полей.</p>
+<p>Особенности конструктора:</p>
+<ul>
+<li>Имя конструктора <strong>всегда совпадает с именем класса</strong>.</li>
+<li>У конструктора <strong>нет возвращаемого типа</strong> (даже <code>void</code> не пишется).</li>
+</ul>
+<pre><code class="language-java">public class Student {
+    String name;
+    int age;
+
+    // конструктор
+    public Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+}
+</code></pre>
+<p>Создание объекта с использованием конструктора:</p>
+<pre><code class="language-java">Student s1 = new Student(&quot;Анна&quot;, 20);
+</code></pre>
+<p>Ключевое слово <code>this</code> указывает на текущий объект и позволяет отличить поле класса (<code>this.name</code>) от параметра конструктора с таким же именем (<code>name</code>).</p>
+<p>Если ни одного конструктора не объявлено явно, компилятор автоматически создаёт <strong>конструктор по умолчанию</strong> без параметров и без тела.</p>
+<hr />
+<h3>2.9. Методы класса</h3>
+<p><strong>Метод</strong> — это блок кода, описывающий определённое <strong>поведение</strong> объекта.</p>
+<p>Общий синтаксис объявления метода:</p>
+<pre><code class="language-java">[модификатор доступа] [static] возвращаемыйТип имяМетода(параметры) {
+    // тело метода
+    return значение; // если возвращаемый тип не void
+}
+</code></pre>
+<p>Пример:</p>
+<pre><code class="language-java">public class Calculator {
+    public int add(int a, int b) {
+        return a + b;
+    }
+}
+</code></pre>
+<p>Подробный разбор методов, перегрузки, параметров по значению и т.д. — тема <strong>Methods</strong>, которую разберём отдельно чуть позже.</p>
+<hr />
+<h3>2.10. Поле main — точка входа</h3>
+<p>Как уже упоминалось в предыдущей теме, метод <code>main</code> — это точка, с которой JVM начинает выполнение программы:</p>
+<pre><code class="language-java">public static void main(String[] args) {
+    // код здесь
+}
+</code></pre>
+<p>Разберём каждое ключевое слово:</p>
+<ul>
+<li><code>public</code> — метод должен быть виден JVM извне класса.</li>
+<li><code>static</code> — метод принадлежит самому классу, а не конкретному объекту (JVM вызывает его без создания объекта).</li>
+<li><code>void</code> — метод ничего не возвращает.</li>
+<li><code>main</code> — зарезервированное имя, распознаваемое JVM как точка входа.</li>
+<li><code>String[] args</code> — массив строк, через который в программу можно передать аргументы командной строки.</li>
+</ul>
+<hr />
+<h3>2.11. Полный пример: класс со всеми элементами</h3>
+<pre><code class="language-java">package com.school.students;
+
+import java.util.ArrayList;
+
+public class Student {
+
+    // Поля
+    private String name;
+    private int age;
+    private ArrayList&lt;Integer&gt; grades;
+
+    // Конструктор
+    public Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+        this.grades = new ArrayList&lt;&gt;();
+    }
+
+    // Методы
+    public void addGrade(int grade) {
+        grades.add(grade);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getAverageGrade() {
+        int sum = 0;
+        for (int g : grades) {
+            sum += g;
+        }
+        return grades.isEmpty() ? 0 : (double) sum / grades.size();
+    }
+}
+</code></pre>
+<hr />
+<h3>2.12. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Класс</td>
+<td>Шаблон, описывающий поля и методы объектов данного типа</td>
+</tr>
+<tr>
+<td>Package</td>
+<td>Пространство имён, группирующее связанные классы</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>Подключение классов из других пакетов</td>
+</tr>
+<tr>
+<td>Поле (field)</td>
+<td>Переменная, описывающая состояние объекта</td>
+</tr>
+<tr>
+<td>Метод</td>
+<td>Блок кода, описывающий поведение объекта</td>
+</tr>
+<tr>
+<td>Конструктор</td>
+<td>Специальный метод для инициализации объекта при его создании</td>
+</tr>
+<tr>
+<td>Инкапсуляция</td>
+<td>Сокрытие внутреннего состояния объекта через модификаторы доступа</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2.13. Краткое резюме</h3>
+<ul>
+<li>Весь код в Java находится внутри классов; класс — это шаблон для создания объектов.</li>
+<li>Структура файла строго упорядочена: package → import → объявление класса → поля → конструкторы → методы.</li>
+<li>Модификаторы доступа (<code>private</code>, package-private, <code>protected</code>, <code>public</code>) управляют видимостью класса и его членов.</li>
+<li>Конструктор одноимён с классом, не имеет возвращаемого типа и инициализирует поля объекта.</li>
+<li>Метод <code>main</code> — точка входа, с которой JVM начинает выполнение программы.</li>
+</ul>
+      <div class="next-topic">
+        <em>Следующая тема:</em> </em><em>Java Data Types</em><em> — разберём примитивные и ссылочные типы данных, диапазоны значений и преобразование типов.
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Statements — Lesson 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .topbar{padding:12px 18px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=EN" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=EN">Lessons & Tasks</a>
+      <a class="menu-item soon" href="#" title="Coming soon">Tests</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN" class="active">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Module 1: Java Programming Language</h1>
+      <h2>Java Statements</h2>
+
+<h3>6.1. What a Statement Is and How It Differs From an Expression</h3>
+<p>Before diving into specific constructs, it's important to understand one basic distinction that often confuses beginners.</p>
+<p>An <strong>expression</strong> is code that <strong>evaluates to and returns a value</strong>:</p>
+<pre><code class="language-java">5 + 3          // an expression, returns 8
+age &gt;= 18      // an expression, returns a boolean
+&quot;Hello&quot;.length() // an expression, returns an int
+</code></pre>
+<p>A <strong>statement</strong> is a <strong>complete instruction</strong> that performs an action. It may contain expressions inside it, but doesn't return a value itself:</p>
+<pre><code class="language-java">int result = 5 + 3;        // this is a statement (uses the expression 5 + 3 inside)
+if (age &gt;= 18) { ... }     // this is a statement (uses the expression age &gt;= 18 as a condition)
+System.out.println(&quot;Hi&quot;); // this is a statement
+</code></pre>
+<p>In this topic, we cover <strong>statements</strong> — constructs that control the flow of program execution: conditionals and loops. They determine which code runs, in what order, and how many times.</p>
+<hr />
+<h3>6.2. The if Statement</h3>
+<p>The simplest form is a plain <code>if</code>:</p>
+<pre><code class="language-java">if (condition) {
+    // runs only if condition == true
+}
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">int age = 20;
+if (age &gt;= 18) {
+    System.out.println(&quot;Access granted&quot;);
+}
+</code></pre>
+<p><strong>Important:</strong> if the body of <code>if</code> is a single line, the curly braces can technically be omitted:</p>
+<pre><code class="language-java">if (age &gt;= 18)
+    System.out.println(&quot;Access granted&quot;);
+</code></pre>
+<p>But this is considered bad practice — it's easy to accidentally "lose" a second line while editing the code, thinking it also belongs to the <code>if</code>:</p>
+<pre><code class="language-java">if (age &gt;= 18)
+    System.out.println(&quot;Access granted&quot;);
+    System.out.println(&quot;This runs ALWAYS, not just when age &gt;= 18!&quot;); // a trap!
+</code></pre>
+<p>So it's recommended to <strong>always</strong> use curly braces, even for a single line.</p>
+<hr />
+<h3>6.3. if-else and Chains of else if</h3>
+<pre><code class="language-java">int age = 15;
+
+if (age &gt;= 18) {
+    System.out.println(&quot;Adult&quot;);
+} else {
+    System.out.println(&quot;Minor&quot;);
+}
+</code></pre>
+<p>For multiple options, a chain of <code>else if</code> is used:</p>
+<pre><code class="language-java">int score = 75;
+
+if (score &gt;= 90) {
+    System.out.println(&quot;Grade: A&quot;);
+} else if (score &gt;= 75) {
+    System.out.println(&quot;Grade: B&quot;);
+} else if (score &gt;= 60) {
+    System.out.println(&quot;Grade: C&quot;);
+} else {
+    System.out.println(&quot;Grade: F&quot;);
+}
+</code></pre>
+<p><strong>An important note on evaluation order:</strong> conditions are checked sequentially from top to bottom, and only the <strong>first</strong> block whose condition turns out <code>true</code> runs — the rest aren't even checked. So the order of conditions matters: if we had placed <code>score &gt;= 60</code> before <code>score &gt;= 90</code>, then for <code>score = 95</code> the wrong (first-matching, but not the most precise) block would have run.</p>
+<hr />
+<h3>6.4. The switch Statement (Classic)</h3>
+<p><code>switch</code> is a convenient alternative to a long <code>if-else if</code> chain when comparing <strong>one</strong> variable against several specific values:</p>
+<pre><code class="language-java">int day = 3;
+String dayName;
+
+switch (day) {
+    case 1:
+        dayName = &quot;Monday&quot;;
+        break;
+    case 2:
+        dayName = &quot;Tuesday&quot;;
+        break;
+    case 3:
+        dayName = &quot;Wednesday&quot;;
+        break;
+    default:
+        dayName = &quot;Unknown day&quot;;
+}
+
+System.out.println(dayName); // Wednesday
+</code></pre>
+<p><strong>Rules of the classic switch:</strong></p>
+<ul>
+<li>Comparison is possible with these types: <code>byte</code>, <code>short</code>, <code>char</code>, <code>int</code> (and their wrapper classes), <code>String</code>, <code>enum</code>.</li>
+<li><code>default</code> is an optional block, triggered if no <code>case</code> matches.</li>
+<li><code>break</code> ends execution of the <code>switch</code> — without it, execution <strong>falls through</strong> into the next <code>case</code> (this is called <strong>fall-through</strong>).</li>
+</ul>
+<p><strong>Fall-through — a common trap for beginners:</strong></p>
+<pre><code class="language-java">int day = 2;
+switch (day) {
+    case 1:
+        System.out.println(&quot;Monday&quot;);
+    case 2:
+        System.out.println(&quot;Tuesday&quot;);
+    case 3:
+        System.out.println(&quot;Wednesday&quot;);
+        break;
+    default:
+        System.out.println(&quot;Another day&quot;);
+}
+</code></pre>
+<p>Output for <code>day = 2</code>:</p>
+<pre><code>Tuesday
+Wednesday
+</code></pre>
+<p>Although only "Tuesday" was expected — because there's no <code>break</code> after <code>case 2</code>, execution "fell through" into <code>case 3</code>. This behavior is sometimes used intentionally (for example, to make several <code>case</code>s lead to the same result), but more often it's a source of bugs.</p>
+<hr />
+<h3>6.5. The Modern switch Expression (Java 14+)</h3>
+<p>Starting with Java 14, a new, safer syntax appeared — <strong>switch as an expression</strong>, using an arrow <code>-&gt;</code>:</p>
+<pre><code class="language-java">int day = 3;
+String dayName = switch (day) {
+    case 1 -&gt; &quot;Monday&quot;;
+    case 2 -&gt; &quot;Tuesday&quot;;
+    case 3 -&gt; &quot;Wednesday&quot;;
+    default -&gt; &quot;Unknown day&quot;;
+};
+
+System.out.println(dayName); // Wednesday
+</code></pre>
+<p><strong>Advantages of this syntax:</strong></p>
+<ul>
+<li>No <code>break</code> is needed — fall-through is simply impossible, each branch executes in isolation.</li>
+<li>The <code>switch</code> immediately returns a value and is assigned to a variable — more compact and safer.</li>
+<li>Several values can be combined in one branch, separated by commas:</li>
+</ul>
+<pre><code class="language-java">String type = switch (day) {
+    case 1, 2, 3, 4, 5 -&gt; &quot;Weekday&quot;;
+    case 6, 7 -&gt; &quot;Weekend&quot;;
+    default -&gt; &quot;Invalid day&quot;;
+};
+</code></pre>
+<p>If a branch needs several lines of code, a block with the <code>yield</code> keyword is used to return a value:</p>
+<pre><code class="language-java">String result = switch (day) {
+    case 1, 2, 3, 4, 5 -&gt; {
+        System.out.println(&quot;Checking weekday&quot;);
+        yield &quot;Weekday&quot;;
+    }
+    default -&gt; &quot;Weekend&quot;;
+};
+</code></pre>
+<hr />
+<h3>6.6. The while Loop</h3>
+<p>Executes the loop body <strong>while</strong> the condition is true. The condition is checked <strong>before</strong> each iteration:</p>
+<pre><code class="language-java">int i = 0;
+while (i &lt; 5) {
+    System.out.println(&quot;Iteration: &quot; + i);
+    i++;
+}
+</code></pre>
+<p>Output: <code>Iteration: 0</code> ... <code>Iteration: 4</code> (5 repetitions).</p>
+<p><strong>Important:</strong> if the condition is initially <code>false</code>, the loop body doesn't run <strong>even once</strong>:</p>
+<pre><code class="language-java">int i = 10;
+while (i &lt; 5) {
+    System.out.println(&quot;This never prints&quot;);
+}
+</code></pre>
+<p><strong>An infinite loop</strong> is a classic beginner's mistake — forgetting to change the condition variable inside the loop body:</p>
+<pre><code class="language-java">int i = 0;
+while (i &lt; 5) {
+    System.out.println(i); // i never changes — the loop will run forever!
+}
+</code></pre>
+<hr />
+<h3>6.7. The do-while Loop</h3>
+<p>Similar to <code>while</code>, but the condition is checked <strong>after</strong> the body runs — meaning the body is guaranteed to run <strong>at least once</strong>, even if the condition is initially false:</p>
+<pre><code class="language-java">int i = 10;
+do {
+    System.out.println(&quot;This runs once: &quot; + i);
+    i++;
+} while (i &lt; 5);
+</code></pre>
+<p>Even with <code>i = 10</code> (the condition <code>i &lt; 5</code> is initially <code>false</code>), the line prints once — because the check happens only after the first pass.</p>
+<p><strong>When to use <code>do-while</code>:</strong> a classic example is a program's menu, which needs to be shown to the user at least once before checking whether to continue:</p>
+<pre><code class="language-java">String command;
+do {
+    command = readUserInput(); // suppose this function reads the user's input
+    process(command);
+} while (!command.equals(&quot;exit&quot;));
+</code></pre>
+<hr />
+<h3>6.8. The Classic for Loop</h3>
+<p>The most convenient choice when the number of repetitions is known in advance. It has three parts, separated by <code>;</code>:</p>
+<pre><code class="language-java">for (initialization; condition; step) {
+    // loop body
+}
+</code></pre>
+<pre><code class="language-java">for (int i = 0; i &lt; 5; i++) {
+    System.out.println(&quot;Iteration: &quot; + i);
+}
+</code></pre>
+<p>Breaking it down:</p>
+<ul>
+<li><strong>Initialization</strong> (<code>int i = 0</code>) — runs once, before the loop starts.</li>
+<li><strong>Condition</strong> (<code>i &lt; 5</code>) — checked before every iteration; if <code>false</code>, the loop ends.</li>
+<li><strong>Step</strong> (<code>i++</code>) — runs after every iteration.</li>
+</ul>
+<p>All three parts are <strong>optional</strong> — you can write an empty loop:</p>
+<pre><code class="language-java">for (;;) {
+    // an infinite loop, equivalent to while(true)
+}
+</code></pre>
+<p>You can declare and update several variables at once:</p>
+<pre><code class="language-java">for (int i = 0, j = 10; i &lt; j; i++, j--) {
+    System.out.println(i + &quot; &quot; + j);
+}
+</code></pre>
+<hr />
+<h3>6.9. The Enhanced for Loop (for-each)</h3>
+<p>A special, simplified form for iterating over the elements of an array or collection, without needing to manually work with indices:</p>
+<pre><code class="language-java">int[] numbers = {10, 20, 30, 40};
+
+for (int num : numbers) {
+    System.out.println(num);
+}
+</code></pre>
+<p>Reads as "for each <code>num</code> in <code>numbers</code>".</p>
+<p><strong>A limitation of for-each:</strong> you can't get the current element's index, and you can't modify the original array/collection through the loop variable (for primitives, it holds only a copy of the value):</p>
+<pre><code class="language-java">int[] numbers = {1, 2, 3};
+for (int num : numbers) {
+    num = num * 2; // only changes the local copy of num, NOT the array element!
+}
+System.out.println(numbers[0]); // still 1, not 2
+</code></pre>
+<p>If you need the index or need to modify array elements, use the classic <code>for</code>.</p>
+<hr />
+<h3>6.10. The break and continue Statements</h3>
+<p><strong><code>break</code></strong> — immediately stops execution of the loop (or <code>switch</code>) entirely:</p>
+<pre><code class="language-java">for (int i = 0; i &lt; 10; i++) {
+    if (i == 5) {
+        break; // the loop ends completely when i == 5
+    }
+    System.out.println(i);
+}
+// Prints: 0 1 2 3 4
+</code></pre>
+<p><strong><code>continue</code></strong> — skips the rest of the current iteration and moves to the next one (the condition is checked again):</p>
+<pre><code class="language-java">for (int i = 0; i &lt; 10; i++) {
+    if (i % 2 == 0) {
+        continue; // skip even numbers
+    }
+    System.out.println(i);
+}
+// Prints: 1 3 5 7 9
+</code></pre>
+<hr />
+<h3>6.11. Labeled Statements</h3>
+<p>Ordinary <code>break</code> and <code>continue</code> only affect the <strong>nearest</strong> enclosing loop. If loops are nested and you need to control the <strong>outer</strong> loop specifically, you use <strong>labels</strong>:</p>
+<pre><code class="language-java">outer:
+for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 3; j++) {
+        if (j == 1) {
+            continue outer; // moves to the next iteration of the OUTER loop, not the inner one
+        }
+        System.out.println(i + &quot; &quot; + j);
+    }
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>0 0
+1 0
+2 0
+</code></pre>
+<p><code>break</code> with a label works similarly — it completely ends the specified outer loop:</p>
+<pre><code class="language-java">outer:
+for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 3; j++) {
+        if (i == 1 &amp;&amp; j == 1) {
+            break outer; // ends the ENTIRE outer loop
+        }
+        System.out.println(i + &quot; &quot; + j);
+    }
+}
+</code></pre>
+<p>Output:</p>
+<pre><code>0 0
+0 1
+0 2
+1 0
+</code></pre>
+<p>Labels aren't used very often (usually they can be avoided by moving the logic into a separate method and using <code>return</code>), but it's useful to know this feature exists — especially for problems involving nested loops when searching in matrices.</p>
+<hr />
+<h3>6.12. Going Deeper: For Middle/Senior Developers</h3>
+<p>This section covers finer nuances that usually come up in real projects, code reviews, or Middle/Senior-level interviews.</p>
+<p><strong>1. Pattern Matching for switch (Java 21+)</strong></p>
+<p>Starting with Java 21, <code>switch</code> can check not just exact values but also the <strong>types</strong> of objects — this is called pattern matching for switch, and it logically extends the <code>instanceof</code> pattern matching we covered in the operators topic:</p>
+<pre><code class="language-java">Object obj = &quot;Hello&quot;;
+
+String result = switch (obj) {
+    case Integer i -&gt; &quot;This is a number: &quot; + i;
+    case String s -&gt; &quot;This is a string of length &quot; + s.length();
+    case null -&gt; &quot;This is null&quot;;
+    default -&gt; &quot;Unknown type&quot;;
+};
+System.out.println(result); // This is a string of length 5
+</code></pre>
+<p>Note that the modern switch can handle <code>case null</code> directly, without a separate <code>null</code> check before entering the construct — previously, <code>switch(obj)</code> would throw a <code>NullPointerException</code> if <code>obj</code> was <code>null</code>.</p>
+<p><strong>2. Guarded Patterns (conditions inside a case, Java 21+)</strong></p>
+<p>You can add an extra condition to a pattern match using <code>when</code>:</p>
+<pre><code class="language-java">Object obj = 15;
+
+String result = switch (obj) {
+    case Integer i when i &gt; 10 -&gt; &quot;A large number: &quot; + i;
+    case Integer i -&gt; &quot;A small number: &quot; + i;
+    default -&gt; &quot;Not a number&quot;;
+};
+System.out.println(result); // A large number: 15
+</code></pre>
+<p>Important: the order of branches matters — a more specific condition (<code>when i &gt; 10</code>) must come before the general case, otherwise it will never trigger.</p>
+<p><strong>3. Exhaustive switch With sealed Hierarchies</strong></p>
+<p>If a <code>switch</code> expression works with a <code>sealed</code> interface or class (a topic we'll cover in detail later, in <strong>Class types</strong>), the compiler can verify that <strong>all</strong> possible subtypes are covered, and in that case, <code>default</code> can be omitted entirely — the compiler guarantees completeness at compile time:</p>
+<pre><code class="language-java">sealed interface Shape permits Circle, Square {}
+record Circle(double radius) implements Shape {}
+record Square(double side) implements Shape {}
+
+double area = switch (shape) {
+    case Circle c -&gt; Math.PI * c.radius() * c.radius();
+    case Square s -&gt; s.side() * s.side();
+    // no default needed — the compiler knows no other Shape variants exist
+};
+</code></pre>
+<p>This gives a powerful guarantee: if a new <code>Shape</code> subtype is added later, the compiler will <strong>force</strong> you to update every <code>switch</code> that handles it — an error can't silently slip through to runtime.</p>
+<p><strong>4. Performance: switch on String vs. on int</strong></p>
+<p>The compiler translates a <code>switch</code> on <code>int</code> into an efficient jump table (<code>tableswitch</code>/<code>lookupswitch</code> at the bytecode level) — this runs in practically constant <code>O(1)</code> time, regardless of the number of <code>case</code>s. A <code>switch</code> on <code>String</code> works slightly differently under the hood: first the strings' hash codes (<code>hashCode()</code>) are compared, and if the hashes match, an exact comparison via <code>equals()</code> follows — meaning the actual speed is comparable to a <code>HashMap</code>, not to a linear scan through <code>if-else if</code>.</p>
+<p><strong>5. Loops and Performance: Avoid Expensive Calls in the Condition</strong></p>
+<p>A common mistake in real code is performing an "expensive" operation inside the loop condition on every iteration:</p>
+<pre><code class="language-java">// Suboptimal: list.size() may be called again on every iteration
+for (int i = 0; i &lt; list.size(); i++) { ... }
+
+// Better, if the size doesn't change during the loop:
+int size = list.size();
+for (int i = 0; i &lt; size; i++) { ... }
+</code></pre>
+<p>For <code>ArrayList</code>, the difference is negligible (<code>size()</code> is O(1)), but for some data structures or remote data sources (for example, the result of a network request), this can become a serious performance issue.</p>
+<p><strong>6. break/continue as an Alternative to Deep Nesting (the Early-Exit Pattern)</strong></p>
+<p>Experienced developers often use <code>continue</code> to reduce the nesting of conditions — the so-called <strong>guard clause / early exit</strong> approach, instead of deeply nested <code>if</code>s:</p>
+<pre><code class="language-java">// Deeply nested style (harder to read)
+for (User user : users) {
+    if (user.isActive()) {
+        if (user.hasPermission()) {
+            processUser(user);
+        }
+    }
+}
+
+// Early-exit style using continue (reads linearly, easier to follow)
+for (User user : users) {
+    if (!user.isActive()) continue;
+    if (!user.hasPermission()) continue;
+    processUser(user);
+}
+</code></pre>
+<p>Both versions work identically, but the second is generally considered more readable in the industry, especially with a larger number of conditions.</p>
+<p><strong>7. The Difference Between break in a switch and break in a Loop Containing a switch</strong></p>
+<p>A frequent source of bugs is a <code>switch</code> nested inside a loop. <code>break</code> inside a <code>switch</code> ends <strong>only the switch</strong>, not the enclosing loop:</p>
+<pre><code class="language-java">for (int i = 0; i &lt; 3; i++) {
+    switch (i) {
+        case 1:
+            break; // this only breaks out of the switch, the loop continues!
+        default:
+            System.out.println(&quot;Iteration: &quot; + i);
+    }
+}
+// Prints: Iteration: 0 / Iteration: 2 (for i=1 the switch ended via break, but the loop wasn't stopped)
+</code></pre>
+<p>If you need to break the outer loop specifically from inside the switch, you'll need a label (<code>break outer;</code>), as shown in section 6.11.</p>
+<hr />
+<h3>6.13. Key Terms From This Topic</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statement</td>
+<td>A complete instruction that performs an action (as opposed to an expression, which returns a value)</td>
+</tr>
+<tr>
+<td>Fall-through</td>
+<td>Execution "falling through" into the next <code>case</code> of a classic <code>switch</code> when there's no <code>break</code></td>
+</tr>
+<tr>
+<td>Switch expression</td>
+<td>The modern form of <code>switch</code> (Java 14+) with arrow syntax that returns a value</td>
+</tr>
+<tr>
+<td>Guard clause / early exit</td>
+<td>A coding style using early <code>continue</code>/<code>return</code> instead of deeply nested conditions</td>
+</tr>
+<tr>
+<td>Labeled statement</td>
+<td>A named loop that lets <code>break</code>/<code>continue</code> control an outer loop from a nested one</td>
+</tr>
+<tr>
+<td>Exhaustiveness (exhaustive switch)</td>
+<td>The compiler's guarantee that all possible variants of a sealed hierarchy's type are handled in a switch</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>6.14. Summary</h3>
+<ul>
+<li>A statement is a complete command (as opposed to an expression, which simply returns a value); statements are what determine the order in which a program executes.</li>
+<li><code>if-else if-else</code> is evaluated sequentially from top to bottom; only the first matching block runs.</li>
+<li>The classic <code>switch</code> is subject to fall-through without <code>break</code>; the modern switch expression (Java 14+) with <code>-&gt;</code> eliminates this problem and immediately returns a value.</li>
+<li><code>while</code> checks its condition before running the body (it may never run), while <code>do-while</code> checks after (it always runs at least once).</li>
+<li>The classic <code>for</code> is convenient when the number of repetitions is known in advance; <code>for-each</code> is for simply iterating over elements when you don't need an index.</li>
+<li><code>break</code> stops the loop/switch entirely; <code>continue</code> only moves to the next iteration; labels let you control an outer loop specifically from a nested one.</li>
+<li>At an advanced level: pattern matching and guarded patterns in switch (Java 21+), exhaustive switch over sealed types, performance nuances (<code>tableswitch</code> for int, hash-based comparison for String), and the early-exit style instead of deeply nested conditions.</li>
+</ul>
+      <div class="next-topic">
+        <em>Next topic:</em> </em><em>Java String class</em><em> — we'll cover the <code>String</code> class in detail, its immutability, its main methods, and the <code>StringBuilder</code> class.
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>
