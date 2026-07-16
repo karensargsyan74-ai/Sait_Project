@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Building Blocks — Урок 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .topbar{padding:12px 18px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU" class="active">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Модуль 1: Java Programming Language</h1>
+      <h2>Основные строительные блоки Java<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Java Building Blocks</span></h2>
+
+      <h3>4.1. Что относится к строительным блокам</h3>
+<p>Под «строительными блоками» понимают базовые элементы, из которых состоит любая Java-программа на самом низком уровне: переменные, идентификаторы, литералы, область видимости, блоки кода и порядок инициализации. Мы уже касались некоторых из этих понятий в предыдущих темах — здесь соберём их воедино и рассмотрим системно.</p>
+<hr />
+<h3>4.2. Идентификаторы</h3>
+<p><strong>Идентификатор</strong> — это имя, которое программист даёт переменной, методу, классу и т.д. К идентификаторам предъявляются строгие правила:</p>
+<ul>
+<li>Может содержать буквы, цифры, символ подчёркивания <code>_</code> и знак доллара <code>$</code>.</li>
+<li><strong>Не может начинаться с цифры.</strong></li>
+<li>Регистрозависим: <code>age</code> и <code>Age</code> — разные идентификаторы.</li>
+<li>Не может совпадать с зарезервированным словом Java (<code>class</code>, <code>int</code>, <code>if</code>, <code>return</code> и т.д.).</li>
+<li>Длина не ограничена.</li>
+</ul>
+<pre><code>int age;        // корректно
+int _age;       // корректно
+int $age;       // корректно (хотя используется редко)
+int 1age;       // ОШИБКА: начинается с цифры
+int my age;     // ОШИБКА: содержит пробел
+int class;      // ОШИБКА: зарезервированное слово
+</code></pre>
+<p><strong>Соглашения об именовании (code conventions)</strong>, принятые в Java-сообществе:</p>
+<table>
+<thead>
+<tr>
+<th>Элемент</th>
+<th>Стиль</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Переменные, методы</td>
+<td>camelCase</td>
+<td><code>studentAge</code>, <code>calculateSum()</code></td>
+</tr>
+<tr>
+<td>Классы, интерфейсы</td>
+<td>PascalCase</td>
+<td><code>Student</code>, <code>Runnable</code></td>
+</tr>
+<tr>
+<td>Константы</td>
+<td>UPPER_SNAKE_CASE</td>
+<td><code>MAX_SIZE</code>, <code>DEFAULT_NAME</code></td>
+</tr>
+<tr>
+<td>Пакеты</td>
+<td>всё строчными</td>
+<td><code>com.company.project</code></td>
+</tr>
+</tbody>
+</table>
+<p>Эти правила не проверяются компилятором (кроме зарезервированных слов), но их несоблюдение считается плохим тоном и затрудняет чтение кода другими разработчиками.</p>
+<hr />
+<h3>4.3. Переменные и их виды</h3>
+<p><strong>Переменная</strong> — это именованная область памяти для хранения значения определённого типа. В Java существует три вида переменных:</p>
+<p><strong>1. Локальные переменные</strong> — объявляются внутри метода, конструктора или блока кода. Существуют только во время выполнения этого блока и должны быть обязательно инициализированы явно перед использованием.</p>
+<pre><code>public void printSum() {
+    int a = 5;      // локальная переменная
+    int b = 10;
+    int sum = a + b;
+    System.out.println(sum);
+} // после выхода из метода a, b, sum перестают существовать
+</code></pre>
+<p><strong>2. Поля экземпляра (instance variables)</strong> — объявляются внутри класса, но вне метода, без модификатора <code>static</code>. У каждого объекта класса — своя копия таких переменных. Получают значение по умолчанию, если не инициализированы явно.</p>
+<pre><code>public class Student {
+    String name;   // поле экземпляра, по умолчанию null
+    int age;       // поле экземпляра, по умолчанию 0
+}
+</code></pre>
+<p><strong>3. Статические переменные (class variables)</strong> — объявляются с модификатором <code>static</code>. Существуют в единственном экземпляре, общем для всех объектов класса.</p>
+<pre><code>public class Student {
+    static int totalStudents = 0; // общая для всех объектов Student
+}
+</code></pre>
+<p>Подробно про <code>static</code> мы поговорим в теме про объектно-ориентированное программирование.</p>
+<hr />
+<h3>4.4. Значения по умолчанию</h3>
+<p>Важно чётко различать, какие переменные получают значение по умолчанию автоматически, а какие — нет:</p>
+<table>
+<thead>
+<tr>
+<th>Вид переменной</th>
+<th>Инициализация по умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Локальная переменная</td>
+<td><strong>Нет</strong> — обязательна явная инициализация</td>
+</tr>
+<tr>
+<td>Поле экземпляра</td>
+<td>Да (0, 0.0, false, null — в зависимости от типа)</td>
+</tr>
+<tr>
+<td>Статическая переменная</td>
+<td>Да (аналогично полям экземпляра)</td>
+</tr>
+</tbody>
+</table>
+<pre><code>public void method() {
+    int x;
+    System.out.println(x); // ОШИБКА КОМПИЛЯЦИИ: переменная x могла быть не инициализирована
+}
+</code></pre>
+<p>Это — одна из частых ошибок на экзаменах и собеседованиях: компилятор Java требует явной инициализации именно локальных переменных, но не полей класса.</p>
+<hr />
+<h3>4.5. Литералы</h3>
+<p><strong>Литерал</strong> — это фиксированное значение, записанное непосредственно в коде.</p>
+<pre><code>int a = 42;              // целочисленный литерал
+double d = 3.14;         // литерал с плавающей точкой
+char c = 'A';            // символьный литерал
+boolean b = true;        // логический литерал
+String s = "Hello";      // строковый литерал
+</code></pre>
+<p><strong>Целочисленные литералы</strong> можно записывать в разных системах счисления:</p>
+<pre><code>int decimal = 42;        // десятичная (по умолчанию)
+int binary = 0b101010;   // двоичная, префикс 0b
+int octal = 052;         // восьмеричная, префикс 0
+int hex = 0x2A;           // шестнадцатеричная, префикс 0x
+</code></pre>
+<p>Все четыре записи представляют одно и то же число — 42.</p>
+<p><strong>Разделитель разрядов</strong> для читаемости (с Java 7+):</p>
+<pre><code>int million = 1_000_000; // эквивалентно 1000000
+</code></pre>
+<p>Подчёркивания нельзя ставить в начале/конце числа или рядом с точкой в дробных числах.</p>
+<hr />
+<h3>4.6. Область видимости (Scope)</h3>
+<p><strong>Область видимости</strong> определяет, в какой части программы переменная доступна. В Java область видимости определяется фигурными скобками <code>{}</code> — блоком кода.</p>
+<pre><code>public class ScopeExample {
+    int classField = 1; // область видимости — весь класс
+
+    public void method() {
+        int methodVar = 2; // область видимости — весь метод
+
+        if (true) {
+            int blockVar = 3; // область видимости — только этот блок if
+            System.out.println(methodVar); // OK, methodVar доступна
+            System.out.println(classField); // OK, classField доступна
+        }
+
+        System.out.println(blockVar); // ОШИБКА: blockVar здесь уже не существует
+    }
+}
+</code></pre>
+<p><strong>Правило вложенности:</strong> переменная, объявленная во внешнем блоке, видна во всех вложенных блоках. Переменная, объявленная во внутреннем блоке, <strong>не видна</strong> за его пределами (после закрывающей <code>}</code>).</p>
+<p><strong>Важное ограничение Java:</strong> нельзя объявить локальную переменную с именем, которое уже используется другой локальной переменной в той же или охватывающей области видимости — в отличие от некоторых языков, здесь это вызовет ошибку компиляции (так называемое затенение переменных, shadowing, для локальных переменных запрещено):</p>
+<pre><code>public void method() {
+    int x = 5;
+    if (true) {
+        int x = 10; // ОШИБКА: переменная x уже определена в этой области
+    }
+}
+</code></pre>
+<hr />
+<h3>4.7. Блоки кода и порядок инициализации класса</h3>
+<p>Фигурные скобки образуют <strong>блок кода</strong>. Помимо обычных блоков (тело метода, тело <code>if</code>, тело цикла), в Java существуют специальные блоки инициализации:</p>
+<p><strong>Блок инициализации экземпляра (instance initializer block):</strong></p>
+<pre><code>public class Example {
+    int value;
+
+    { // блок инициализации экземпляра
+        value = 10;
+        System.out.println("Instance block выполнен");
+    }
+
+    public Example() {
+        System.out.println("Конструктор выполнен");
+    }
+}
+</code></pre>
+<p><strong>Статический блок инициализации (static initializer block):</strong></p>
+<pre><code>public class Example {
+    static int counter;
+
+    static { // статический блок, выполняется один раз при загрузке класса
+        counter = 100;
+        System.out.println("Static block выполнен");
+    }
+}
+</code></pre>
+<p><strong>Порядок выполнения при создании объекта:</strong></p>
+<ol>
+<li>Статические поля и статические блоки — один раз, при первой загрузке класса (в порядке появления в коде).</li>
+<li>Поля экземпляра и блоки инициализации экземпляра — при каждом создании объекта, в порядке появления в коде.</li>
+<li>Тело конструктора — выполняется последним.</li>
+</ol>
+<pre><code>public class Order {
+    static { System.out.println("1. Статический блок"); }
+    { System.out.println("3. Блок инициализации экземпляра"); }
+    public Order() { System.out.println("4. Конструктор"); }
+    static { System.out.println("2. Ещё один статический блок"); }
+}
+</code></pre>
+<p>При создании <code>new Order()</code> вывод будет:</p>
+<pre><code>1. Статический блок
+2. Ещё один статический блок
+3. Блок инициализации экземпляра
+4. Конструктор
+</code></pre>
+<p>Такие вопросы про порядок инициализации — классика Java-сертификаций (например, OCP/OCA) и собеседований.</p>
+<hr />
+<h3>4.8. Массивы как строительный блок (краткое упоминание)</h3>
+<p>Массивы — тоже базовый строительный элемент Java, но это настолько обширная тема, что мы посвятим ей отдельный урок — <strong>Java Array</strong>. Здесь только зафиксируем, что переменная-массив — это ссылочный тип, значение по умолчанию которого также <code>null</code>:</p>
+<pre><code>int[] numbers; // локальная переменная-массив, пока не инициализирована
+</code></pre>
+<hr />
+<h3>4.9. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Идентификатор</td>
+<td>Имя переменной, метода, класса и т.д., подчиняющееся правилам именования</td>
+</tr>
+<tr>
+<td>Локальная переменная</td>
+<td>Переменная, объявленная внутри метода/блока; требует явной инициализации</td>
+</tr>
+<tr>
+<td>Поле экземпляра</td>
+<td>Переменная класса без <code>static</code>; своя копия у каждого объекта</td>
+</tr>
+<tr>
+<td>Статическая переменная</td>
+<td>Переменная класса с <code>static</code>; общая для всех объектов</td>
+</tr>
+<tr>
+<td>Литерал</td>
+<td>Фиксированное значение, записанное прямо в коде</td>
+</tr>
+<tr>
+<td>Область видимости (scope)</td>
+<td>Часть программы, где переменная доступна для использования</td>
+</tr>
+<tr>
+<td>Блок инициализации</td>
+<td>Специальный блок <code>{}</code> (обычный или <code>static</code>) для инициализации полей</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>4.10. Краткое резюме</h3>
+<ul>
+<li>Идентификаторы в Java подчиняются строгим синтаксическим правилам и общепринятым соглашениям об именовании (camelCase, PascalCase, UPPER_SNAKE_CASE).</li>
+<li>Три вида переменных — локальные, поля экземпляра и статические поля — различаются областью видимости, временем жизни и правилами инициализации по умолчанию.</li>
+<li>Локальные переменные <strong>обязательно</strong> инициализируются явно перед использованием; поля класса получают значения по умолчанию автоматически.</li>
+<li>Литералы можно записывать в разных системах счисления и с разделителями разрядов для читаемости.</li>
+<li>Область видимости переменной ограничена блоком <code>{}</code>, в котором она объявлена; затенение локальных переменных запрещено.</li>
+<li>Порядок инициализации при создании объекта строго определён: статические блоки → блоки инициализации экземпляра → конструктор.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Java Operators</strong> — разберём арифметические, логические, побитовые операторы, операторы сравнения и приоритет их выполнения.
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Data Types — Lesson 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --code-accent:#7fb0ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+        <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU" class="active">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Модуль 1: Java Programming Language</h1>
+      <h2>Типы данных в Java<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Java Data Types</span></h2>
+
+<h3>3.1. Зачем нужны типы данных</h3>
+<p><strong>Тип данных</strong> определяет, какого рода значение может храниться в переменной, сколько памяти для него выделяется и какие операции с ним допустимы. Java — язык со <strong>строгой статической типизацией</strong>: тип каждой переменной определяется на этапе компиляции и не может измениться в процессе выполнения программы.</p>
+<pre><code class="language-java">int age = 25;       // age всегда будет хранить только целое число
+String name = &quot;Аня&quot;; // name всегда будет хранить только строку
+</code></pre>
+<p>Если попытаться присвоить переменной значение несовместимого типа — компилятор выдаст ошибку ещё до запуска программы. Это одна из причин, почему Java считается надёжным языком: множество ошибок отлавливается на этапе компиляции, а не во время работы программы у пользователя.</p>
+<p>Все типы данных в Java делятся на две большие группы: <strong>примитивные типы</strong> и <strong>ссылочные типы</strong>.</p>
+<hr />
+<h3>3.2. Примитивные типы данных</h3>
+<p><strong>Примитивные типы</strong> — это 8 встроенных базовых типов, которые хранят непосредственно значение (а не ссылку на объект в памяти). Они не являются объектами и работают максимально быстро.</p>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Размер</th>
+<th>Диапазон значений</th>
+<th>Значение по умолчанию</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td>8 бит</td>
+<td>от -128 до 127</td>
+<td>0</td>
+<td><code>byte b = 100;</code></td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>16 бит</td>
+<td>от -32 768 до 32 767</td>
+<td>0</td>
+<td><code>short s = 30000;</code></td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>32 бита</td>
+<td>от -2 147 483 648 до 2 147 483 647</td>
+<td>0</td>
+<td><code>int i = 100000;</code></td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>64 бита</td>
+<td>±9.2 × 10¹⁸</td>
+<td>0L</td>
+<td><code>long l = 100000L;</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>32 бита</td>
+<td>~6-7 значащих цифр</td>
+<td>0.0f</td>
+<td><code>float f = 3.14f;</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>64 бита</td>
+<td>~15-16 значащих цифр</td>
+<td>0.0d</td>
+<td><code>double d = 3.14159;</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>16 бит</td>
+<td>от 0 до 65 535 (символ Unicode)</td>
+<td>'\u0000'</td>
+<td><code>char c = 'A';</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>1 бит (условно)</td>
+<td><code>true</code> или <code>false</code></td>
+<td>false</td>
+<td><code>boolean flag = true;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Разберём группы подробнее.</p>
+<hr />
+<h3>3.3. Целочисленные типы: byte, short, int, long</h3>
+<p>Используются для хранения чисел без дробной части.</p>
+<pre><code class="language-java">byte smallNumber = 120;
+short mediumNumber = 25000;
+int regularNumber = 2_000_000;      // подчёркивания для читаемости — допустимо с Java 7+
+long bigNumber = 9_000_000_000L;    // суффикс L обязателен для long, иначе ошибка компиляции
+</code></pre>
+<p><strong>Важно про <code>long</code>:</strong> число без суффикса <code>L</code> по умолчанию считается типом <code>int</code>. Если оно превышает диапазон <code>int</code>, произойдёт ошибка компиляции, даже если переменная объявлена как <code>long</code>:</p>
+<pre><code class="language-java">long wrong = 9000000000;   // ОШИБКА: число слишком большое для int
+long correct = 9000000000L; // OK
+</code></pre>
+<p><strong>Какой тип выбирать?</strong> На практике <code>int</code> используется в подавляющем большинстве случаев (счётчики, индексы, обычные вычисления). <code>byte</code> и <code>short</code> применяются редко — в основном для экономии памяти в больших массивах или при работе с бинарными данными. <code>long</code> нужен, когда значения могут превысить ~2.1 миллиарда (например, временные метки в миллисекундах, идентификаторы записей в больших базах данных).</p>
+<hr />
+<h3>3.4. Типы с плавающей точкой: float, double</h3>
+<p>Используются для хранения дробных чисел.</p>
+<pre><code class="language-java">float price = 19.99f;      // суффикс f обязателен для float
+double pi = 3.14159265358979;
+</code></pre>
+<p><strong>Важный нюанс:</strong> число с дробной частью без суффикса по умолчанию считается типом <code>double</code>. Поэтому для <code>float</code> обязателен суффикс <code>f</code> (или <code>F</code>):</p>
+<pre><code class="language-java">float wrong = 3.14;   // ОШИБКА компиляции: несовместимые типы (double → float)
+float correct = 3.14f; // OK
+</code></pre>
+<p><strong>double используется значительно чаще</strong>, чем <code>float</code>, так как обладает большей точностью и является типом по умолчанию для дробных чисел в Java.</p>
+<p><strong>Важное предупреждение:</strong> типы <code>float</code> и <code>double</code> <strong>не подходят</strong> для точных денежных расчётов из-за особенностей представления дробных чисел в двоичной системе (некоторые десятичные дроби не могут быть представлены точно). Классический пример:</p>
+<pre><code class="language-java">System.out.println(0.1 + 0.2); // выведет 0.30000000000000004, а не 0.3
+</code></pre>
+<p>Для денежных операций в Java используется специальный класс <code>BigDecimal</code>, который мы рассмотрим в теме про классы.</p>
+<hr />
+<h3>3.5. Тип char</h3>
+<p><code>char</code> хранит <strong>один</strong> символ Unicode, заключённый в <strong>одинарные</strong> кавычки.</p>
+<pre><code class="language-java">char letter = 'A';
+char digit = '7';
+char unicodeChar = '\u0041'; // тоже 'A', через Unicode-код
+</code></pre>
+<p>Технически <code>char</code> — это 16-битное целое число без знака, поэтому с ним можно выполнять арифметические операции — Java автоматически использует числовой код символа (по таблице Unicode):</p>
+<pre><code class="language-java">char c = 'A';
+System.out.println((int) c);        // 65 — код символа 'A'
+char next = (char) (c + 1);
+System.out.println(next);           // 'B'
+</code></pre>
+<p>Важно не путать <code>char</code> (одинарные кавычки, один символ) со <code>String</code> (двойные кавычки, последовательность символов) — это принципиально разные типы.</p>
+<hr />
+<h3>3.6. Тип boolean</h3>
+<p><code>boolean</code> хранит только одно из двух значений: <code>true</code> или <code>false</code>. Используется в условиях, циклах и логических операциях.</p>
+<pre><code class="language-java">boolean isActive = true;
+boolean hasPermission = false;
+
+if (isActive) {
+    System.out.println(&quot;Пользователь активен&quot;);
+}
+</code></pre>
+<p>В отличие от некоторых языков (например, C, где <code>0</code> и <code>1</code> могут интерпретироваться как <code>false</code>/<code>true</code>), в Java <strong>никакое число нельзя автоматически преобразовать в boolean</strong> — это разные, несовместимые типы.</p>
+<hr />
+<h3>3.7. Ссылочные типы данных</h3>
+<p><strong>Ссылочный тип</strong> — это переменная, которая хранит не само значение, а <strong>ссылку (адрес)</strong> на объект, расположенный в памяти (в специальной области памяти — куче, heap). К ссылочным типам относятся:</p>
+<ul>
+<li>Классы (например, <code>String</code>, <code>ArrayList</code>, любой пользовательский класс)</li>
+<li>Интерфейсы</li>
+<li>Массивы</li>
+</ul>
+<pre><code class="language-java">String name = &quot;Иван&quot;;        // name хранит ссылку на объект String в памяти
+int[] numbers = {1, 2, 3};   // numbers хранит ссылку на массив в памяти
+Student student = new Student(&quot;Аня&quot;, 20); // student — ссылка на объект Student
+</code></pre>
+<p><strong>Ключевое отличие от примитивов:</strong> значением по умолчанию для необъявленной ссылочной переменной является <code>null</code> — то есть «ссылка в никуда», отсутствие объекта.</p>
+<pre><code class="language-java">String s;      // если это поле класса, по умолчанию будет null
+Student st;    // аналогично, null
+</code></pre>
+<p>Попытка вызвать метод или обратиться к полю объекта, который равен <code>null</code>, приведёт к ошибке времени выполнения <code>NullPointerException</code> — одной из самых частых ошибок у начинающих Java-разработчиков:</p>
+<pre><code class="language-java">String s = null;
+System.out.println(s.length()); // NullPointerException!
+</code></pre>
+<hr />
+<h3>3.8. Класс String — особый ссылочный тип</h3>
+<p><code>String</code> — не примитив, а полноценный класс, но благодаря особой поддержке на уровне языка используется почти как примитивный тип:</p>
+<pre><code class="language-java">String message = &quot;Привет, мир!&quot;; // без явного new
+</code></pre>
+<p>Важная особенность: строки в Java <strong>неизменяемы (immutable)</strong>. Любая операция, кажущаяся «изменением» строки, на самом деле создаёт новый объект в памяти:</p>
+<pre><code class="language-java">String s1 = &quot;Hello&quot;;
+s1 = s1 + &quot; World&quot;; // создаётся НОВЫЙ объект String, старый остаётся неизменным
+</code></pre>
+<p>Подробно класс <code>String</code> и его методы разберём в отдельной теме — <strong>Java String class</strong>.</p>
+<hr />
+<h3>3.9. Автоупаковка (autoboxing) и обёрточные классы (wrapper classes)</h3>
+<p>Для каждого примитивного типа в Java существует соответствующий <strong>обёрточный класс (wrapper class)</strong> — ссылочный тип, который «оборачивает» примитивное значение в объект:</p>
+<table>
+<thead>
+<tr>
+<th>Примитив</th>
+<th>Обёрточный класс</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td><code>Byte</code></td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td><code>Short</code></td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td><code>Integer</code></td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td><code>Long</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td><code>Float</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td><code>Double</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><code>Character</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>Boolean</code></td>
+</tr>
+</tbody>
+</table>
+<p>Это нужно, например, когда требуется работать с коллекциями (<code>ArrayList</code>, <code>HashMap</code> и т.д.), которые могут хранить только объекты, а не примитивы:</p>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;(); // нельзя ArrayList&lt;int&gt;
+numbers.add(5); // автоупаковка: 5 (int) автоматически превращается в Integer
+int first = numbers.get(0); // автораспаковка: Integer превращается обратно в int
+</code></pre>
+<p>Этот автоматический процесс преобразования называется <strong>autoboxing</strong> (примитив → объект) и <strong>unboxing</strong> (объект → примитив), и Java делает это незаметно для программиста.</p>
+<hr />
+<h3>3.10. Преобразование типов (Type Casting)</h3>
+<p>Иногда нужно преобразовать значение одного типа в другой. Различают два вида преобразования:</p>
+<p><strong>1. Расширяющее преобразование (widening, неявное)</strong> — из меньшего типа в больший, происходит автоматически, без потери данных:</p>
+<pre><code class="language-java">int myInt = 100;
+long myLong = myInt;      // int → long, автоматически
+double myDouble = myLong; // long → double, автоматически
+</code></pre>
+<p>Порядок расширения: <code>byte → short → int → long → float → double</code></p>
+<p><strong>2. Сужающее преобразование (narrowing, явное)</strong> — из большего типа в меньший, требует явного указания и может привести к потере данных:</p>
+<pre><code class="language-java">double myDouble = 9.99;
+int myInt = (int) myDouble;  // явное приведение, результат: 9 (дробная часть отбрасывается)
+
+int bigNumber = 300;
+byte myByte = (byte) bigNumber; // выход за диапазон byte (-128..127) → непредсказуемый результат
+</code></pre>
+<p><strong>Важно:</strong> при сужающем преобразовании дробная часть <strong>отбрасывается</strong>, а не округляется:</p>
+<pre><code class="language-java">int result = (int) 9.99; // result = 9, а НЕ 10
+</code></pre>
+<hr />
+<h3>3.11. Константы: ключевое слово final</h3>
+<p>Если значение переменной не должно изменяться после инициализации, используется модификатор <code>final</code> — по сути, это объявление константы:</p>
+<pre><code class="language-java">final double PI = 3.14159;
+final int MAX_USERS = 100;
+
+PI = 3.14; // ОШИБКА компиляции: невозможно изменить значение final-переменной
+</code></pre>
+<p>По соглашению, имена констант принято писать заглавными буквами с разделением через нижнее подчёркивание (<code>MAX_USERS</code>, <code>DEFAULT_TIMEOUT</code>).</p>
+<hr />
+<h3>3.12. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Примитивный тип</td>
+<td>Один из 8 встроенных базовых типов, хранящий значение напрямую</td>
+</tr>
+<tr>
+<td>Ссылочный тип</td>
+<td>Тип, хранящий ссылку на объект в памяти (куче)</td>
+</tr>
+<tr>
+<td>Автоупаковка (autoboxing)</td>
+<td>Автоматическое преобразование примитива в объект-обёртку</td>
+</tr>
+<tr>
+<td>Распаковка (unboxing)</td>
+<td>Автоматическое преобразование объекта-обёртки обратно в примитив</td>
+</tr>
+<tr>
+<td>Приведение типов (casting)</td>
+<td>Явное или неявное преобразование значения из одного типа в другой</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>Значение по умолчанию для ссылочного типа, означающее «нет объекта»</td>
+</tr>
+<tr>
+<td><code>NullPointerException</code></td>
+<td>Ошибка времени выполнения при обращении к <code>null</code>-объекту</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3.13. Краткое резюме</h3>
+<ul>
+<li>Java — язык со строгой статической типизацией: тип переменной фиксируется при объявлении и не меняется.</li>
+<li>8 примитивных типов делятся на целочисленные (<code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>), дробные (<code>float</code>, <code>double</code>), символьный (<code>char</code>) и логический (<code>boolean</code>).</li>
+<li>Ссылочные типы (классы, интерфейсы, массивы) хранят не значение, а ссылку на объект в памяти; значение по умолчанию — <code>null</code>.</li>
+<li><code>float</code>/<code>double</code> не подходят для точных денежных расчётов — для этого существует <code>BigDecimal</code>.</li>
+<li>Автоупаковка и распаковка позволяют использовать примитивы там, где формально требуются объекты (например, в коллекциях).</li>
+<li>Расширяющее преобразование типов происходит автоматически, сужающее — требует явного приведения и может привести к потере данных.</li>
+</ul>
+      <div class="next-topic">
+        <em>Следующая тема:</em> </em><em>Java Building Blocks</em><em> — разберём переменные, область видимости, литералы и базовые строительные элементы кода.
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+        const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

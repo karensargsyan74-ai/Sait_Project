@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Առաջադրանքներ — Ծանոթացում ծրագրավորմանը</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+    --green-50:#ecfdf5;
+    --green-700:#047857;
+    --green-line:#a7f3d0;
+    --orange-50:#fff7ed;
+    --orange-700:#c2410c;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 12px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 20px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  .subtitle{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin:-16px 0 28px;
+  }
+
+  .intro-note{
+    background:var(--blue-50);
+    border:1px solid var(--blue-100);
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:15px;
+    color:var(--blue-900);
+    margin-bottom:32px;
+  }
+
+  .task{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    background:#fff;
+  }
+
+  .task-theory{border-left:4px solid var(--blue-500);}
+  .task-practice{border-left:4px solid var(--orange-700);}
+
+  .task-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:10px;
+  }
+
+  .task-num{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+
+  .task-badge{
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .badge-theory{background:var(--blue-100);color:var(--blue-700);}
+  .badge-practice{background:var(--orange-50);color:var(--orange-700);}
+
+  .task-text{
+    font-size:16px;
+    margin:0 0 14px;
+  }
+
+  .task-text ul,.task-text ol{
+    margin:8px 0 0;
+    padding-left:20px;
+  }
+  .task-text li{margin-bottom:6px;}
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:16px 18px;
+    border-radius:10px;
+    overflow-x:auto;
+    margin:10px 0 0;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    line-height:1.6;
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:inherit;
+  }
+
+  .answer-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--blue-700);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:9px 16px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .answer-toggle:hover{background:var(--blue-900);}
+  .answer-toggle.is-open{background:var(--ink-soft);}
+
+  .answer{
+    display:none;
+    margin-top:14px;
+    padding:16px 18px;
+    background:var(--green-50);
+    border:1px solid var(--green-line);
+    border-radius:10px;
+    font-size:15px;
+    color:var(--green-700);
+  }
+  .answer.visible{display:block;}
+  .answer strong{color:var(--green-700);}
+
+  .lesson-link{
+    display:inline-block;
+    margin-top:8px;
+    font-size:14px;
+    color:var(--blue-700);
+    text-decoration:none;
+    font-weight:500;
+  }
+  .lesson-link:hover{text-decoration:underline;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .task-header{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=AM" aria-label="Գլխավոր էջ">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Դաս</div>
+        <div style="font-size:13px;opacity:.9">Ուսուցողական կայք</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item" href="../../../index.html?lang=AM">Դասեր և առաջադրանքներ</a>
+      <a class="menu-item" href="#">Թեստեր</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button active" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Մոդուլ 1: Java ծրագրավորման լեզու (առաջադրանքներ)</h1>
+      <h2>Ծանոթացում ծրագրավորմանը<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">(Ծրագրավորման ներածություն)</span></h2>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 1</div>
+            <p class="task-text">Ի՞նչ տարբերություն կա <strong>ալգորիթմի</strong> և <strong>ծրագրի</strong> միջև։ Բերեք կարճ օրինակ։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Ցույց տալ պատասխանը</button>
+        <div id="ans1" class="answer" role="region" aria-label="Պատասխան՝ հարց 1">
+          <strong>Պատասխան․</strong> Ալգորիթմը խնդրի լուծման համար նախատեսված քայլերի տրամաբանական հաջորդականություն է (այն կարելի է ներկայացնել բառերով, կեղծկոդով կամ բլոկ-սխեմայով)։ Ծրագիրը ալգորիթմ է, որը գրված է ծրագրավորման լեզվով և պատրաստ է համակարգչում կատարվելու։<br><br>
+          <strong>Օրինակ․</strong> «երկու թվերից մեծը գտնել» ալգորիթմը կարելի է նկարագրել բնական լեզվով, իսկ Java ծրագիրը դրա կոնկրետ իրագործումն է՝ լեզվի շարահյուսությամբ գրված կոդի տեսքով։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 2</div>
+            <p class="task-text">Թվարկեք <strong>ալգորիթմի հինգ հիմնական հատկությունները</strong> և յուրաքանչյուրը հակիրճ բացատրեք մեկ նախադասությամբ։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Ցույց տալ պատասխանը</button>
+        <div id="ans2" class="answer" role="region" aria-label="Պատասխան՝ հարց 2">
+          <strong>Պատասխան․</strong>
+          <ul>
+            <li><strong>Դիսկրետություն</strong> — ալգորիթմը բաղկացած է առանձին հաջորդական քայլերից։</li>
+            <li><strong>Որոշակիություն</strong> — յուրաքանչյուր քայլ միանշանակ է և չի ենթադրում տարբեր մեկնաբանություններ։</li>
+            <li><strong>Վերջավորություն</strong> — ալգորիթմը ավարտվում է քայլերի վերջավոր քանակից հետո։</li>
+            <li><strong>Զանգվածայնություն</strong> — ալգորիթմը լուծում է ոչ թե մեկ մասնավոր դեպք, այլ նույնատիպ խնդիրների դաս։</li>
+            <li><strong>Արդյունավետություն</strong> — ալգորիթմի կատարման արդյունքում ստացվում է ակնկալվող արդյունք։</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 3</div>
+            <p class="task-text">Բացատրեք <strong>կոմպիլյատորի</strong> և <strong>ինտերպրետատորի</strong> տարբերությունը։ Ինչպե՞ս է Java-ն համադրում այս երկու մոտեցումները։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Ցույց տալ պատասխանը</button>
+        <div id="ans3" class="answer" role="region" aria-label="Պատասխան՝ հարց 3">
+          <strong>Պատասխան․</strong> Կոմպիլյատորը սկզբնաղբյուրի ամբողջ կոդը նախապես փոխակերպում է մեքենայական կամ միջանկյալ կոդի (օրինակ՝ ստեղծում է <code>.class</code> ֆայլ)։ Ինտերպրետատորը կոդը կատարում է տող առ տող՝ գործարկման ընթացքում, առանց առանձին գործարկվող ֆայլ ստեղծելու։<br><br>
+          <strong>Java․</strong> սկզբնական կոդը (<code>.java</code>) <code>javac</code> կոմպիլյատորով կոմպիլացվում է բայթ-կոդի (<code>.class</code>)։ Այնուհետև JVM-ը կատարում է այդ բայթ-կոդը (ինտերպրետացիա և/կամ JIT կոմպիլացիա «թռիչքի ընթացքում»)։ Սա ապահովում է հարթակային անկախություն՝ WORA սկզբունքով։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 4</div>
+            <p class="task-text">Ի՞նչ տարբերություն կա <strong>JVM</strong>-ի, <strong>JRE</strong>-ի և <strong>JDK</strong>-ի միջև։ Java կոդ գրելու համար ո՞րն է անհրաժեշտ ծրագրավորողին։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Ցույց տալ պատասխանը</button>
+        <div id="ans4" class="answer" role="region" aria-label="Պատասխան՝ հարց 4">
+          <strong>Պատասխան․</strong>
+          <ul>
+            <li><strong>JVM</strong> — վիրտուալ մեքենա, որը կատարում է բայթ-կոդը։</li>
+            <li><strong>JRE</strong> — գործարկման միջավայր՝ JVM + ստանդարտ գրադարաններ (բավարար է պատրաստի ծրագրերը գործարկելու համար)։</li>
+            <li><strong>JDK</strong> — մշակողի փաթեթ՝ JRE + գործիքներ (<code>javac</code>, դեբագեր և այլն)։</li>
+          </ul>
+          Java կոդ <strong>գրելու</strong> համար անհրաժեշտ է <strong>JDK</strong>, քանի որ այն ներառում է կոմպիլյատորն ու մշակման գործիքները։
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 5</div>
+            <p class="task-text">Կազմեք ալգորիթմ համարակալված ցուցակի տեսքով՝ «Ինչպես ռոբոտը պատրաստի պանրով բուտերբրոդ»։ Ալգորիթմը պետք է լինի միանշանակ և վերջավոր (առնվազն 6 քայլ)։</p>
+          </div>
+          <span class="task-badge badge-practice">Գործնական</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Ցույց տալ պատասխանը</button>
+        <div id="ans5" class="answer" role="region" aria-label="Պատասխան՝ առաջադրանք 5">
+          <strong>Լուծման օրինակ․</strong>
+          <ol>
+            <li>Վերցնել երկու շերտ հաց։</li>
+            <li>Մեկ շերտը դնել ափսեի վրա։</li>
+            <li>Քսել կարագ (անհրաժեշտության դեպքում)։</li>
+            <li>Հացի վրա դնել պանրի շերտ։</li>
+            <li>Վերևից ծածկել երկրորդ շերտ հացով։</li>
+            <li>Ցանկության դեպքում կտրել բուտերբրոդը երկու մասի։</li>
+            <li>Մատուցել ափսեի մեջ։</li>
+          </ol>
+          Կարևոր է՝ քայլերը պետք է լինեն կոնկրետ։ «Պատրաստել համեղ» տեսակի ձևակերպումները խախտում են որոշակիության պահանջը։
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 6</div>
+            <p class="task-text">Յուրաքանչյուր դեպքում նշեք՝ ալգորիթմի ո՞ր հատկությունն է խախտված։</p>
+            <ol>
+              <li>«Կրկնել քայլը, մինչև ձանձրանաք»</li>
+              <li>«Ավելացնել մի քիչ շաքար՝ ըստ ճաշակի»</li>
+              <li>«Հաշվել թվերի գումարը 1-ից մինչև անվերջություն»</li>
+            </ol>
+          </div>
+          <span class="task-badge badge-practice">Գործնական</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Ցույց տալ պատասխանը</button>
+        <div id="ans6" class="answer" role="region" aria-label="Պատասխան՝ առաջադրանք 6">
+          <strong>Պատասխան․</strong>
+          <ol>
+            <li><strong>Վերջավորություն</strong> — «մինչև ձանձրանաք» պայմանը չի երաշխավորում ավարտ։</li>
+            <li><strong>Որոշակիություն</strong> — «մի քիչ» և «ըստ ճաշակի» ձևակերպումները սուբյեկտիվ են և երկիմաստ։</li>
+            <li><strong>Վերջավորություն</strong> — անվերջ գործողությունը չի ավարտվի քայլերի վերջավոր քանակով։</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 7</div>
+            <p class="task-text">Գրեք հետևյալ ալգորիթմի կեղծկոդը․ մուտքագրել երկու թիվ <code>a</code> և <code>b</code>, արտածել դրանց գումարը։</p>
+          </div>
+          <span class="task-badge badge-practice">Գործնական</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Ցույց տալ պատասխանը</button>
+        <div id="ans7" class="answer" role="region" aria-label="Պատասխան՝ առաջադրանք 7">
+          <strong>Լուծման օրինակ․</strong>
+<pre><code>ՍԿԻԶԲ
+  մուտքագրել a
+  մուտքագրել b
+  sum = a + b
+  արտածել sum
+ԱՎԱՐՏ</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 8</div>
+            <p class="task-text">Դասավորեք պարզ Java ծրագրի կյանքի ցիկլի փուլերը ճիշտ հերթականությամբ․</p>
+            <ul>
+              <li>A) JVM-ը կատարում է բայթ-կոդը</li>
+              <li>B) Գրում ենք <code>HelloWorld.java</code> ֆայլը</li>
+              <li>C) Գործարկում ենք <code>java HelloWorld</code> հրամանով</li>
+              <li>D) Կոմպիլացնում ենք՝ <code>javac HelloWorld.java</code></li>
+              <li>E) Ստանում ենք <code>HelloWorld.class</code> ֆայլը</li>
+            </ul>
+          </div>
+          <span class="task-badge badge-practice">Գործնական</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Ցույց տալ պատասխանը</button>
+        <div id="ans8" class="answer" role="region" aria-label="Պատասխան՝ առաջադրանք 8">
+          <strong>Պատասխան․</strong> B → D → E → C → A<br><br>
+          1. Գրում ենք սկզբնական կոդը (<code>.java</code>)<br>
+          2. Կոմպիլացնում ենք <code>javac</code>-ով<br>
+          3. Ստանում ենք բայթ-կոդը (<code>.class</code>)<br>
+          4. Գործարկում ենք <code>java</code>-ով<br>
+          5. JVM-ը կատարում է ծրագիրը
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 9</div>
+            <p class="task-text">Գրեք նվազագույն Java ծրագիր, որը կոնսոլում արտածում է տողը՝ <code>Բարև, Java!</code>։ Նշեք նաև դասի անունը և այն մեթոդը, որից սկսվում է կատարումը։</p>
+          </div>
+          <span class="task-badge badge-practice">Գործնական</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Ցույց տալ պատասխանը</button>
+        <div id="ans9" class="answer" role="region" aria-label="Պատասխան՝ առաջադրանք 9">
+          <strong>Լուծման օրինակ․</strong>
+<pre><code class="language-java">public class Greeting {
+    public static void main(String[] args) {
+        System.out.println("Բարև, Java!");
+    }
+}</code></pre>
+          Ֆայլը պետք է կոչվի <code>Greeting.java</code> (անունը պետք է համընկնի դասի անվան հետ)։ Մուտքի կետը <code>main</code> մեթոդն է։
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 10</div>
+            <p class="task-text">Համապատասխանեցրեք տերմինը և սահմանումը․</p>
+            <ul>
+              <li>1) Բայթ-կոդ</li>
+              <li>2) Սկզբնական կոդ</li>
+              <li>3) WORA</li>
+              <li>4) Աղբահավաքիչ</li>
+            </ul>
+            <p class="task-text" style="margin-top:8px;">Սահմանումներ․<br>
+            a) Մարդու կողմից գրված կոդ <code>.java</code> ֆայլում<br>
+            b) «Գրի՛ր մեկ անգամ — գործարկի՛ր ամենուր»<br>
+            c) Միջանկյալ կոդ JVM-ի համար<br>
+            d) Չօգտագործվող հիշողության ավտոմատ ազատում</p>
+          </div>
+          <span class="task-badge badge-practice">Գործնական</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Ցույց տալ պատասխանը</button>
+        <div id="ans10" class="answer" role="region" aria-label="Պատասխան՝ առաջադրանք 10">
+          <strong>Պատասխան․</strong>
+          <ul>
+            <li>1 → c) Բայթ-կոդ — միջանկյալ կոդ JVM-ի համար</li>
+            <li>2 → a) Սկզբնական կոդ — կոդ <code>.java</code> ֆայլում</li>
+            <li>3 → b) WORA — «Գրի՛ր մեկ անգամ — գործարկի՛ր ամենուր»</li>
+            <li>4 → d) Աղբահավաքիչ — հիշողության ավտոմատ ազատում</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], showAnswer: 'Показать ответ', hideAnswer: 'Скрыть ответ' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], showAnswer: 'Show answer', hideAnswer: 'Hide answer' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], showAnswer: 'Ցույց տալ պատասխանը', hideAnswer: 'Թաքցնել պատասխանը' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+    const logoLink = document.querySelector('.logo');
+    const menuHome = menuEls[0];
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+    });
+    if (logoLink) logoLink.href = `../../../index.html?lang=${currentLang}`;
+    if (menuHome) menuHome.href = `../../../index.html?lang=${currentLang}`;
+
+    document.querySelectorAll('.answer-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const answer = document.getElementById(targetId);
+        if (!answer) return;
+
+        const isOpen = answer.classList.toggle('visible');
+        btn.classList.toggle('is-open', isOpen);
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        btn.textContent = isOpen ? dict.hideAnswer : dict.showAnswer;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>

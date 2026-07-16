@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Список уроков</title>
+  <style>
+    :root{--bg:#fafbfc;--panel:#eceff1;--card:#fff;--accent:#1a73e8;--muted:#6b7280}
+    html,body{height:100%;margin:0;font-family:Arial,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#111}
+    .topbar{display:flex;align-items:center;justify-content:space-between;background:var(--accent);color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+    .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--accent);border-radius:8px;font-size:18px}
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+    .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+    .lang-switcher{display:flex;gap:8px}
+    .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+    .lang-button.active{background:#fff;color:var(--accent);border-color:#fff}
+
+    main{display:flex;justify-content:center;padding:32px}
+    .panel{width:880px;background:var(--panel);padding:22px;border-radius:14px;box-shadow:0 8px 30px rgba(15,23,42,0.06)}
+    .panel h2{margin:0 0 14px 0}
+
+    .accordion{display:flex;flex-direction:column;gap:12px}
+    .section{background:#fff;border-radius:8px;overflow:hidden}
+    .section-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer}
+    .section-title{font-weight:600}
+    .toggle-icon{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#111;color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+    .section-body{padding:8px 16px 16px;display:none}
+    .lesson-item{padding:10px 12px;border-radius:6px;margin:6px 0;display:flex;justify-content:space-between;align-items:center}
+    .lesson-item:hover{background:#f1f7ff}
+    .lesson-name{font-size:14px}
+    .lesson-links{display:flex;gap:2cm;align-items:center;justify-content:flex-end;min-width:12rem}
+    .lesson-link{color:var(--accent);font-size:13px;text-decoration:none}
+    .lesson-link:hover{text-decoration:underline}
+    .lesson-link.disabled{color:var(--muted);pointer-events:none;cursor:default}
+    .footer-note{margin-top:16px;color:var(--muted);font-size:13px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+      <div class="logo">
+        <div class="icon">J</div>
+        <div>
+          <div id="logoTitle">Уроки Java</div>
+          <div id="logoSubtitle" style="font-size:13px;opacity:.9">Обучающий сайт</div>
+        </div>
+      </div>
+
+      <div class="menu">
+        <a class="menu-item active" href="#">Уроки и задания</a>
+        <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+      </div>
+
+      <div class="lang-switcher">
+        <button class="lang-button">EN</button>
+        <button class="lang-button">RU</button>
+        <button class="lang-button">AM</button>
+      </div>
+  </div>
+
+  <main>
+    <div class="panel">
+      <h2 id="panelTitle">Курсы и уроки</h2>
+      <div id="accordion" class="accordion" role="list"></div>
+      <div id="footerNote" class="footer-note">Нажмите на «+», чтобы раскрыть раздел. Выберите «Урок» или «Задания».</div>
+    </div>
+  </main>
+
+  <script>
+    // Поддержка языков: 'RU', 'EN', 'AM'
+    const params = new URLSearchParams(window.location.search);
+    const langFromUrl = params.get('lang')?.toUpperCase();
+    let activeLang = ['RU','EN','AM'].includes(langFromUrl) ? langFromUrl : 'EN';
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], lessonLabel: 'Урок', tasksLabel: 'Задания', emptyLessons: 'Уроки пока не добавлены.', testsSoon: 'Скоро', panelTitle: 'Курсы и уроки', footerNote: 'Нажмите на «+», чтобы раскрыть раздел. Выберите «Урок» или «Задания».' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], lessonLabel: 'Lesson', tasksLabel: 'Tasks', emptyLessons: 'No lessons added yet.', testsSoon: 'Coming soon', panelTitle: 'Courses & Lessons', footerNote: 'Click + to expand a section. Choose «Lesson» or «Tasks».' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], lessonLabel: 'Դաս', tasksLabel: 'Առաջադրանքներ', emptyLessons: 'Դասեր դեռ չեն ավելացվել։', testsSoon: 'Շուտով', panelTitle: 'Կուրսեր և դասեր', footerNote: 'Սեղմեք «+» նշանին՝ բաժինը բացելու համար: Ընտրեք «Դաս» կամ «Առաջադրանքներ»:' }
+    };
+
+    const sections = [
+      {
+        title: { RU: 'Язык программирования Java', EN: 'Java programming language', AM: 'Java ծրագրավորման լեզու' },
+        lessons: [
+          { title: { RU: 'Введение в программирование', EN: 'Introduction to Programming', AM: 'Ծանոթացում ծրագրավորմանը' }, path: { RU: 'lessons/001 Java programming language/RU/01_introduction_to_programming.html', EN: 'lessons/001 Java programming language/EN/01_introduction_to_programming_EN.html', AM: 'lessons/001 Java programming language/AM/01_introduction_to_programming_AM.html' }, taskPath: { RU: 'Tasks/001 Java programming language/RU/01_introduction_to_programming_tasks.html', EN: 'Tasks/001 Java programming language/EN/01_introduction_to_programming_tasks_EN.html', AM: 'Tasks/001 Java programming language/AM/01_introduction_to_programming_tasks_AM.html' } },
+          { title: { RU: 'Структура класса', EN: 'Java Class Structure', AM: 'Java դասի կառուցվածք' }, path: { RU: 'lessons/001 Java programming language/RU/02_java_class_structure.html', EN: 'lessons/001 Java programming language/EN/02_java_class_structure_EN.html', AM: 'lessons/001 Java programming language/AM/02_java_class_structure_AM.html' }, taskPath: { RU: 'Tasks/001 Java programming language/RU/02_java_class_structure_tasks.html', EN: 'Tasks/001 Java programming language/EN/02_java_class_structure_tasks_EN.html', AM: 'Tasks/001 Java programming language/AM/02_java_class_structure_tasks_AM.html' } },
+          { title: { RU: 'Типы данных', EN: 'Java Data Types', AM: 'Java տվյալների տիպեր' }, path: { RU: 'lessons/001 Java programming language/RU/03_java_data_types.html', EN: 'lessons/001 Java programming language/EN/03_java_data_types_EN.html', AM: 'lessons/001 Java programming language/AM/03_java_data_types_AM.html' } },
+          { title: { RU: 'Основы Java', EN: 'Java Building Blocks', AM: 'Java կառուցվածքային բլոկներ' }, path: { RU: 'lessons/001 Java programming language/RU/04_java_building_blocks.html', EN: 'lessons/001 Java programming language/EN/04_java_building_blocks_EN.html', AM: 'lessons/001 Java programming language/AM/04_java_building_blocks_AM.html' } },
+          { title: { RU: 'Операторы Java', EN: 'Java Operators', AM: 'Java օպերատորներ' }, path: { RU: 'lessons/001 Java programming language/RU/05_java_operators.html', EN: 'lessons/001 Java programming language/EN/05_java_operators_EN.html', AM: 'lessons/001 Java programming language/AM/05_java_operators_AM.html' } },
+          { title: { RU: 'Операторы и выражения', EN: 'Java Statements', AM: 'Java հայտարարություններ' }, path: { RU: 'lessons/001 Java programming language/RU/06_java_statements.html', EN: 'lessons/001 Java programming language/EN/06_java_statements_EN.html', AM: 'lessons/001 Java programming language/AM/06_java_statements_AM.html' } },
+          { title: { RU: 'Класс String', EN: 'Java String Class', AM: 'String դասը Java-ում' }, path: { RU: 'lessons/001 Java programming language/RU/07_java_string_class.html', EN: 'lessons/001 Java programming language/EN/07_java_string_class_EN.html', AM: 'lessons/001 Java programming language/AM/07_java_string_class_AM.html' } },
+          { title: { RU: 'Массивы', EN: 'Java Arrays', AM: 'Java զանգվածներ' }, path: { RU: 'lessons/001 Java programming language/RU/08_java_array.html', EN: 'lessons/001 Java programming language/EN/08_java_array_EN.html', AM: 'lessons/001 Java programming language/AM/08_java_array_AM.html' } },
+          { title: { RU: 'Даты и время', EN: 'Dates and Time', AM: 'Ամսաթվեր և ժամանակ' }, path: { RU: 'lessons/001 Java programming language/RU/09_dates_and_times.html', EN: 'lessons/001 Java programming language/EN/09_dates_and_times_EN.html', AM: 'lessons/001 Java programming language/AM/09_dates_and_times_AM.html' } },
+          { title: { RU: 'ООП в Java', EN: 'OOP in Java', AM: 'ՕՕՊ Java-ում' }, path: { RU: 'lessons/001 Java programming language/RU/10_oop_in_java.html', EN: 'lessons/001 Java programming language/EN/10_oop_in_java_EN.html', AM: 'lessons/001 Java programming language/AM/10_oop_in_java_AM.html' } },
+          { title: { RU: 'Методы', EN: 'Methods', AM: 'Մեթոդներ' }, path: { RU: 'lessons/001 Java programming language/RU/11_methods.html', EN: 'lessons/001 Java programming language/EN/11_methods_EN.html', AM: 'lessons/001 Java programming language/AM/11_methods_AM.html' } },
+          { title: { RU: 'Необязательные спецификаторы', EN: 'Optional Specifiers', AM: 'Ընտրովի սահմանիչներ' }, path: { RU: 'lessons/001 Java programming language/RU/12_optional_specifiers.html', EN: 'lessons/001 Java programming language/EN/12_optional_specifiers_EN.html', AM: 'lessons/001 Java programming language/AM/12_optional_specifiers_AM.html' } },
+          { title: { RU: 'Типы классов', EN: 'Class Types', AM: 'Դասի տեսակներ' }, path: { RU: 'lessons/001 Java programming language/RU/13_class_types.html', EN: 'lessons/001 Java programming language/EN/13_class_types_EN.html', AM: 'lessons/001 Java programming language/AM/13_class_types_AM.html' } },
+          { title: { RU: 'Исключения', EN: 'Exceptions', AM: 'Բացառություններ' }, path: { RU: 'lessons/001 Java programming language/RU/14_exceptions.html', EN: 'lessons/001 Java programming language/EN/14_exceptions_EN.html', AM: 'lessons/001 Java programming language/AM/14_exceptions_AM.html' } }
+        ]
+      },
+      { title: { RU: 'Алгоритмы и структуры данных', EN: 'Algorithms & Data Structure', AM: 'Ալգորիթմներ և տվյալների կառուցվածքներ' }, lessons: [] },
+      { title: { RU: 'Клиент-серверная архитектура', EN: 'Client server architecture', AM: 'Հաճախորդ-սերվեր ճարտարապետություն' }, lessons: [] },
+      { title: { RU: 'Базы данных', EN: 'Database', AM: 'Տվյալների բազա' }, lessons: [] },
+      { title: { RU: 'ОС и многопоточность', EN: 'Operating Systems & Multithreading', AM: 'Օպերացիոն համակարգեր և բազմաթելություն' }, lessons: [] },
+      { title: { RU: 'Шаблоны проектирования', EN: 'Design Patterns', AM: 'Նախագծման նմուշներ' }, lessons: [] }
+    ];
+
+    const accordion = document.getElementById('accordion');
+    const openSections = new Set();
+
+    function updateUI(){
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', activeLang);
+      history.replaceState({}, '', url);
+
+      const logoTitleEl = document.getElementById('logoTitle');
+      const logoSubEl = document.getElementById('logoSubtitle');
+      const menuEls = document.querySelectorAll('.menu-item');
+      const panelTitleEl = document.getElementById('panelTitle');
+      const footerNoteEl = document.getElementById('footerNote');
+      const langBtns = document.querySelectorAll('.lang-button');
+      const dict = ui[activeLang] || ui.RU;
+      if(logoTitleEl) logoTitleEl.textContent = dict.logoTitle;
+      if(logoSubEl) logoSubEl.textContent = dict.logoSubtitle;
+      menuEls.forEach((m, i) => {
+        if(dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+        m.classList.toggle('active', i === 0);
+        m.classList.toggle('soon', i === 1);
+        if(i === 1) m.title = dict.testsSoon || '';
+      });
+      if(panelTitleEl && dict.panelTitle) panelTitleEl.textContent = dict.panelTitle;
+      if(footerNoteEl && dict.footerNote) footerNoteEl.textContent = dict.footerNote;
+      langBtns.forEach(b => b.classList.toggle('active', b.textContent.trim() === activeLang));
+      renderAccordion();
+    }
+
+    function renderAccordion(){
+      accordion.innerHTML = '';
+      const dict = ui[activeLang] || ui.RU;
+      sections.forEach((sec, idx)=>{
+        const section = document.createElement('div');
+        section.className = 'section';
+
+        const header = document.createElement('div');
+        header.className = 'section-header';
+        const titleText = (sec.title && sec.title[activeLang]) ? sec.title[activeLang] : sec.title.EN || '';
+        const isOpen = openSections.has(idx);
+        header.innerHTML = `<div class="section-title">${titleText}</div><div class="toggle-icon" aria-hidden>${isOpen ? '−' : '+'}</div>`;
+
+        const body = document.createElement('div');
+        body.className = 'section-body';
+        body.style.display = isOpen ? 'block' : 'none';
+
+        const lessonsForLang = (sec.lessons || []).filter(l => l.path && l.path[activeLang]);
+
+        if(lessonsForLang.length){
+          lessonsForLang.forEach(lesson =>{
+            const li = document.createElement('div');
+            li.className = 'lesson-item';
+            const nm = (lesson.title && lesson.title[activeLang]) ? lesson.title[activeLang] : nameFromPath(lesson.path[activeLang]);
+            const taskPath = lesson.taskPath && lesson.taskPath[activeLang];
+            const tasksClass = taskPath ? 'lesson-link' : 'lesson-link disabled';
+            const tasksHref = taskPath || '#';
+            li.innerHTML = `<div class="lesson-name">${nm}</div><div class="lesson-links"><a class="lesson-link" href="${lesson.path[activeLang]}">${dict.lessonLabel}</a><a class="${tasksClass}" href="${tasksHref}">${dict.tasksLabel}</a></div>`;
+            body.appendChild(li);
+          });
+        } else {
+          const empty = document.createElement('div');
+          empty.style.padding = '10px 12px';
+          empty.style.color = 'var(--muted)';
+          empty.textContent = dict.emptyLessons || ui.RU.emptyLessons;
+          body.appendChild(empty);
+        }
+
+        header.addEventListener('click', ()=>{
+          if (openSections.has(idx)) {
+            openSections.delete(idx);
+          } else {
+            openSections.add(idx);
+          }
+          renderAccordion();
+        });
+
+        section.appendChild(header);
+        section.appendChild(body);
+        accordion.appendChild(section);
+      });
+    }
+
+    function nameFromPath(p){
+      if(!p) return '';
+      const parts = p.split('/');
+      const file = parts.pop();
+      return file.replace(/\.html?$/i,'').replace(/_/g,' ').replace(/\s+EN$|\s+RU$|\s+AM$/,'');
+    }
+
+    document.querySelectorAll('.lang-button').forEach(btn =>{
+      btn.addEventListener('click', ()=>{
+        const lang = btn.textContent.trim();
+        if(['RU','EN','AM'].includes(lang)){
+          activeLang = lang;
+          updateUI();
+        }
+      });
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
