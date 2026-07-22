@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data structure in Java — Lesson 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blue-900:#0e2a63;--blue-700:#1450d1;--blue-500:#2f6fed;--blue-100:#e8f0fe;--blue-50:#f4f8ff;--ink:#182233;--ink-soft:#4b5768;--line:#e2e7f0;--code-bg:#0f1b33;--code-text:#dbe7ff;--paper:#ffffff;--page-bg:#eef2f9;}
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{background:var(--page-bg);font-family:'Inter',sans-serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .page{max-width:820px;margin:0 auto;padding:56px 24px 120px;}
+  .lesson-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:56px 64px;box-shadow:0 1px 2px rgba(20,40,90,.04),0 12px 40px -18px rgba(20,40,90,.18);}
+  h1{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--blue-700);margin:0 0 14px;}
+  h2{font-family:'Source Serif 4',serif;font-size:34px;font-weight:700;line-height:1.25;color:var(--ink);margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+  h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:600;color:var(--ink);margin:48px 0 16px;display:flex;align-items:baseline;gap:10px;}
+  h3::before{content:"";width:4px;height:20px;background:var(--blue-500);border-radius:2px;display:inline-block;transform:translateY(3px);}
+  p{font-size:16.5px;color:var(--ink);margin:0 0 16px;} strong{color:var(--blue-900);font-weight:600;}
+  ul,ol{margin:0 0 20px;padding-left:22px;} li{font-size:16.5px;margin-bottom:8px;}
+  code{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--blue-50);color:var(--blue-900);padding:2px 6px;border-radius:5px;border:1px solid var(--blue-100);}
+  pre{background:var(--code-bg);color:var(--code-text);padding:22px 24px;border-radius:12px;overflow-x:auto;margin:0 0 24px;box-shadow:0 8px 24px -12px rgba(15,27,51,.5);}
+  pre code{background:none;border:none;color:inherit;padding:0;font-size:13.5px;line-height:1.7;}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:15px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  thead tr{background:var(--blue-700);} th{color:#fff;text-align:left;font-weight:600;font-size:13.5px;padding:12px 16px;}
+  td{padding:12px 16px;border-top:1px solid var(--line);} tbody tr:nth-child(even){background:var(--blue-50);}
+  .next-topic{margin-top:52px;padding:20px 24px;background:var(--blue-50);border:1px dashed var(--blue-500);border-radius:12px;font-size:15px;color:var(--blue-900);}
+  .next-topic em{font-style:normal;} .next-topic strong{color:var(--blue-700);}
+  @media (max-width:680px){.lesson-card{padding:32px 22px;} h2{font-size:26px;}}
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center} .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=AM" aria-label="Գլխավոր էջ">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Դաս</div>
+        <div style="font-size:13px;opacity:.9">Ուսուցողական կայք</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=AM">Դասեր և առաջադրանքներ</a>
+      <a class="menu-item soon" href="#" title="Շուտով">Թեստեր</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button active" data-lang="AM">AM</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure</h1>
+      <h2>Տվյալների կառուցվածքներ Java-ում<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Data structure in Java</span></h2>
+
+<h3>7.1. Ինչու՞ է այս դասը</h3>
+<p>Մոդուլ 2-ը գնաց գաղափարներից դեպի իրականացումներ՝ տեսակավորում և որոնում, «բաժանիր և տիրիր», գծային և ոչ գծային կառուցվածքներ, հեշ-աղյուսակներ։ Այս դասը <strong>հավաքում</strong> է. ինչպես է ամեն ինչ երևում JDK-ում և ինչպես ընտրել դասը խնդրի համար՝ չշփոթելով ինտերֆեյսը իրականացման հետ։</p>
+<p>Java-ում գրեթե երբեք չեն ասում «տվյալները պահում եմ կարմիր-սև ծառում»։ Ասում են. «պետք է <code>Map</code>՝ բանալիների կարգով» → վերցնում են <code>TreeMap</code>։ Կամ. «պետք է արագ բառարան» → <code>HashMap</code>։ Դասը սովորեցնում է խոսել <em>պայմանագրերի</em> լեզվով (<code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Map</code>) և հիշել, թե ինչ կա յուրաքանչյուր հայտնի դասի հետևում։</p>
+<p><strong>Կարևոր է.</strong> լավ սովորություն է փոփոխականը հայտարարել ինտերֆեյսի տիպով, ստեղծել՝ կոնկրետ իրականացումով՝</p>
+<pre><code class="language-java">List&lt;String&gt; names = new ArrayList&lt;&gt;();
+Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+</code></pre>
+<p>Այդպես կոդը կախված է գործողությունների պայմանագրից, ոչ թե պատահական իրականացումից։</p>
+<hr />
+
+<h3>7.2. Collections Framework-ի քարտեզը</h3>
+<p><code>java.util</code> փաթեթը կառուցված է մի քանի արմատային գաղափարների շուրջ՝</p>
+<ul>
+<li><strong><code>Collection&lt;E&gt;</code></strong> —— տարրերի խումբ (ցուցակներ, բազմություններ, հերթեր);</li>
+<li><strong><code>Map&lt;K,V&gt;</code></strong> —— առանձին. բանալի–արժեք զույգեր (<code>Collection</code>-ի ժառանգ չէ);</li>
+<li><strong><code>Iterator</code> / <code>Iterable</code></strong> —— անցում;</li>
+<li>օգտակարները՝ <strong><code>Collections</code></strong> և <strong><code>Arrays</code></strong> —— տեսակավորում, որոնում, փաթաթիչներ։</li>
+</ul>
+<table>
+<thead>
+<tr><th>Ինտերֆեյս</th><th>Իմաստ</th><th>Տիպիկ իրականացումներ</th></tr>
+</thead>
+<tbody>
+<tr><td><code>List</code></td><td>Կարգավորված հաջորդականություն, մուտք ըստ ինդեքսի</td><td><code>ArrayList</code>, <code>LinkedList</code></td></tr>
+<tr><td><code>Set</code></td><td>Եզակի տարրեր</td><td><code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code></td></tr>
+<tr><td><code>Queue</code> / <code>Deque</code></td><td>Հերթ / երկկողմանի հերթ (և ստեկ)</td><td><code>ArrayDeque</code>, <code>LinkedList</code>, <code>PriorityQueue</code></td></tr>
+<tr><td><code>Map</code></td><td>Բանալի → արժեք</td><td><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code></td></tr>
+</tbody>
+</table>
+<p>Հիշեք կապը նախորդ դասերի հետ. <code>ArrayList</code> —— դինամիկ զանգված. <code>LinkedList</code> —— երկկապ ցուցակ. <code>ArrayDeque</code> —— ստեկ/հերթ զանգվածի վրա. <code>PriorityQueue</code> —— կույտ. <code>HashMap</code>/<code>HashSet</code> —— հեշ. <code>TreeMap</code>/<code>TreeSet</code> —— կարմիր-սև ծառ։</p>
+<hr />
+
+<h3>7.3. List. երբ պետք են կարգ և ինդեքս</h3>
+<p><code>List</code>-ը տարրերը պահում է <strong>կարգով</strong> և թույլ է տալիս մուտք ըստ ինդեքսի։ Կրկնօրինակները թույլատրելի են։</p>
+<pre><code class="language-java">List&lt;Integer&gt; nums = new ArrayList&lt;&gt;();
+nums.add(10);
+nums.add(0, 5);       // տեղադրում սկզբում — O(n) ArrayList-ի համար
+int x = nums.get(1);  // O(1) ArrayList-ի համար
+</code></pre>
+<p>Իրականացման ընտրություն (դաս 4)՝</p>
+<ul>
+<li><strong><code>ArrayList</code></strong> —— լռելյայն ընտրություն. արագ ինդեքս, վերջում աճը ամորտիզացված էժան է;</li>
+<li><strong><code>LinkedList</code></strong> —— հազվադեպ է պետք որպես «պարզապես ցուցակ». իմաստ ունի հաճախակի տեղադրում/հեռացումների դեպքում, երբ արդեն կա հանգույց/իտերատոր, բայց գործնականում հաճախ պարտվում է cache-ի պատճառով։</li>
+</ul>
+<p>Օգտակար գործողություններ՝ <code>subList</code> (տեսք է, ոչ միշտ անկախ պատճեն), <code>indexOf</code>, <code>sort</code>՝ <code>list.sort(comparator)</code>-ով։</p>
+<p><strong>Կարևոր է.</strong> <code>Arrays.asList(...)</code>-ը տալիս է ֆիքսված չափի ցուցակ զանգվածի վրա. <code>add</code>/<code>remove</code>-ը կնետեն բացառություն։ Փոփոխելի ցուցակի համար պատճենեք՝ <code>new ArrayList&lt;&gt;(Arrays.asList(...))</code>։</p>
+<hr />
+
+<h3>7.4. Set և Map. եզակիություն և բառարան</h3>
+<p><code>Set</code>-ը պատասխանում է «կա՞ տարր»՝ առանց կրկնօրինակների։ <code>Map</code>-ը՝ «ի՞նչ արժեք ունի բանալին»։</p>
+<pre><code class="language-java">Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+seen.add("a");
+Map&lt;String, Integer&gt; freq = new HashMap&lt;&gt;();
+freq.merge("java", 1, Integer::sum);
+</code></pre>
+<p>Ընտրության երեք առանցք (դասեր 5–6)՝</p>
+<table>
+<thead>
+<tr><th>Պետք է</th><th>Set</th><th>Map</th></tr>
+</thead>
+<tbody>
+<tr><td>Exact lookup-ի առավելագույն արագություն</td><td><code>HashSet</code></td><td><code>HashMap</code></td></tr>
+<tr><td>Տեղադրման կարգ անցման ժամանակ</td><td><code>LinkedHashSet</code></td><td><code>LinkedHashMap</code></td></tr>
+<tr><td>Տեսակավորված բանալիներ / միջակայքեր</td><td><code>TreeSet</code></td><td><code>TreeMap</code></td></tr>
+</tbody>
+</table>
+<p>Հիշեք <code>equals</code>/<code>hashCode</code> պայմանագիրը հեշ տարբերակների համար և բանալիների համեմատելիությունը (<code>Comparable</code> / <code>Comparator</code>)՝ ծառային տարբերակների համար։</p>
+<hr />
+
+<h3>7.5. Queue, Deque, PriorityQueue</h3>
+<p>FIFO/LIFO-ի համար միաթել կոդում վերցրեք <strong><code>ArrayDeque</code></strong>-ը որպես <code>Deque</code> իրականացում՝</p>
+<pre><code class="language-java">Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();
+stack.push("a");
+stack.pop();
+
+Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+q.offer("a");
+q.poll();
+</code></pre>
+<p><code>PriorityQueue</code>-ն «ժամանակով հերթ» չէ, այլ <strong>առաջնահերթության հերթ</strong> (կույտ)։ Գլուխը մինիմալ (լռելյայն) տարրն է, ոչ թե առաջին տեղադրվածը։</p>
+<p>Legacy. <code>Stack</code> դասը և <code>Vector</code>-ը մի օգտագործեք նոր կոդում։ <code>Queue</code> ինտերֆեյսն ունի մեթոդների զույգեր (<code>offer</code>/<code>add</code>, <code>poll</code>/<code>remove</code>)՝ սխալների դեպքում տարբեր վարքով —— սա կարևոր է սահմանափակ հերթերի համար։</p>
+<hr />
+
+<h3>7.6. Որոշման ծառ. ինչ վերցնել 30 վայրկյանում</h3>
+<ol>
+<li>Պե՞տք են բանալի–արժեք զույգեր → <code>Map</code>։ Պե՞տք է բանալիների կարգ → <code>TreeMap</code>։ Պե՞տք է տեղադրման կարգ → <code>LinkedHashMap</code>։ Այլապես → <code>HashMap</code>։</li>
+<li>Պե՞տք է եզակիություն առանց արժեքների → <code>Set</code> (նույն Hash / LinkedHash / Tree եռյակը)։</li>
+<li>Պե՞տք է հաջորդականություն ինդեքսով → <code>ArrayList</code> (գրեթե միշտ)։</li>
+<li>Պե՞տք է ստեկ կամ հերթ → <code>ArrayDeque</code>։</li>
+<li>Միշտ պե՞տք է մին/մաքս → <code>PriorityQueue</code>։</li>
+<li>Շատ թելեր գրո՞ւմ են մեկ map → նայեք <code>ConcurrentHashMap</code>, ոչ թե «սինխրոնիզացված HashMap ավտոմատ»։</li>
+</ol>
+<p>Սա դոգմա չէ, այլ մեկնարկային կետ։ Եթե պրոֆիլը ցույց է տալիս նեղ տեղ —— փոխում եք իրականացումը՝ պահելով ինտերֆեյսը։</p>
+<hr />
+
+<h3>7.7. Ալգորիթմներ կոլեկցիաների վրա. կամուրջ դասեր 1–3-ին</h3>
+<p>Տվյալների կառուցվածքը պահում է։ Ալգորիթմը գործողություն է։ JDK-ում դրանք հաճախ համատեղում են՝</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("c", "a", "b"));
+list.sort(String::compareTo);           // TimSort, O(n log n)
+int i = Collections.binarySearch(list, "b"); // պետք է տեսակավորված ցուցակ
+
+int[] a = {3, 1, 2};
+Arrays.sort(a);
+int j = Arrays.binarySearch(a, 2);
+</code></pre>
+<p>Կապեր՝</p>
+<ul>
+<li><code>sort</code> —— դաս 1-ի գաղափարներ (և TimSort-ի կայունությունը օբյեկտների համար);</li>
+<li><code>binarySearch</code> —— դաս 2. աշխատում է միայն տեսակավորված տվյալների վրա;</li>
+<li>դաս 3-ի D&amp;C ռեկուրսիվ գաղափարներն ապրում են շատ գրադարանային ալգորիթմների ներսում։</li>
+</ul>
+<p><strong>Կարևոր է.</strong> <code>Collections.binarySearch</code>-ը չտեսակավորված ցուցակի վրա տալիս է անիմաստ արդյունք —— ոչ թե «կոմպիլյացիայի սխալ», այլ տրամաբանական բագ։</p>
+<hr />
+
+<h3>7.8. Անցում, fail-fast և անփոփոխ կոլեկցիաներ</h3>
+<p>for-each անցումը հենվում է <code>Iterable</code> → <code>Iterator</code>-ի վրա։ Փոփոխելի կոլեկցիաների իտերատորները սովորաբար <strong>fail-fast</strong> են. եթե կառուցվածքը փոխվել է անցման ժամանակ «իտերատորից կողքով», կստանաք <code>ConcurrentModificationException</code>։</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("a", "b", "c"));
+Iterator&lt;String&gt; it = list.iterator();
+while (it.hasNext()) {
+    String s = it.next();
+    if (s.equals("b")) it.remove(); // անվտանգ
+}
+</code></pre>
+<p>Java 9+-ից հարմար են անփոփոխ կոլեկցիաների ֆաբրիկաները՝ <code>List.of</code>, <code>Set.of</code>, <code>Map.of</code>։ Դրանք կոմպակտ են և արգելում են <code>null</code>-ը (<code>Map.of</code>-ում՝ և՛ բանալիներ, և՛ արժեքներ)։ Պատճենների համար կա <code>List.copyOf</code>։</p>
+<hr />
+
+<h3>7.9. Խորացված մակարդակ. Middle / Senior</h3>
+<p><strong>1. Բարդությունը API-ի մաս է.</strong> JDK փաստաթղթերը միշտ չէ, որ Big O-ն մեծ տառերով են գրում, բայց պայմանագիրը ենթադրում է սպասումներ. <code>ArrayList.get</code> —— <code>O(1)</code>, <code>LinkedList.get</code> —— <code>O(n)</code>։ Դասի ընտրությունը = բարդության ընտրություն։</p>
+<p><strong>2. Ինտերֆեյս vs դաս API-ում.</strong> Հրապարակային մեթոդներում նախընտրելի է ընդունել <code>List</code>/<code>Map</code>, ոչ թե <code>ArrayList</code>/<code>HashMap</code> —— ավելի ճկուն է թեստերի և իրականացման փոփոխության համար։</p>
+<p><strong>3. Concurrent կոլեկցիաներ.</strong> <code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>, <code>java.util.concurrent</code>-ի բլոկավորող հերթեր —— առանձին պայմանագրեր (իտերատորներ, <code>null</code>, ատոմային գործողություններ)։ Բազմաթելության մոդուլը կխորացնի. այստեղ բավական է իմանալ, որ «պարզապես synchronized» ≠ ժամանակակից մոդել։</p>
+<p><strong>4. Stream API.</strong> Հոսքերը հարմար են փոխակերպումների համար, բայց չեն փոխարինում կառուցվածքի ընտրությունը։ Հաճախակի սխալ. բազմիցս ֆիլտրել հսկա ցուցակը՝ փոխարեն մեկ անգամ տվյալները <code>HashSet</code>/<code>HashMap</code> դնելու։</p>
+<p><strong>5. Հիշողություն.</strong> Ավտոբոքսինգ (<code>List&lt;Integer&gt;</code>), հանգույց-օբյեկտներ (<code>LinkedList</code>), GC-ի բեռ —— երբեմն ավելի կարևոր են, քան «գեղեցիկ» տեսությունը։ Չափեք իրական ծավալներով։</p>
+<p><strong>6. Մոդուլ 2-ը մեկ նախադասությամբ.</strong> Ալգորիթմը պատասխանում է «ինչպես մշակել»-ին. կառուցվածքը՝ «ինչպես պահել և որ գործողություններն են էժան»։ Միասին որոշում են՝ կհասնե՞ք ժամկետին և SLA-ին։</p>
+<hr />
+
+<h3>7.10. Ընտրության շպարգալկա</h3>
+<table>
+<thead>
+<tr><th>Խնդիր</th><th>Դաս</th><th>Գաղափարը որտեղից</th></tr>
+</thead>
+<tbody>
+<tr><td>Դինամիկ ցուցակ ինդեքսով</td><td><code>ArrayList</code></td><td>Դաս 4</td></tr>
+<tr><td>Ստեկ / հերթ</td><td><code>ArrayDeque</code></td><td>Դաս 4</td></tr>
+<tr><td>Առաջնահերթություն</td><td><code>PriorityQueue</code></td><td>Դաս 5 (heap)</td></tr>
+<tr><td>Բառարան / բազմություն</td><td><code>HashMap</code> / <code>HashSet</code></td><td>Դաս 6</td></tr>
+<tr><td>Կարգավորված բանալիներ</td><td><code>TreeMap</code> / <code>TreeSet</code></td><td>Դաս 5</td></tr>
+<tr><td>Զանգվածի/ցուցակի տեսակավորում</td><td><code>Arrays.sort</code> / <code>list.sort</code></td><td>Դաս 1</td></tr>
+<tr><td>Որոնում տեսակավորվածում</td><td><code>binarySearch</code></td><td>Դաս 2</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>7.11. Հիմնական տերմիններ</h3>
+<table>
+<thead>
+<tr><th>Տերմին</th><th>Նշանակություն</th></tr>
+</thead>
+<tbody>
+<tr><td>Collections Framework</td><td><code>java.util</code>-ի ինտերֆեյսների և դասերի հավաքածու</td></tr>
+<tr><td>Interface vs implementation</td><td>Գործողությունների պայմանագիր vs կոնկրետ դաս</td></tr>
+<tr><td>Fail-fast iterator</td><td>Ընկնում է անցման ժամանակ «անօրինական» փոփոխության դեպքում</td></tr>
+<tr><td>Unmodifiable collection</td><td>Չի կարելի փոխել (<code>List.of</code>, <code>copyOf</code>)</td></tr>
+<tr><td>Amortized complexity</td><td>Գործողությունների շարքի միջին արժեք (զանգվածի/աղյուսակի աճ)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>7.12. Կարճ ամփոփում</h3>
+<ul>
+<li>Java-ում մտածեք ինտերֆեյսներով (<code>List</code>/<code>Set</code>/<code>Queue</code>/<code>Map</code>), իրականացումը ընտրեք ըստ գործողությունների և բարդության։</li>
+<li>Լռելյայն՝ <code>ArrayList</code>, <code>HashMap</code>/<code>HashSet</code>, <code>ArrayDeque</code>; բանալիների կարգ —— <code>Tree*</code>; տեղադրման կարգ —— <code>LinkedHash*</code>։</li>
+<li><code>Collections</code>/<code>Arrays</code>-ը կապում են կառուցվածքները տեսակավորման և որոնման ալգորիթմների հետ։</li>
+<li>Հետևեք fail-fast-ին, անփոփոխ ֆաբրիկաներին, <code>equals</code>/<code>hashCode</code> պայմանագրերին և (բազմաթելում) concurrent կոլեկցիաներին։</li>
+<li>Մոդուլ 2 ամբողջությամբ. ալգորիթմ + կառուցվածք = լուծում՝ հասկանալի արժեքով։</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Հաջորդ մոդուլ.</em> <strong>Client-Server Architecture</strong> — կլիենտ–սերվեր մոդել, պրոտոկոլներ և կոմպոնենտներ ցանցի երկու կողմերում։
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    document.querySelectorAll('.menu-item').forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        window.location.href = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+      });
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>

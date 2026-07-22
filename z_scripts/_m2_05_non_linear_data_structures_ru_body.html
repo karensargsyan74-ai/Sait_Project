@@ -1,0 +1,201 @@
+<h1>Модуль 2: Algorithms &amp; Data Structure</h1>
+      <h2>Нелинейные структуры данных<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Non-Linear Data Structures</span></h2>
+
+<h3>5.1. Линейные vs нелинейные</h3>
+<p>В прошлом уроке все структуры были «в одну линию»: у элемента максимум два соседа — предыдущий и следующий. <strong>Нелинейная структура</strong> устроена иначе: у узла может быть несколько детей или несколько соседей. Так моделируют иерархии (файловая система, DOM) и сети (дороги, друзья в соцсети, зависимости модулей).</p>
+<p>Типичные семейства: <strong>деревья</strong> и <strong>графы</strong>. Отдельно часто рассматривают <strong>кучу (heap)</strong> — это дерево специального вида, которое обычно хранят в массиве.</p>
+<table>
+<thead><tr><th></th><th>Линейные</th><th>Нелинейные</th></tr></thead>
+<tbody>
+<tr><td>Связи</td><td>prev / next</td><td>parent/children, edges</td></tr>
+<tr><td>Примеры</td><td>array, list, stack, queue</td><td>tree, graph, heap</td></tr>
+<tr><td>Типичные задачи</td><td>последовательности, буферы</td><td>иерархии, сети, маршруты, приоритеты</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>5.2. Деревья: базовые понятия</h3>
+<p><strong>Дерево</strong> — связный ациклический граф (или иерархия узлов с одним корнем). Термины:</p>
+<ul>
+<li><strong>root</strong> — корень;</li>
+<li><strong>leaf</strong> — лист (нет детей);</li>
+<li><strong>parent / child / sibling</strong>;</li>
+<li><strong>height / depth</strong> — высота дерева / глубина узла;</li>
+<li><strong>binary tree</strong> — у узла ≤ 2 детей;</li>
+<li><strong>BST (Binary Search Tree)</strong> — для каждого узла: левое &lt; узел &lt; правое (по выбранному порядку).</li>
+</ul>
+<pre><code class="language-java">class Node {
+    int val;
+    Node left, right;
+    Node(int val) { this.val = val; }
+}
+</code></pre>
+<p>Представьте маленькое дерево:</p>
+<pre><code>      8
+     / \
+    3   10
+   / \
+  1   6
+</code></pre>
+<p>Здесь <code>8</code> — корень, <code>1</code> и <code>6</code> — листья, высота зависит от того, как считают (часто высота корня = 0 или длина самого длинного пути вниз — договоритесь о соглашении). Если это BST, то слева от любого узла меньшие ключи, справа — большие: <code>1 &lt; 3 &lt; 6 &lt; 8 &lt; 10</code>.</p>
+<hr />
+
+<h3>5.3. Обходы дерева</h3>
+<p><strong>Обход</strong> — систематический способ «пройти» все узлы. Для одного и того же дерева разные обходы дают разный порядок печати — и нужны для разных задач.</p>
+<table>
+<thead><tr><th>Обход</th><th>Порядок</th><th>Зачем</th></tr></thead>
+<tbody>
+<tr><td>Pre-order</td><td>узел → лево → право</td><td>копирование / префиксные выражения</td></tr>
+<tr><td>In-order</td><td>лево → узел → право</td><td>в BST даёт отсортированный порядок</td></tr>
+<tr><td>Post-order</td><td>лево → право → узел</td><td>удаление / вычисление поддеревьев</td></tr>
+<tr><td>Level-order (BFS)</td><td>по уровням</td><td>кратчайший путь в невзвешенном дереве/графе</td></tr>
+</tbody>
+</table>
+<pre><code class="language-java">void inorder(Node n) {
+    if (n == null) return;
+    inorder(n.left);
+    System.out.println(n.val);
+    inorder(n.right);
+}
+</code></pre>
+<p>Для дерева выше in-order напечатает <code>1, 3, 6, 8, 10</code> — отсортированный порядок, если дерево является BST. Pre-order начнёт с корня: <code>8, 3, 1, 6, 10</code>. Post-order закончит корнем: <code>1, 6, 3, 10, 8</code>.</p>
+<p><strong>Важно:</strong> запомните хотя бы in-order для BST и level-order (очередь) для «обхода по уровням» — их чаще всего спрашивают на собеседованиях и используют в задачах.</p>
+<hr />
+
+<h3>5.4. BST: поиск, вставка, удаление (идея)</h3>
+<p>В BST поиск похож на бинарный поиск, только «половинки» живут в левом и правом поддеревьях. Ищем <code>6</code> в дереве выше: из <code>8</code> идём влево (6 &lt; 8), из <code>3</code> — вправо (6 &gt; 3), находим <code>6</code>.</p>
+<ul>
+<li><strong>search / insert</strong> — спуск влево/вправо по сравнению, среднее <code>O(h)</code>, где <code>h</code> — высота;</li>
+<li>в сбалансированном дереве <code>h = O(log n)</code>; в вырожденном (список) <code>h = O(n)</code>;</li>
+<li><strong>delete</strong> — три случая: лист / один ребёнок / два ребёнка (замена минимумом правого или максимумом левого поддерева).</li>
+</ul>
+<p>В Java упорядоченные деревья «из коробки»: <code>TreeMap</code> / <code>TreeSet</code> (красно-чёрное дерево) — операции в среднем/гарантированно <code>O(log n)</code>.</p>
+<pre><code class="language-java">TreeMap&lt;String, Integer&gt; map = new TreeMap&lt;&gt;();
+map.put("b", 2);
+map.put("a", 1);
+map.firstKey();           // "a"
+map.subMap("a", "c");     // диапазон ключей
+</code></pre>
+<hr />
+
+<h3>5.5. Куча (Heap) — кратко</h3>
+<p><strong>Binary heap</strong> — полное бинарное дерево, обычно в массиве:</p>
+<ul>
+<li>min-heap: родитель ≤ дети; max-heap: родитель ≥ дети;</li>
+<li><code>peek</code> — <code>O(1)</code>; <code>insert</code> / <code>extract</code> — <code>O(log n)</code>;</li>
+<li>в Java: <code>PriorityQueue</code> (по умолчанию min-heap).</li>
+</ul>
+<pre><code class="language-java">PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+pq.offer(5); pq.offer(1); pq.offer(3);
+pq.poll(); // 1
+</code></pre>
+<p>Куча ≠ BST: быстрый доступ к минимуму/максимуму, но не произвольный поиск ключа за <code>O(log n)</code> как в сбалансированном дереве поиска.</p>
+<hr />
+
+<h3>5.6. Графы: модели и представления</h3>
+<p><strong>Граф</strong> <code>G = (V, E)</code>: вершины и рёбра. Бывает ориентированный / неориентированный, взвешенный / невзвешенный, с циклами.</p>
+<table>
+<thead><tr><th>Представление</th><th>Память</th><th>Проверка ребра u→v</th><th>Соседи v</th></tr></thead>
+<tbody>
+<tr><td>Матрица смежности</td><td><code>O(V²)</code></td><td><code>O(1)</code></td><td><code>O(V)</code></td></tr>
+<tr><td>Списки смежности</td><td><code>O(V+E)</code></td><td><code>O(degree)</code></td><td><code>O(degree)</code></td></tr>
+</tbody>
+</table>
+<pre><code class="language-java">// списки смежности (неориентированный)
+Map&lt;Integer, List&lt;Integer&gt;&gt; g = new HashMap&lt;&gt;();
+g.computeIfAbsent(1, k -&gt; new ArrayList&lt;&gt;()).add(2);
+g.computeIfAbsent(2, k -&gt; new ArrayList&lt;&gt;()).add(1);
+</code></pre>
+<p>Разреженные графы → списки; плотные / нужны быстрые проверки ребра → матрица.</p>
+<hr />
+
+<h3>5.7. Обходы графа: BFS и DFS</h3>
+<table>
+<thead><tr><th></th><th>BFS</th><th>DFS</th></tr></thead>
+<tbody>
+<tr><td>Структура</td><td>очередь</td><td>стек / рекурсия</td></tr>
+<tr><td>Что даёт</td><td>кратчайший путь по числу рёбер</td><td>компоненты, циклы, топосорт (DAG)</td></tr>
+<tr><td>Сложность</td><td><code>O(V+E)</code> (списки)</td><td><code>O(V+E)</code></td></tr>
+</tbody>
+</table>
+<pre><code class="language-java">void bfs(int start, Map&lt;Integer, List&lt;Integer&gt;&gt; g) {
+    Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    q.offer(start); seen.add(start);
+    while (!q.isEmpty()) {
+        int v = q.poll();
+        for (int u : g.getOrDefault(v, List.of())) {
+            if (seen.add(u)) q.offer(u);
+        }
+    }
+}
+</code></pre>
+<p>Пример. Граф: <code>1—2—3</code>, также есть ребро <code>1—4</code>. BFS из <code>1</code> сначала посетит соседей первого уровня (<code>2</code> и <code>4</code>), потом <code>3</code>. DFS уйдёт «вглубь» по одной ветке (например <code>1 → 2 → 3</code>), прежде чем вернуться к <code>4</code>.</p>
+<p><strong>Важно:</strong> без множества <code>seen</code>/<code>visited</code> на графе с циклами обход зациклится. В дереве циклов нет, поэтому «посещённые» иногда опускают — но в общем графе это обязательная защита.</p>
+<hr />
+
+<h3>5.8. Когда что выбирать</h3>
+<table>
+<thead><tr><th>Задача</th><th>Структура / алгоритм</th></tr></thead>
+<tbody>
+<tr><td>Иерархия, диапазоны ключей, порядок</td><td><code>TreeMap</code> / BST</td></tr>
+<tr><td>Быстрый exact lookup</td><td><code>HashMap</code> (следующий урок углубит)</td></tr>
+<tr><td>Всегда минимальный приоритет</td><td><code>PriorityQueue</code> (heap)</td></tr>
+<tr><td>Сеть связей, маршруты</td><td>граф + BFS/DFS / кратчайшие пути</td></tr>
+<tr><td>Кратчайший путь, рёбра веса 1</td><td>BFS</td></tr>
+<tr><td>Взвешенные кратчайшие пути</td><td>Dijkstra / др. (обзорно позже)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>5.9. Углублённый уровень: Middle/Senior</h3>
+<p><strong>1. Балансировка деревьев</strong></p>
+<p>Без балансировки BST деградирует до <code>O(n)</code>. AVL / Red-Black держат <code>O(log n)</code>. JDK <code>TreeMap</code> — red-black: предсказуемые гарантии важнее «идеальной» высоты AVL.</p>
+<p><strong>2. Рекурсивный DFS и StackOverflowError</strong></p>
+<p>Глубокие графы/деревья в Java опасны для рекурсии. Итеративный DFS с явным стеком безопаснее на больших входах.</p>
+<p><strong>3. Visited set — обязательно</strong></p>
+<p>В графе с циклами без <code>seen</code>/<code>color</code> BFS/DFS зациклятся. В дереве «чистом» visited часто не нужен, но в общем графе — обязателен.</p>
+<p><strong>4. Матрица vs списки на практике</strong></p>
+<p>Матрица: простая, кэш на плотных графах, но <code>O(V²)</code> памяти убивает большие V. Списки: стандарт для sparse (соцсети, дороги).</p>
+<p><strong>5. Куча в массиве: индексы</strong></p>
+<pre><code>parent(i) = (i - 1) / 2
+left(i)   = 2*i + 1
+right(i)  = 2*i + 2
+</code></pre>
+<p>Понимание layout кучи = понимание, почему heap «дерево», но хранится как линейный массив (локальность кэша).</p>
+<p><strong>6. TreeMap vs HashMap — контракт</strong></p>
+<ul>
+<li><code>HashMap</code>: средний <code>O(1)</code>, нет порядка;</li>
+<li><code>TreeMap</code>: <code>O(log n)</code>, порядок + <code>subMap</code>/<code>ceiling</code>/<code>floor</code>.</li>
+</ul>
+<p>Выбор — по операциям, не по «что быстрее в среднем на бумаге».</p>
+<p><strong>7. Топологическая сортировка (DAG)</strong></p>
+<p>DFS с цветами вершин / Kahn’s algorithm (очередь степеней) — классика для build systems, зависимостей модулей. Это применение нелинейной структуры (орграф) + линейной очереди.</p>
+<hr />
+
+<h3>5.10. Термины</h3>
+<table>
+<thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+<tbody>
+<tr><td>BST</td><td>Дерево поиска с порядком ключей</td></tr>
+<tr><td>Heap</td><td>Дерево приоритетов, обычно в массиве</td></tr>
+<tr><td>Adjacency list/matrix</td><td>Представления графа</td></tr>
+<tr><td>BFS / DFS</td><td>Обходы в ширину / глубину</td></tr>
+<tr><td>DAG</td><td>Ориентированный ациклический граф</td></tr>
+<tr><td>Balanced tree</td><td>Дерево с ограниченной высотой (AVL, RB)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>5.11. Краткое резюме</h3>
+<ul>
+<li>Нелинейные структуры моделируют иерархии и сети.</li>
+<li>Деревья: обходы, BST, балансировка → <code>TreeMap</code>/<code>TreeSet</code>.</li>
+<li>Куча → приоритеты, <code>PriorityQueue</code>.</li>
+<li>Графы: списки/матрица, BFS/DFS за <code>O(V+E)</code>.</li>
+<li>Senior: RB-деревья, visited, рекурсия vs стек, TreeMap vs HashMap, куча в массиве, DAG/toposort.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Hash-Based Structures</strong> — хеш-таблицы, коллизии, <code>HashMap</code>/<code>HashSet</code> и контракт <code>equals</code>/<code>hashCode</code>.
+      </div>

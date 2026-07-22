@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Data Structures — Lesson 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63; --blue-700:#1450d1; --blue-500:#2f6fed;
+    --blue-100:#e8f0fe; --blue-50:#f4f8ff; --ink:#182233; --ink-soft:#4b5768;
+    --line:#e2e7f0; --code-bg:#0f1b33; --code-text:#dbe7ff;
+    --paper:#ffffff; --page-bg:#eef2f9;
+  }
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{background:var(--page-bg);font-family:'Inter',sans-serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .page{max-width:820px;margin:0 auto;padding:56px 24px 120px;}
+  .lesson-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:56px 64px;box-shadow:0 1px 2px rgba(20,40,90,.04),0 12px 40px -18px rgba(20,40,90,.18);}
+  h1{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--blue-700);margin:0 0 14px;}
+  h2{font-family:'Source Serif 4',serif;font-size:34px;font-weight:700;line-height:1.25;color:var(--ink);margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+  h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:600;color:var(--ink);margin:48px 0 16px;display:flex;align-items:baseline;gap:10px;}
+  h3::before{content:"";width:4px;height:20px;background:var(--blue-500);border-radius:2px;display:inline-block;transform:translateY(3px);}
+  p{font-size:16.5px;color:var(--ink);margin:0 0 16px;} strong{color:var(--blue-900);font-weight:600;}
+  ul,ol{margin:0 0 20px;padding-left:22px;} li{font-size:16.5px;margin-bottom:8px;}
+  code{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--blue-50);color:var(--blue-900);padding:2px 6px;border-radius:5px;border:1px solid var(--blue-100);}
+  pre{background:var(--code-bg);color:var(--code-text);padding:22px 24px;border-radius:12px;overflow-x:auto;margin:0 0 24px;box-shadow:0 8px 24px -12px rgba(15,27,51,.5);}
+  pre code{background:none;border:none;color:inherit;padding:0;font-size:13.5px;line-height:1.7;}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:15px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  thead tr{background:var(--blue-700);} th{color:#fff;text-align:left;font-weight:600;font-size:13.5px;padding:12px 16px;}
+  td{padding:12px 16px;border-top:1px solid var(--line);} tbody tr:nth-child(even){background:var(--blue-50);}
+  .next-topic{margin-top:52px;padding:20px 24px;background:var(--blue-50);border:1px dashed var(--blue-500);border-radius:12px;font-size:15px;color:var(--blue-900);}
+  .next-topic em{font-style:normal;} .next-topic strong{color:var(--blue-700);}
+  @media (max-width:680px){.lesson-card{padding:32px 22px;} h2{font-size:26px;}}
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div><div>Уроки Java</div><div style="font-size:13px;opacity:.9">Обучающий сайт</div></div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Модуль 2: Algorithms &amp; Data Structure</h1>
+      <h2>Линейные структуры данных<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Linear Data Structures</span></h2>
+
+<h3>4.1. Что такое линейные структуры и зачем они нужны</h3>
+<p>До сих пор мы говорили об алгоритмах над массивами: сортировка, поиск, «разделяй и властвуй». Теперь сменим угол: <em>как сами данные лежат в памяти</em> и какие операции на них дёшевы или дороги.</p>
+<p><strong>Линейная структура данных</strong> хранит элементы в последовательности. У каждого элемента (кроме концов) есть предыдущий и следующий. Порядок задаётся «линией», а не иерархией «родитель — дети», как у деревьев, и не произвольной сетью связей, как у графов.</p>
+<p>В Java вы почти каждый день встречаете:</p>
+<ul>
+<li><strong>массив</strong> (<code>int[]</code>, <code>String[]</code>) — фиксированный contiguous-блок;</li>
+<li><strong>динамический массив</strong> — <code>ArrayList</code>;</li>
+<li><strong>связный список</strong> — <code>LinkedList</code>;</li>
+<li><strong>стек</strong> (LIFO), <strong>очередь</strong> (FIFO), <strong>дек</strong> — дисциплины доступа поверх линейного хранения.</li>
+</ul>
+<p>Выбор структуры — это выбор <strong>контракта операций</strong>. Нужен быстрый доступ по индексу? Частые вставки в начало? Строгий порядок «последний вошёл — первый вышел»? От ответов зависит, возьмёте ли вы массив, список или очередь. Дальше разберём каждую структуру: идея → пример → сложности → типичные ловушки.</p>
+<hr />
+
+<h3>4.2. Массив (Array)</h3>
+<p>Элементы одного типа лежат <strong>подряд</strong> в памяти. Поэтому доступ по индексу — простое смещение: адрес начала + индекс × размер элемента. Отсюда <code>get</code>/<code>set</code> за <code>O(1)</code>.</p>
+<pre><code class="language-java">int[] a = new int[5];
+a[0] = 10;
+int x = a[0];     // O(1)
+int n = a.length; // поле, не метод
+</code></pre>
+<p>Представьте пять ячеек подряд: <code>[_, _, _, _, _]</code>. Положить значение в третью ячейку — мгновенно: вы знаете адрес. А вот вставить новый элемент <em>между</em> первым и вторым — уже дорого: нужно сдвинуть хвост вправо.</p>
+<table>
+<thead>
+<tr><th>Операция</th><th>Сложность</th><th>Комментарий</th></tr>
+</thead>
+<tbody>
+<tr><td>get / set по индексу</td><td><code>O(1)</code></td><td>смещение в памяти</td></tr>
+<tr><td>поиск значения</td><td><code>O(n)</code></td><td>без доп. индекса</td></tr>
+<tr><td>вставка / удаление в середине</td><td><code>O(n)</code></td><td>сдвиг элементов</td></tr>
+<tr><td>в конец (есть место)</td><td><code>O(1)</code></td><td>если capacity позволяет</td></tr>
+</tbody>
+</table>
+<p><strong>Плюсы:</strong> кэш-дружелюбность (соседи рядом в RAM), компактность, предсказуемый доступ.<br>
+<strong>Минусы:</strong> у «сырого» массива фиксированный размер; середина дорогая из‑за сдвигов.</p>
+<p><strong>Важно:</strong> массив — фундамент. Почти все «быстрые» структуры в Java (<code>ArrayList</code>, <code>ArrayDeque</code>, хеш-таблицы) внутри опираются на массивы.</p>
+<hr />
+
+<h3>4.3. Динамический массив — <code>ArrayList</code></h3>
+<p><code>ArrayList</code> — это массив, который умеет расти. Внутри хранятся обычный массив и поле <code>size</code> (сколько элементов реально занято). Когда места не хватает, JVM выделяет больший массив (в JDK коэффициент роста обычно около 1.5) и копирует элементы. Одна такая операция стоит <code>O(n)</code>, но случается редко — поэтому <code>add</code> в конец считают <strong>амортизированно</strong> <code>O(1)</code>.</p>
+<p>Аналогия: у вас есть полка на 8 книг. Когда кладёте девятую, покупаете полку на 12, перекладываете книги и продолжаете. Перекладывание неприятно, но редко.</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;();
+list.add("A");                 // amortized O(1)
+list.add(0, "Z");              // O(n) — сдвиг
+list.get(0);                   // O(1)
+list.remove(list.size() - 1);  // O(1) с конца
+list.remove(0);                // O(n)
+</code></pre>
+<p>Свойства:</p>
+<ul>
+<li><code>get</code>/<code>set</code> — <code>O(1)</code>;</li>
+<li><code>add</code> в конец — амортизированно <code>O(1)</code>;</li>
+<li><code>add</code>/<code>remove</code> в середине — <code>O(n)</code>;</li>
+<li><code>contains</code> / <code>indexOf</code> — <code>O(n)</code>.</li>
+</ul>
+<p><strong>Практическое правило:</strong> много случайного доступа и рост в конец — берите <code>ArrayList</code>. Если часто вставляете в голову «по теории», всё равно сначала подумайте: из‑за кэша процессора <code>ArrayList</code> часто быстрее связного списка даже там, где Big O «любит» список.</p>
+<p><strong>Важно:</strong> амортизация — это средняя стоимость серии операций, а не гарантия каждой отдельной. Редкий resize дорогой, но «размазывается» по многим дешёвым <code>add</code>.</p>
+<hr />
+
+<h3>4.4. Связный список — <code>LinkedList</code></h3>
+<p>В связном списке элементы — это <strong>узлы</strong>: значение плюс ссылки на соседей. В Java <code>LinkedList</code> — <strong>двусвязный</strong> список (есть ссылки и вперёд, и назад). Вставка или удаление на концах дешёвые: достаточно поправить несколько ссылок, без сдвига всего массива.</p>
+<p>Но доступ по индексу дорогой: чтобы дойти до 100-го элемента, нужно пройти 100 ссылок. Нет «формулы адреса», как у массива.</p>
+<pre><code class="language-java">LinkedList&lt;Integer&gt; ll = new LinkedList&lt;&gt;();
+ll.addFirst(1);    // O(1)
+ll.addLast(2);     // O(1)
+ll.removeFirst();  // O(1)
+int v = ll.get(5); // O(n) — нужно дойти до узла
+</code></pre>
+<table>
+<thead>
+<tr><th>Операция</th><th>LinkedList</th><th>ArrayList</th></tr>
+</thead>
+<tbody>
+<tr><td>доступ по индексу</td><td><code>O(n)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>вставка в начало</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>вставка в конец</td><td><code>O(1)</code></td><td>аморт. <code>O(1)</code></td></tr>
+<tr><td>вставка «посредине», если уже есть итератор/узел</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>память на элемент</td><td>выше (ссылки + объекты узлов)</td><td>ниже</td></tr>
+</tbody>
+</table>
+<p><strong>Ловушка:</strong> вызов <code>list.add(i, x)</code> у <code>LinkedList</code> всё равно <code>O(n)</code>, потому что сначала нужно <em>найти</em> i-й узел. Выигрыш появляется, когда узел уже известен (через итератор). На практике из‑за кэша и большого числа мелких объектов <code>ArrayList</code> часто быстрее <code>LinkedList</code> даже в сценариях, где теория «на стороне» списка.</p>
+<hr />
+
+<h3>4.5. Стек (Stack) — LIFO</h3>
+<p><strong>Стек</strong> — дисциплина доступа <strong>Last In, First Out</strong>: последний добавленный элемент извлекается первым. Аналогия — стопка тарелок: сверху кладёте, сверху и снимаете.</p>
+<p>Базовые операции:</p>
+<ul>
+<li><code>push</code> — положить наверх;</li>
+<li><code>pop</code> — снять верхний;</li>
+<li><code>peek</code> / <code>top</code> — посмотреть верх без удаления.</li>
+</ul>
+<p>Все они должны работать за <code>O(1)</code>.</p>
+<p>Пример: кладём <code>10</code>, затем <code>20</code>. <code>pop()</code> вернёт <code>20</code> — именно последний вошедший.</p>
+<pre><code class="language-java">Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+stack.push(10);
+stack.push(20);
+int top = stack.pop(); // 20
+</code></pre>
+<p>Где применяют стек:</p>
+<ul>
+<li>отмена действий (undo);</li>
+<li>проверка скобок и разбор выражений;</li>
+<li>DFS с явным стеком;</li>
+<li>стек вызовов методов (call stack) на уровне runtime.</li>
+</ul>
+<p>В современном Java предпочитайте <code>ArrayDeque</code> как стек, а не устаревший класс <code>Stack</code> (он синхронизированный и наследует <code>Vector</code> — лишняя цена и странный API для нового кода).</p>
+<hr />
+
+<h3>4.6. Очередь (Queue) — FIFO</h3>
+<p><strong>Очередь</strong> — дисциплина <strong>First In, First Out</strong>: кто раньше вошёл, того раньше и обслуживают. Как очередь в кассу: вошли сзади, вышли спереди.</p>
+<p>Типичные операции:</p>
+<ul>
+<li><code>offer</code> / <code>add</code> — поставить в хвост;</li>
+<li><code>poll</code> / <code>remove</code> — взять из головы;</li>
+<li><code>peek</code> — посмотреть голову без удаления.</li>
+</ul>
+<pre><code class="language-java">Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+q.offer("A");
+q.offer("B");
+String first = q.poll(); // "A"
+</code></pre>
+<p>Очереди нужны для BFS, обработки задач «по порядку поступления», буферов между производителем и потребителем, планирования.</p>
+<p><strong>Важно:</strong> в Java интерфейс <code>Queue</code> имеет пары методов с разным поведением при ошибках: например, <code>add</code> может бросить исключение при невозможности вставки, а <code>offer</code> — вернуть <code>false</code>. Для обычного <code>ArrayDeque</code> это редко всплывает, но в ограниченных очередях разница важна.</p>
+<hr />
+
+<h3>4.7. Дек (Deque) — очередь с двух концов</h3>
+<p><strong>Deque</strong> (double-ended queue) позволяет добавлять и удалять с <em>обоих</em> концов. Поэтому им удобно реализовать и стек, и очередь одной структурой.</p>
+<pre><code class="language-java">Deque&lt;Integer&gt; d = new ArrayDeque&lt;&gt;();
+d.addFirst(1);
+d.addLast(2);
+d.removeFirst();
+d.removeLast();
+</code></pre>
+<p>В JDK основной рабочий выбор для стека/очереди/дека в однопоточном коде — <code>ArrayDeque</code>: быстрый, без лишней синхронизации, на массиве внутри.</p>
+<p><code>LinkedList</code> тоже реализует <code>Deque</code>, но из‑за узлов и кэша обычно уступает <code>ArrayDeque</code> в типичных задачах.</p>
+<hr />
+
+<h3>4.8. Сводная таблица выбора</h3>
+<table>
+<thead>
+<tr><th>Нужно</th><th>Что брать</th></tr>
+</thead>
+<tbody>
+<tr><td>Быстрый индекс, рост в конец</td><td><code>ArrayList</code></td></tr>
+<tr><td>Стек / очередь / дек в однопоточном коде</td><td><code>ArrayDeque</code></td></tr>
+<tr><td>Частые вставки в середину <em>при уже известном узле</em></td><td>иногда <code>LinkedList</code> (на практике проверяйте профилем)</td></tr>
+<tr><td>Фиксированный размер, примитивы без boxing</td><td>сырой массив</td></tr>
+<tr><td>LIFO</td><td>стек на <code>ArrayDeque</code></td></tr>
+<tr><td>FIFO</td><td>очередь на <code>ArrayDeque</code></td></tr>
+</tbody>
+</table>
+<p>Практическое правило инженера: начинайте с <code>ArrayList</code> и <code>ArrayDeque</code>. Переходите к <code>LinkedList</code> только когда есть измерение, что именно узлы и вставки по итератору дают выигрыш — а не потому что «в учебнике написано O(1)».</p>
+<hr />
+
+<h3>4.9. Углублённый уровень: Middle / Senior</h3>
+<p><strong>1. Амортизация.</strong> Рост <code>ArrayList</code> кажется «скрытым O(n)». На серии из <code>n</code> добавлений суммарная стоимость копирований остаётся линейной, поэтому среднее на операцию — <code>O(1)</code>. Это не отменяет редкие «дорогие» кадры в latency-sensitive системах.</p>
+<p><strong>2. Кэш vs теория.</strong> Contiguous-массив дружит с CPU cache. Связный список прыгает по куче — больше cache miss. Поэтому <code>ArrayList</code> часто выигрывает у <code>LinkedList</code> даже на вставках в начало на реальных данных среднего размера.</p>
+<p><strong>3. Fail-fast итераторы.</strong> Итераторы <code>ArrayList</code>/<code>LinkedList</code> обычно fail-fast: если коллекцию изменили во время обхода «не через итератор», получите <code>ConcurrentModificationException</code>. Это защита от логических ошибок, а не потокобезопасность.</p>
+<p><strong>4. Legacy <code>Stack</code> и <code>Vector</code>.</strong> Не используйте <code>Stack</code> в новом коде. Не берите <code>Vector</code> «просто так»: синхронизация методов — не современная модель конкурентности.</p>
+<p><strong>5. Память и GC.</strong> Связный список держит много мелких объектов узлов → давление на сборщик мусора. Массив/<code>ArrayList</code> компактнее. На высоконагруженных сервисах это часто важнее «красивой» теории вставки.</p>
+<p><strong>6. Boxing.</strong> <code>ArrayList&lt;Integer&gt;</code> хранит объекты, не примитивы. Для больших числовых массивов сырой <code>int[]</code> экономит память и снижает нагрузку на GC.</p>
+<hr />
+
+<h3>4.10. Основные термины</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Contiguous</td><td>Элементы подряд в памяти (массив)</td></tr>
+<tr><td>Amortized O(1)</td><td>Средняя стоимость серии операций</td></tr>
+<tr><td>LIFO / FIFO</td><td>Дисциплины стека / очереди</td></tr>
+<tr><td>Node</td><td>Узел связного списка со ссылками</td></tr>
+<tr><td>Deque</td><td>Двусторонняя очередь</td></tr>
+<tr><td>Fail-fast</td><td>Итератор падает при «нелегальной» модификации во время обхода</td></tr>
+<tr><td>Capacity / size</td><td>Вместимость массива внутри / число реальных элементов</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>4.11. Краткое резюме</h3>
+<ul>
+<li>Линейные структуры хранят элементы в последовательности; выбор — это контракт операций, а не «какая структура красивее».</li>
+<li>Массив даёт <code>O(1)</code> по индексу, но дорогую середину и фиксированный размер «сырого» варианта.</li>
+<li><code>ArrayList</code> — растущий массив: индекс быстрый, конец амортизированно дешёвый, середина дорогая.</li>
+<li><code>LinkedList</code> дёшев на концах при известном узле, но дорог по индексу и часто проигрывает из‑за кэша и GC.</li>
+<li>Стек = LIFO, очередь = FIFO; в современном Java берите <code>ArrayDeque</code>.</li>
+<li>На Senior-уровне важны амортизация, кэш, fail-fast, legacy API и стоимость boxing/GC.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Non-Linear Data Structures</strong> — деревья, графы и структуры, где связи уже не «в одну линию».
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        window.location.href = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+      });
+    });
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>

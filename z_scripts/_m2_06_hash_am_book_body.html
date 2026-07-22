@@ -1,0 +1,205 @@
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure</h1>
+      <h2>Հեշ-կառուցվածքներ<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Hash-Based Structures</span></h2>
+
+<h3>6.1. Ինչու՞ են պետք հեշ-կառուցվածքները</h3>
+<p>Նախորդ դասերում արդեն տեսել եք մուտքի տարբեր պայմանագրեր՝</p>
+<ul>
+<li>զանգված / <code>ArrayList</code> —— արագ ինդեքս, բայց արժեքի որոնում <code>O(n)</code>;</li>
+<li><code>TreeMap</code> —— բանալիների կարգ և միջակայքեր <code>O(log n)</code>;</li>
+<li>հերթ / ստեկ —— ծայրերի կարգապահություն, ոչ թե «գտնել բանալի»։</li>
+</ul>
+<p>Հաճախակի խնդիրը այլ է՝ <em>բանալիով ակնթարթորեն վերցնել արժեքը</em> —— «կա՞ օգտատեր id=42-ով», «ի՞նչ մնացորդ ունի email-ը»։ Բանալիների կարգ պետք չէ, պետք է <strong>exact lookup</strong>։</p>
+<p><strong>Հեշ-աղյուսակը</strong> (և դրա վրա <code>HashMap</code> / <code>HashSet</code>) հենց դրա համար է. միջինում <code>put</code>/<code>get</code>/<code>contains</code>՝ <code>O(1)</code>։ Սա «կախարդանք» չէ, այլ պայմանավորվածություն. լավ հեշ-ֆունկցիա + կորզինաների զանգված + կոլիզիաների մշակում + վերահսկվող լցվածություն։</p>
+<p>Հետո կանցնենք գաղափարով քայլ առ քայլ՝ բանալի → հեշ → ինդեքս → կորզինա → արժեք։ Ապա՝ Java-ի թակարդները՝ <code>equals</code>/<code>hashCode</code>, resize, mutable keys։</p>
+<hr />
+
+<h3>6.2. Հեշ-աղյուսակի գաղափարը</h3>
+<p>Պատկերացրեք «կորզինաների» զանգված՝ <code>capacity</code> երկարությամբ։ <code>k</code> բանալու համար անում ենք՝</p>
+<ol>
+<li>հաշվել հեշը՝ <code>h = hash(k)</code>;</li>
+<li>բերել ինդեքսի՝ <code>i = h % capacity</code> (JDK-ում բանաձևն ավելի զգույշ է, բայց իմաստը նույնն է);</li>
+<li>բանալի–արժեք զույգը դնել <code>i</code> կորզինայում։</li>
+</ol>
+<p>Որոնումը գնում է նույն ճանապարհով. նույն հեշ → նույն ինդեքս → նայում ենք միայն մեկ կորզինա (կամ կարճ շղթա), ոչ թե ամբողջ զանգվածը։</p>
+<pre><code class="language-java">Map&lt;String, Integer&gt; ages = new HashMap&lt;&gt;();
+ages.put("Anna", 28);
+ages.put("Bob", 31);
+Integer a = ages.get("Anna"); // 28
+boolean has = ages.containsKey("Bob"); // true
+</code></pre>
+<p>Անալոգիա. գրադարան առանց այբբենական կատալոգի, բայց ազգանունից ստացված «դարակի համարով»։ Եթե համարը կայուն է հաշվվում և դարակները չեն լցվել —— գիրքը արագ է գտնվում։ Եթե բոլոր ազգանունները տալիս են մեկ համար —— նորից կանգնում եք մեկ հերթում։</p>
+<p><strong>Կարևոր է.</strong> «միջին <code>O(1)</code>»-ը յուրաքանչյուր գործողության երաշխիք չէ։ Վատ հեշի կամ լցված կորզինաների դեպքում արժեքը աճում է։ Ուստի հեշ-աղյուսակի ինժեներիան ոչ միայն <code>put</code>/<code>get</code> է, այլև բաշխում և load factor։</p>
+<hr />
+
+<h3>6.3. Հեշ-ֆունկցիա և <code>hashCode</code> Java-ում</h3>
+<p><strong>Հեշ-ֆունկցիան</strong> կամայական տեսքի բանալին վերածում է ամբողջ թվի։ Լավ ֆունկցիան՝</p>
+<ul>
+<li><strong>դետերմինացված է</strong> —— նույն բանալին միշտ տալիս է նույն հեշը (մեկ JVM սեսիայի շրջանակում սովորական օբյեկտների համար);</li>
+<li><strong>լավ է բաշխում</strong> —— նման բանալիները հազվադեպ են ընկնում նույն կորզինան;</li>
+<li><strong>արագ է</strong> —— այլապես «O(1)»-ը կուլ է տալիս հենց հեշավորումը։</li>
+</ul>
+<p>Java-ում յուրաքանչյուր օբյեկտ ունի <code>hashCode()</code>։ Բանալիների համար <code>HashMap</code>-ը օգտագործում է այն (գումարած ներքին բիթերի «խառնում»), իսկ հավասարությունը ստուգում է <code>equals</code>-ով։</p>
+<pre><code class="language-java">String s = "hello";
+int h = s.hashCode(); // կայուն է նույն String բովանդակության համար
+</code></pre>
+<p>Տողերի, թվերի-փաթեթների, ճիշտ դաշտերով <code>record</code>-ների համար հեշը սովորաբար խելամիտ է «տուփից»։ <em>Ձեր</em> բանալի-դասերի համար պատասխանատվությունը ձեր վրա է. եթե վերասահմանել եք <code>equals</code>, պարտավոր եք համաձայնեցնել <code>hashCode</code>-ը (տես 6.8)։</p>
+<hr />
+
+<h3>6.4. Կոլիզիաներ. երբ երկու բանալի պահանջում են նույն կորզինան</h3>
+<p><strong>Կոլիզիա</strong> նշանակում է՝ տարբեր բանալիներ ստացել են նույն կորզինայի ինդեքսը։ Սա նորմալ է. ինդեքսները վերջավոր են, բանալիները կարող են ավելի շատ լինել։ Հարցը՝ ինչպես ապրել կոլիզիաների հետ։</p>
+<p>Երկու դասական մոտեցում՝</p>
+<table>
+<thead>
+<tr><th>Մոտեցում</th><th>Գաղափար</th><th>Առավելություն / թերություն</th></tr>
+</thead>
+<tbody>
+<tr><td>Շղթաներ (chaining)</td><td>Կորզինայում զույգերի ցուցակ (կամ ծառ)</td><td>պարզ է. վատ հեշի դեպքում կորզինան աճում է</td></tr>
+<tr><td>Բաց հասցեավորում</td><td>Ազատ բջիջ ենք փնտրում կանոնով (linear probing և այլն)</td><td>ավելի կոմպակտ հիշողության մեջ. ավելի բարդ հեռացում և կլաստերացում</td></tr>
+</tbody>
+</table>
+<p>Ժամանակակից JDK-ում <code>HashMap</code>-ը օգտագործում է <strong>շղթաներ</strong>. կորզինայում հանգույցների կապված ցուցակ է։ Եթե շղթան երկարում է (և capacity-ն բավարար է), JDK-ը կարող է այն <strong>վերածել ծառի</strong> (treeify) —— պաշտպանություն մեկ կորզինայում <code>O(n)</code> դեգրադացիայից։</p>
+<p>Մտավոր փորձ. capacity = 4, բանալիներ, որոնց հեշերը տալիս են ինդեքս <code>1</code>։ Բոլորը կհայտնվեն մեկ կորզինայում։ <code>get</code>-ը գծային կնայի շղթան։ Եզրակացություն. կոլիզիաներն անխուսափելի են, բայց դրանց <em>միջին</em> երկարությունը պետք է փոքր մնա։</p>
+<hr />
+
+<h3>6.5. Load factor, capacity և resize</h3>
+<p><strong>Capacity</strong> —— կորզինաների թիվը (աղյուսակի երկարություն)։ <strong>Size</strong> —— իրական բանալի–արժեք զույգերի թիվը։ <strong>Load factor</strong> —— լցվածության շեմը. երբ <code>size &gt; capacity × loadFactor</code>, աղյուսակը աճում է։</p>
+<p><code>HashMap</code>-ում լռելյայն load factor-ը ≈ <code>0.75</code> է։ Սա կոմպրոմիս է՝</p>
+<ul>
+<li>շատ ցածր —— քիչ կոլիզիաներ, բայց շատ դատարկ հիշողություն;</li>
+<li>շատ բարձր —— հիշողությունն ավելի խիտ է, բայց շղթաներն ավելի երկար են և գործողություններն ավելի դանդաղ։</li>
+</ul>
+<p>Resize-ի ժամանակ հատկացվում է ավելի մեծ կորզինաների զանգված (սովորաբար ×2), և տարրերը <strong>վերադասավորվում են</strong> նոր ինդեքսներով։ Մեկ այդպիսի գործողությունն արժե <code>O(n)</code>, ուստի տեղադրումների շարքում խոսում են <strong>ամորտիզացված</strong> <code>O(1)</code>-ի մասին —— նույն տրամաբանությունը, ինչ <code>ArrayList</code>-ի աճում։</p>
+<pre><code class="language-java">// սկզբնական տարողություն 16, լռելյայն load factor 0.75
+Map&lt;String, String&gt; m = new HashMap&lt;&gt;(16, 0.75f);
+</code></pre>
+<p><strong>Կարևոր է.</strong> եթե նախապես գիտեք բանալիների կարգի մեծությունը, տվեք initial capacity։ Դա կնվազեցնի թանկ resize-երի թիվը կաշի/սերվիսի տաքացման սկզբում։</p>
+<hr />
+
+<h3>6.6. <code>HashMap</code> գործնականում</h3>
+<p><code>HashMap&lt;K,V&gt;</code> —— հիմնական map «բանալի → արժեք»՝ առանց անցման կարգի երաշխիքի։</p>
+<pre><code class="language-java">Map&lt;String, Integer&gt; stock = new HashMap&lt;&gt;();
+stock.put("apple", 10);
+stock.put("apple", 12);          // նույն բանալու արժեքի փոխարինում
+stock.getOrDefault("pear", 0);   // 0
+stock.remove("apple");
+for (Map.Entry&lt;String, Integer&gt; e : stock.entrySet()) {
+    // կարգը ԵՐԱՇԽՎԱԾ ՉԷ
+}
+</code></pre>
+<p>Տիպիկ գործողություններ (միջին՝ նորմալ բաշխման դեպքում)՝</p>
+<table>
+<thead>
+<tr><th>Գործողություն</th><th>Միջին բարդություն</th></tr>
+</thead>
+<tbody>
+<tr><td><code>put</code> / <code>get</code> / <code>remove</code> / <code>containsKey</code></td><td><code>O(1)</code></td></tr>
+<tr><td>բոլոր զույգերի անցում</td><td><code>O(capacity + size)</code></td></tr>
+<tr><td>resize</td><td><code>O(n)</code> հազվադեպ</td></tr>
+</tbody>
+</table>
+<p><code>null</code>. սովորական <code>HashMap</code>-ում թույլատրվում է մեկ <code>null</code> բանալի և որքան ուզում՝ <code>null</code> արժեքներ։ <code>Hashtable</code>-ում (legacy) և <code>ConcurrentHashMap</code>-ում <code>null</code> բանալին արգելված է —— մի շփոթեք։</p>
+<p>Եթե անցման ժամանակ պետք է կանխատեսելի տեղադրման կարգ —— նայեք <code>LinkedHashMap</code> (հեշ-աղյուսակ + կարգի կապված ցուցակ)։ Եթե պետք է բանալիների sorted order —— <code>TreeMap</code>, ոչ թե հեշ։</p>
+<hr />
+
+<h3>6.7. <code>HashSet</code> —— եզակի տարրերի բազմություն</h3>
+<p><code>HashSet&lt;E&gt;</code>-ը պահում է եզակի տարրեր։ Ներսում դա ըստ էության <code>HashMap</code> է, որտեղ տարրը բանալի է, իսկ արժեքը՝ խցան։ Ուստի հեշի և <code>equals</code>-ի բոլոր կանոնները նույնն են։</p>
+<pre><code class="language-java">Set&lt;String&gt; tags = new HashSet&lt;&gt;();
+tags.add("java");
+tags.add("java"); // կրկնօրինակը չի ավելացվի
+tags.contains("java"); // true
+</code></pre>
+<p>Որտեղ են կիրառում՝</p>
+<ul>
+<li>հեռացնել կրկնօրինակները;</li>
+<li>արագ ստուգում «արդեն տեսե՞լ ենք» (visited գրաֆներում՝ նախորդ դասից);</li>
+<li>id-ների, դերերի, դրոշների բազմություն։</li>
+</ul>
+<p><code>HashSet</code>-ի անցման կարգը նույնպես երաշխավորված չէ։ Պետք է տեղադրման կարգ —— <code>LinkedHashSet</code>; պետք է sorted —— <code>TreeSet</code>։</p>
+<hr />
+
+<h3>6.8. <code>equals</code> և <code>hashCode</code> պայմանագիրը</h3>
+<p>Սա կենտրոնական junior–senior արգելք է։ Java-ի կանոնը՝</p>
+<ul>
+<li>եթե <code>a.equals(b) == true</code>, ապա <code>a.hashCode() == b.hashCode()</code> <strong>պարտադիր</strong> է;</li>
+<li>հակառակը ճիշտ չէ. նույն հեշը չի նշանակում հավասարություն (կոլիզիան թույլատրելի է)։</li>
+</ul>
+<p>Ինչու՞ է սա կրիտիկական <code>HashMap</code>-ի համար. նախ աղյուսակը գտնում է կորզինան ըստ հեշի, <em>հետո</em> համեմատում է բանալիները <code>equals</code>-ով։ Եթե երկու «հավասար» օբյեկտներ ունեն տարբեր <code>hashCode</code>, map-ը դրանք կդնի տարբեր կորզինաներում և կհամարի տարբեր բանալիներ։ Ախտանիշ. «դրի —— չեմ գտնում», կրկնօրինակներ set-ում, տարօրինակ բագեր դեպլոյից հետո։</p>
+<pre><code class="language-java">final class UserId {
+    private final int id;
+    UserId(int id) { this.id = id; }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof UserId u &amp;&amp; u.id == id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+}
+</code></pre>
+<p>Գործնական կանոններ՝</p>
+<ul>
+<li><code>equals</code>-ում մասնակցող դաշտերը պետք է մասնակցեն <code>hashCode</code>-ին;</li>
+<li>բանալում մի օգտագործեք mutable դաշտեր, որոնք փոխվում են map-ում տեղադրումից <em>հետո</em>;</li>
+<li>data-դասերի համար նախընտրելի են <code>record</code> կամ IDE/Lombok գեներացիա —— ավելի քիչ շանս ձեռքով սխալվելու։</li>
+</ul>
+<p><strong>Կարևոր է.</strong> պայմանագիրը կոտրելը հեշտ է. պրոդում նկատելը՝ թանկ։ Գրեք թեստեր. հավասար օբյեկտներ → հավասար հեշեր. օբյեկտը որպես բանալի → <code>get</code>-ը <code>put</code>-ից հետո վերադարձնում է արժեքը։</p>
+<hr />
+
+<h3>6.9. Երբ ինչ ընտրել</h3>
+<table>
+<thead>
+<tr><th>Պետք է</th><th>Ինչ վերցնել</th></tr>
+</thead>
+<tbody>
+<tr><td>Արագ exact lookup / բառարան</td><td><code>HashMap</code></td></tr>
+<tr><td>Եզակի արժեքների բազմություն</td><td><code>HashSet</code></td></tr>
+<tr><td>Տեղադրման կարգ անցման ժամանակ</td><td><code>LinkedHashMap</code> / <code>LinkedHashSet</code></td></tr>
+<tr><td>Տեսակավորված բանալիներ, միջակայքեր</td><td><code>TreeMap</code> / <code>TreeSet</code></td></tr>
+<tr><td>Բազմաթել մուտք առանց արտաքին սինխրոնիզացիայի</td><td><code>ConcurrentHashMap</code> (ակնարկով)</td></tr>
+<tr><td>Բառերի հաճախականության պարզ հաշվիչ</td><td><code>HashMap</code> + <code>merge</code>/<code>getOrDefault</code></td></tr>
+</tbody>
+</table>
+<p>Ինժեների կանոն. սկսեք հարցից՝ «պե՞տք է կարգ»։ Ոչ → հեշ։ Այո, sorted → ծառ։ Այո, միայն insertion order → linked-hash։</p>
+<hr />
+
+<h3>6.10. Խորացված մակարդակ. Middle / Senior</h3>
+<p><strong>1. Treeify <code>HashMap</code>-ում.</strong> Երկար շղթաները JDK-ում կարող են դառնալ կարմիր-սև ծառեր։ Սա ապահովագրություն է հարձակումներից/դեգրադացիայից, երբ շատ բանալիներ ընկնում են մեկ կորզինա։ Միջին դեպքը միևնույն է հաշվարկված է կարճ շղթաների վրա։</p>
+<p><strong>2. Mutable բանալիներ.</strong> Դրիք օբյեկտը map-ում, հետո փոխեցիք դաշտը, որից կախված են <code>equals</code>/<code>hashCode</code> —— բանալին «կորավ». պառկած է հին կորզինայում, իսկ որոնումը գնում է նոր։ Բանալիները դարձրեք անփոփոխ՝ հեշի իմաստով։</p>
+<p><strong>3. <code>hashCode</code> և անվտանգություն.</strong> Օգտատիրոջ մուտքի կանխատեսելի հեշ + հատուկ ընտրված բանալիներ կարող են ուռճացնել մեկ կորզինա (hash flooding)։ Զգայուն տեղերում կարևոր են որակյալ խառնումը և սահմանները։</p>
+<p><strong>4. <code>ConcurrentHashMap</code>.</strong> Ոչ թե «պարզապես թելաանվտանգ HashMap»։ Այլ պայմանագիր. չկան <code>null</code> բանալիներ/արժեքներ, իտերատորները թույլ համաձայնեցված են, կան ատոմային <code>compute</code>/<code>merge</code>։ Բազմաթելության համար մի փաթաթեք սովորական <code>HashMap</code>-ը <code>Collections.synchronizedMap</code>-ով «ավտոմատ» —— հաճախ պետք է հենց CHM։</p>
+<p><strong>5. Հիշողություն և boxing.</strong> <code>HashMap&lt;Integer, Integer&gt;</code>-ը պահում է օբյեկտներ։ Մեծ թվային բառարաններում սա ճնշում է GC-ի վրա։ Երբեմն շահում են մասնագիտացված գրադարանները (fastutil և այլն) կամ սեփական կոմպակտ դիզայնը —— բայց նախ չափեք։</p>
+<p><strong>6. Իտերատորներ և fail-fast.</strong> Սովորական <code>HashMap</code>-ի իտերատորը fail-fast է. կառուցվածքային փոփոխություն անցման ժամանակ «ոչ իտերատորով» → <code>ConcurrentModificationException</code>։ Սա թելաանվտանգություն չէ, այլ մեկ թելում տրամաբանական սխալների դետեկտոր։</p>
+<hr />
+
+<h3>6.11. Հիմնական տերմիններ</h3>
+<table>
+<thead>
+<tr><th>Տերմին</th><th>Նշանակություն</th></tr>
+</thead>
+<tbody>
+<tr><td>Hash function / <code>hashCode</code></td><td>Բանալու վերածում թվի</td></tr>
+<tr><td>Bucket</td><td>Աղյուսակի կորզինա ըստ ինդեքսի</td></tr>
+<tr><td>Collision</td><td>Տարբեր բանալիներ → մեկ կորզինա</td></tr>
+<tr><td>Load factor</td><td>Լցվածության շեմ՝ մինչև resize</td></tr>
+<tr><td>Chaining</td><td>Շղթաներ կորզինայում</td></tr>
+<tr><td><code>equals</code>/<code>hashCode</code> contract</td><td>Հավասար օբյեկտներ → նույն հեշ</td></tr>
+<tr><td><code>LinkedHashMap</code></td><td>Հեշ + տեղադրման/մուտքի կարգ</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>6.12. Կարճ ամփոփում</h3>
+<ul>
+<li>Հեշ-կառուցվածքները տալիս են միջին <code>O(1)</code> exact lookup՝ բանալի → հեշ → կորզինա։</li>
+<li>Կոլիզիաները նորմալ են. կարևոր են բաշխումը, load factor-ը և resize-ը (ամորտիզացիա)։</li>
+<li><code>HashMap</code> —— բառարան, <code>HashSet</code> —— բազմություն. կարգը չի խոստացվում։</li>
+<li><code>equals</code>/<code>hashCode</code> պայմանագիրը պարտադիր է. mutable բանալիները՝ դասական թակարդ։</li>
+<li>Պետք է բանալիների կարգ → <code>TreeMap</code>; տեղադրման կարգ → <code>LinkedHashMap</code>; բազմաթել → նայեք <code>ConcurrentHashMap</code>։</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Հաջորդ թեմա.</em> <strong>Data structure in Java</strong> — JDK կոլեկցիաների ակնարկ, կառուցվածքի ընտրություն խնդրի համար և մոդուլ 2-ի կապակցում։
+      </div>

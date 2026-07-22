@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Searching Algorithms — Lesson 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=EN" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Lessons</div>
+        <div style="font-size:13px;opacity:.9">Learning site</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=EN">Lessons &amp; Tasks</a>
+      <a class="menu-item soon" href="#" title="Coming soon">Tests</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button active" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Module 2: Algorithms &amp; Data Structure</h1>
+      <h2>Searching Algorithms<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Алгоритмы поиска</span></h2>
+
+<h3>2.1. Why search is needed and how the problem is stated</h3>
+<p>In the previous lesson we learned how to order data. Now we answer the question: <em>why</em> do people so often do that? One of the main reasons is search. <strong>Search</strong> is the task of finding an element (or its position) in a data set by a given criterion.</p>
+<p>The criterion can take different forms:</p>
+<ul>
+<li>exact equality to a key: “is there a user with id = 42?”;</li>
+<li>a boundary condition: “the first day when the temperature ≥ 20”;</li>
+<li>membership in a set: “has this email appeared before?”;</li>
+<li>an insertion position: “where should the new value go to keep the order?”.</li>
+</ul>
+<p>Search appears in almost every application: catalogs, authentication, logs, dictionaries, games, compilers. An engineer’s question is always the same: <strong>what assumptions do the data satisfy</strong>? Are they sorted? Is there a hash table? Do you need order, or only “yes / no”? The answer chooses both the algorithm and the complexity.</p>
+<p>In this lesson we will cover two classic approaches — linear and binary search — then see how Java’s API does it, and when it is already time to move to <code>HashMap</code> or <code>TreeMap</code>.</p>
+<hr />
+
+<h3>2.2. Linear Search</h3>
+<p>The simplest and most universal way: walk the elements left to right and compare each one with the target. As soon as you find it — return the index. If you reach the end and find nothing — return an absence marker (usually <code>-1</code>).</p>
+<p>Example. Array <code>[5, 1, 4, 2]</code>, look for <code>4</code>:</p>
+<ol>
+<li>index 0: <code>5 ≠ 4</code> — continue;</li>
+<li>index 1: <code>1 ≠ 4</code> — continue;</li>
+<li>index 2: <code>4 == 4</code> — found, return <code>2</code>.</li>
+</ol>
+<p>If you were looking for <code>9</code>, you would have to check all four elements and return <code>-1</code>.</p>
+<pre><code class="language-java">public static int linearSearch(int[] a, int target) {
+    for (int i = 0; i &lt; a.length; i++) {
+        if (a[i] == target) {
+            return i; // index of the found element
+        }
+    }
+    return -1; // not found
+}
+</code></pre>
+<p>Linear search properties:</p>
+<ul>
+<li>time: average and worst <code>O(n)</code>; best <code>O(1)</code> if the element is at the start;</li>
+<li>memory: <code>O(1)</code>;</li>
+<li>works on <strong>any</strong> data — sorting is not required;</li>
+<li>easy to generalize: you can search by a complex condition, not only by equality.</li>
+</ul>
+<p><strong>Important:</strong> linear search is not a “bad” algorithm. It is ideal for small arrays and situations where sorting costs more than one pass. In Java the same idea appears in a manual loop or in <code>List.indexOf</code> on small collections.</p>
+<p>When there are many elements and many queries, paying <code>O(n)</code> every time becomes expensive. Then either sort once and search with binary search, or build a structure with fast access (hash, tree).</p>
+<hr />
+
+<h3>2.3. Binary search: idea and invariant</h3>
+<p>If the array is <strong>sorted</strong>, each step can discard half of the range. That is <strong>binary search</strong>.</p>
+<p>Intuition: open a dictionary in the middle. If the word you need comes earlier in the alphabet — the whole right half is useless. If later — the left half is useless. Repeat until you find the word or confirm it is missing.</p>
+<p>Formally we maintain an invariant: if the target exists in the array at all, it lies in the current index range <code>[low .. high]</code>. On each step:</p>
+<ol>
+<li>look at the middle element <code>mid</code>;</li>
+<li>if it equals the target — found;</li>
+<li>if the target is greater than <code>a[mid]</code> — search right: <code>low = mid + 1</code>;</li>
+<li>if smaller — search left: <code>high = mid - 1</code>.</li>
+</ol>
+<p>Walkthrough on sorted <code>[1, 3, 5, 7, 9]</code>, looking for <code>7</code>:</p>
+<ol>
+<li>range <code>[0..4]</code>, mid = 2, value <code>5</code>; <code>7 &gt; 5</code> → go right, low = 3;</li>
+<li>range <code>[3..4]</code>, mid = 3, value <code>7</code> → found, index <code>3</code>.</li>
+</ol>
+<p>Each step roughly halves the problem, so the number of steps is about <code>log₂ n</code>, that is complexity <code>O(log n)</code>.</p>
+<pre><code class="language-java">public static int binarySearch(int[] a, int target) {
+    int low = 0;
+    int high = a.length - 1;
+    while (low &lt;= high) {
+        // safer than (low + high) / 2 — no int overflow
+        int mid = low + (high - low) / 2;
+        if (a[mid] == target) {
+            return mid;
+        }
+        if (a[mid] &lt; target) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+</code></pre>
+<p>Properties:</p>
+<ul>
+<li>time: <code>O(log n)</code>;</li>
+<li>memory: <code>O(1)</code> for the iterative version; <code>O(log n)</code> stack for the recursive one;</li>
+<li><strong>mandatory condition:</strong> the data must be sorted in the same order the algorithm compares.</li>
+</ul>
+<p><strong>Link to the previous lesson:</strong> if data is searched often, it is cheaper to sort once in <code>O(n log n)</code> and then answer in <code>O(log n)</code> than to scan linearly in <code>O(n)</code> every time.</p>
+<p><strong>Important:</strong> a “nearly sorted” array is not enough. One misplaced element can send the search to the wrong half, and the algorithm may return a wrong answer without throwing an error.</p>
+<hr />
+
+<h3>2.4. Binary search in the Java API</h3>
+<p>In everyday code you do not have to write binary search by hand — the JDK has ready methods:</p>
+<pre><code class="language-java">int[] a = {1, 3, 5, 7, 9};
+int idx = Arrays.binarySearch(a, 7); // 3
+
+List&lt;String&gt; names = List.of("Anna", "Bob", "Carl");
+int pos = Collections.binarySearch(names, "Bob"); // 1
+</code></pre>
+<p>Important details that are often asked in interviews and easy to forget in production:</p>
+<ul>
+<li>if the element is <strong>not found</strong>, <code>Arrays.binarySearch</code> returns a negative number: <code>-(insertionPoint) - 1</code>, where <code>insertionPoint</code> is the index where you can insert the element to keep order;</li>
+<li>the array or list must be sorted; otherwise the result is <strong>undefined</strong> — this is not a compile error, but a logically wrong answer;</li>
+<li>for objects you need a consistent <code>Comparable</code> or the same <code>Comparator</code> used to sort the list.</li>
+</ul>
+<pre><code class="language-java">int[] a = {1, 3, 5, 7, 9};
+int r = Arrays.binarySearch(a, 6); // negative
+int insertAt = -r - 1;             // 3 — between 5 and 7
+</code></pre>
+<p>The formula <code>insertAt = -r - 1</code> is useful when you need to insert a missing key and keep order — for example when you maintain a sorted list by hand.</p>
+<p>Example with a comparator:</p>
+<pre><code class="language-java">list.sort(Comparator.comparingInt(String::length));
+int i = Collections.binarySearch(list, "Hi",
+        Comparator.comparingInt(String::length));
+</code></pre>
+<p>The comparator used for search must be <strong>equivalent</strong> to the one used for sorting. Otherwise the insertion point and the found index are meaningless.</p>
+<hr />
+
+<h3>2.5. Lower bound and upper bound</h3>
+<p>Often you need a position by condition, not exact equality:</p>
+<ul>
+<li><strong>lower bound</strong> — the first index where the element ≥ target;</li>
+<li><strong>upper bound</strong> — the first index where the element &gt; target.</li>
+</ul>
+<p>This is the base for tasks like: “the first day with temperature ≥ 20”, “how many elements are in range [L, R]”, “where to insert a value into a sorted array”.</p>
+<p>Example. Array <code>[1, 3, 3, 3, 7]</code>, target = <code>3</code>:</p>
+<ul>
+<li>lower bound → index <code>1</code> (first value ≥ 3);</li>
+<li>upper bound → index <code>4</code> (first value &gt; 3);</li>
+<li>number of threes = <code>upper - lower = 3</code>.</li>
+</ul>
+<pre><code class="language-java">// lower bound: first index i where a[i] &gt;= target
+public static int lowerBound(int[] a, int target) {
+    int low = 0;
+    int high = a.length; // half-open interval [low, high)
+    while (low &lt; high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] &lt; target) {
+            low = mid + 1;
+        } else {
+            high = mid;
+        }
+    }
+    return low;
+}
+
+// upper bound: first index i where a[i] &gt; target
+public static int upperBound(int[] a, int target) {
+    int low = 0;
+    int high = a.length;
+    while (low &lt; high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] &lt;= target) {
+            low = mid + 1;
+        } else {
+            high = mid;
+        }
+    }
+    return low;
+}
+</code></pre>
+<p>Notice the half-open interval <code>[low, high)</code>: initially <code>high = a.length</code>, so the answer may be “insert at the end”. The plain JDK has no dedicated lower/upper bound methods, but you can derive them from the insertion point of <code>binarySearch</code> or write them explicitly as above.</p>
+<p><strong>Important:</strong> lower/upper bound are not a “different algorithm” — they are variations of the same halving. Only the condition for shrinking the right or left bound changes.</p>
+<hr />
+
+<h3>2.6. When to choose which approach</h3>
+<table>
+<thead>
+<tr><th>Situation</th><th>Approach</th><th>Complexity</th></tr>
+</thead>
+<tbody>
+<tr><td>Small array, unsorted</td><td>Linear Search</td><td><code>O(n)</code></td></tr>
+<tr><td>Sorted array, many queries</td><td>Binary Search</td><td><code>O(log n)</code> per query</td></tr>
+<tr><td>Frequent inserts + ordered search</td><td>TreeMap / TreeSet</td><td><code>O(log n)</code></td></tr>
+<tr><td>Very fast exact lookup</td><td>HashMap / HashSet</td><td>average <code>O(1)</code></td></tr>
+<tr><td>Range queries by key</td><td>sorted array / TreeMap</td><td><code>O(log n)</code> + output</td></tr>
+</tbody>
+</table>
+<p>Practical reasoning:</p>
+<ul>
+<li>one rare search on a small list — do not overcomplicate, a linear scan is fine;</li>
+<li>many searches on immutable data — sort once and use binary search;</li>
+<li>only exact match without order — <code>HashMap</code>/<code>HashSet</code> is usually the best choice;</li>
+<li>ranges are needed (“all keys from 10 to 20”) — a hash will not help, you need order.</li>
+</ul>
+<p><strong>Important:</strong> hash tables do not replace binary search. They have a different contract. A hash gives fast exact match, but not ordering and not lower/upper bound “out of the box”.</p>
+<hr />
+
+<h3>2.7. Common mistakes and subtleties</h3>
+<p><strong>1. Overflow when computing mid.</strong> A classic bug: <code>int mid = (low + high) / 2;</code>. For large indexes <code>low + high</code> may overflow <code>int</code> and produce a negative mid. Safe forms:</p>
+<pre><code class="language-java">int mid = low + (high - low) / 2;
+// or: int mid = (low + high) &gt;&gt;&gt; 1;
+</code></pre>
+<p><strong>2. Searching unsorted data.</strong> <code>Arrays.binarySearch</code> does not check sorting for you. If the contract is broken, you get a “silent” wrong answer.</p>
+<p><strong>3. Inconsistent Comparator.</strong> You sorted by string length, but search with alphabetical <code>compareTo</code> — the result is meaningless.</p>
+<p><strong>4. Duplicates.</strong> Ordinary binary search may return <em>any</em> index of an equal element, not necessarily the first or the last. If you need exactly the first/last — use lower/upper bound.</p>
+<p><strong>5. Small n and constants.</strong> On very small arrays linear search is sometimes faster than binary search because of branch prediction and lower overhead. Big O theory does not cancel constants and hardware profiles.</p>
+<hr />
+
+<h3>2.8. Advanced level: Middle / Senior</h3>
+<p><strong>1. Unbounded binary search.</strong> If the upper bound is unknown (a very large or “infinite” ascending stream), first expand the right bound exponentially: check positions <code>1, 2, 4, 8, …</code> until you pass the target. Then run ordinary binary search on the found segment. Complexity remains <code>O(log n)</code> relative to the answer position.</p>
+<p><strong>2. Binary search vs HashMap: different contracts.</strong></p>
+<ul>
+<li><code>HashMap</code>: average <code>O(1)</code> exact lookup, no order;</li>
+<li>binary search / <code>TreeMap</code>: stable <code>O(log n)</code>, order and ranges available.</li>
+</ul>
+<p>The choice is not “what is faster on paper”, but which operations the system needs.</p>
+<p><strong>3. Searching in a structure, not in an array.</strong> Sometimes the data already lives in a <code>TreeMap</code>: then <code>floorKey</code>, <code>ceilingKey</code>, <code>subMap</code> give lower/upper bound and ranges without hand-written loops. Sometimes the data is in a hash — and binary search simply does not apply.</p>
+<p><strong>4. Order among equal keys.</strong> If the array has many equal values and you care about the first or the last one, do not rely on a “random” index from ordinary binary search — compute the bounds explicitly.</p>
+<p><strong>5. When sort + binary search lose.</strong> If data changes constantly (many inserts and deletes), re-sorting the array every time is expensive. Then a balanced tree (<code>TreeMap</code>) or another structure matching your contract is better.</p>
+<hr />
+
+<h3>2.9. Key terms</h3>
+<table>
+<thead>
+<tr><th>Term</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Linear Search</td><td>Sequential scan of elements, <code>O(n)</code></td></tr>
+<tr><td>Binary Search</td><td>Halving search on sorted data, <code>O(log n)</code></td></tr>
+<tr><td>Insertion point</td><td>Where to insert an element to keep order</td></tr>
+<tr><td>Lower bound</td><td>First position where the element ≥ target</td></tr>
+<tr><td>Upper bound</td><td>First position where the element &gt; target</td></tr>
+<tr><td>Exact lookup</td><td>Exact-key search (typically HashMap)</td></tr>
+<tr><td>Invariant</td><td>A condition maintained on every step of the algorithm</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>2.10. Short summary</h3>
+<ul>
+<li>Search means finding an element or position by a criterion; the algorithm depends on the properties of the data.</li>
+<li>Linear search is universal and simple, but grows as <code>O(n)</code>; it fits small data and unsorted collections.</li>
+<li>Binary search gives <code>O(log n)</code>, but requires fully sorted data and a consistent comparison order.</li>
+<li>In Java use <code>Arrays.binarySearch</code> / <code>Collections.binarySearch</code> and understand the negative insertion point.</li>
+<li>Lower/upper bound extend binary search to range tasks and counting equal elements.</li>
+<li>HashMap is faster for exact match, but does not replace ordered search and ranges.</li>
+<li>At an advanced level: mid overflow, Comparator consistency, unbounded search, and choosing among array, tree, and hash.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Next topic:</em> <strong>Divide and Conquer Algorithms</strong> — the “split and conquer” strategy, recursive problem splitting, and links to Merge Sort / binary search.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

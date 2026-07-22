@@ -1,0 +1,205 @@
+      <h1>Module 2: Algorithms &amp; Data Structure</h1>
+      <h2>Hash-Based Structures<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Хеш-структуры</span></h2>
+
+<h3>6.1. Why hash-based structures</h3>
+<p>In previous lessons you already saw different access contracts:</p>
+<ul>
+<li>array / <code>ArrayList</code> — fast index, but value search in <code>O(n)</code>;</li>
+<li><code>TreeMap</code> — key order and ranges in <code>O(log n)</code>;</li>
+<li>queue / stack — end discipline, not “find a key”.</li>
+</ul>
+<p>A common task is different: <em>fetch a value by key instantly</em> — “is there a user with id=42?”, “what is the balance for this email?” You do not need key order; you need <strong>exact lookup</strong>.</p>
+<p>A <strong>hash table</strong> (and on top of it <code>HashMap</code> / <code>HashSet</code>) is exactly for that: average <code>put</code>/<code>get</code>/<code>contains</code> in <code>O(1)</code>. Not “magic”, but an agreement: a good hash function + an array of buckets + collision handling + controlled fill ratio.</p>
+<p>Below we walk through the idea step by step: key → hash → index → bucket → value. Then — Java traps: <code>equals</code>/<code>hashCode</code>, resize, mutable keys.</p>
+<hr />
+
+<h3>6.2. The hash table idea</h3>
+<p>Picture an array of “buckets” of length <code>capacity</code>. For a key <code>k</code> you:</p>
+<ol>
+<li>compute a hash: <code>h = hash(k)</code>;</li>
+<li>reduce it to an index: <code>i = h % capacity</code> (the JDK formula is more careful, but the meaning is the same);</li>
+<li>put the key–value pair into bucket <code>i</code>.</li>
+</ol>
+<p>Lookup follows the same path: same hash → same index → look only in one bucket (or a short chain), not the whole array.</p>
+<pre><code class="language-java">Map&lt;String, Integer&gt; ages = new HashMap&lt;&gt;();
+ages.put("Anna", 28);
+ages.put("Bob", 31);
+Integer a = ages.get("Anna"); // 28
+boolean has = ages.containsKey("Bob"); // true
+</code></pre>
+<p>Analogy: a library without an alphabetical catalogue, but with a “shelf number” derived from the surname. If the number is stable and shelves are not overflowing — the book is found quickly. If every surname maps to one number — you are back in a single queue.</p>
+<p><strong>Important:</strong> “average <code>O(1)</code>” is not a guarantee for every operation. With a bad hash or overflowing buckets the cost grows. So hash-table engineering is not only <code>put</code>/<code>get</code>, but also distribution and load factor.</p>
+<hr />
+
+<h3>6.3. Hash function and <code>hashCode</code> in Java</h3>
+<p>A <strong>hash function</strong> turns a key of arbitrary shape into an integer. A good function is:</p>
+<ul>
+<li><strong>deterministic</strong> — the same key always yields the same hash (within one JVM session for ordinary objects);</li>
+<li><strong>well-distributing</strong> — similar keys rarely land in the same bucket;</li>
+<li><strong>fast</strong> — otherwise “O(1)” is eaten by hashing itself.</li>
+</ul>
+<p>In Java every object has <code>hashCode()</code>. For keys, <code>HashMap</code> uses it (plus an internal bit “mix”), and checks key equality via <code>equals</code>.</p>
+<pre><code class="language-java">String s = "hello";
+int h = s.hashCode(); // stable for the same String content
+</code></pre>
+<p>For strings, boxed numbers, and <code>record</code>s with correct fields, the hash is usually sensible “out of the box”. For <em>your own</em> key classes the responsibility is yours: if you override <code>equals</code>, you must keep <code>hashCode</code> in sync (see 6.8).</p>
+<hr />
+
+<h3>6.4. Collisions: when two keys claim the same bucket</h3>
+<p>A <strong>collision</strong> means different keys got the same bucket index. That is normal: there are finitely many indexes, and there may be more keys. The question is how to live with collisions.</p>
+<p>Two classic approaches:</p>
+<table>
+<thead>
+<tr><th>Approach</th><th>Idea</th><th>Pros / cons</th></tr>
+</thead>
+<tbody>
+<tr><td>Chaining</td><td>The bucket holds a list (or tree) of pairs</td><td>simple; with a bad hash the bucket grows</td></tr>
+<tr><td>Open addressing</td><td>Search for a free cell by a rule (linear probing, etc.)</td><td>more compact in memory; harder deletion and clustering</td></tr>
+</tbody>
+</table>
+<p>In a modern JDK, <code>HashMap</code> uses <strong>chaining</strong>: a bucket holds a linked list of nodes. If a chain becomes long (and capacity is large enough), the JDK may <strong>turn it into a tree</strong> (treeify) — protection against degrading to <code>O(n)</code> in one bucket.</p>
+<p>Thought experiment: capacity = 4, keys whose hashes all map to index <code>1</code>. They all land in one bucket. <code>get</code> will scan the chain linearly. Conclusion: collisions are inevitable, but their <em>average</em> length must stay small.</p>
+<hr />
+
+<h3>6.5. Load factor, capacity, and resize</h3>
+<p><strong>Capacity</strong> is the number of buckets (table length). <strong>Size</strong> is the number of real key–value pairs. <strong>Load factor</strong> is the fill threshold: when <code>size &gt; capacity × loadFactor</code>, the table grows.</p>
+<p>In <code>HashMap</code> the default load factor is about <code>0.75</code>. That is a compromise:</p>
+<ul>
+<li>too low — few collisions, but lots of empty memory;</li>
+<li>too high — denser memory, but longer chains and slower operations.</li>
+</ul>
+<p>On resize a larger bucket array is allocated (usually ×2), and entries are <strong>rehashed</strong> into new indexes. One such operation costs <code>O(n)</code>, so over a series of inserts we speak of <strong>amortized</strong> <code>O(1)</code> — the same logic as <code>ArrayList</code> growth.</p>
+<pre><code class="language-java">// initial capacity 16, default load factor 0.75
+Map&lt;String, String&gt; m = new HashMap&lt;&gt;(16, 0.75f);
+</code></pre>
+<p><strong>Important:</strong> if you roughly know how many keys you will store, set an initial capacity. That reduces expensive resizes while warming up a cache or service.</p>
+<hr />
+
+<h3>6.6. <code>HashMap</code> in practice</h3>
+<p><code>HashMap&lt;K,V&gt;</code> is the main “key → value” map with no guaranteed iteration order.</p>
+<pre><code class="language-java">Map&lt;String, Integer&gt; stock = new HashMap&lt;&gt;();
+stock.put("apple", 10);
+stock.put("apple", 12);          // replace value for the same key
+stock.getOrDefault("pear", 0);   // 0
+stock.remove("apple");
+for (Map.Entry&lt;String, Integer&gt; e : stock.entrySet()) {
+    // order is NOT promised
+}
+</code></pre>
+<p>Typical operations (average under normal distribution):</p>
+<table>
+<thead>
+<tr><th>Operation</th><th>Average complexity</th></tr>
+</thead>
+<tbody>
+<tr><td><code>put</code> / <code>get</code> / <code>remove</code> / <code>containsKey</code></td><td><code>O(1)</code></td></tr>
+<tr><td>iterate all pairs</td><td><code>O(capacity + size)</code></td></tr>
+<tr><td>resize</td><td><code>O(n)</code> rarely</td></tr>
+</tbody>
+</table>
+<p><code>null</code>: a regular <code>HashMap</code> allows one <code>null</code> key and any number of <code>null</code> values. In <code>Hashtable</code> (legacy) and <code>ConcurrentHashMap</code> a <code>null</code> key is forbidden — do not mix them up.</p>
+<p>If you need predictable insertion order when iterating — look at <code>LinkedHashMap</code> (hash table + linked list of order). If you need sorted key order — <code>TreeMap</code>, not a hash map.</p>
+<hr />
+
+<h3>6.7. <code>HashSet</code> — a set of unique elements</h3>
+<p><code>HashSet&lt;E&gt;</code> stores unique elements. Internally it is essentially a <code>HashMap</code> where the element is the key and the value is a dummy. So all hash and <code>equals</code> rules are the same.</p>
+<pre><code class="language-java">Set&lt;String&gt; tags = new HashSet&lt;&gt;();
+tags.add("java");
+tags.add("java"); // duplicate is not added
+tags.contains("java"); // true
+</code></pre>
+<p>Where it is used:</p>
+<ul>
+<li>remove duplicates;</li>
+<li>fast “have we seen this?” checks (visited sets in graphs from the previous lesson);</li>
+<li>sets of ids, roles, flags.</li>
+</ul>
+<p>Iteration order of <code>HashSet</code> is also not guaranteed. Need insertion order — <code>LinkedHashSet</code>; need sorted — <code>TreeSet</code>.</p>
+<hr />
+
+<h3>6.8. The <code>equals</code> and <code>hashCode</code> contract</h3>
+<p>This is a central junior–senior barrier. The Java rule:</p>
+<ul>
+<li>if <code>a.equals(b) == true</code>, then <code>a.hashCode() == b.hashCode()</code> is <strong>mandatory</strong>;</li>
+<li>the converse is false: equal hashes do not mean equality (collisions are allowed).</li>
+</ul>
+<p>Why this is critical for <code>HashMap</code>: the table first finds the bucket by hash, <em>then</em> compares keys via <code>equals</code>. If two “equal” objects have different <code>hashCode</code> values, the map puts them in different buckets and treats them as different keys. Symptoms: “I put it — I cannot find it”, duplicates in a set, weird bugs after deploy.</p>
+<pre><code class="language-java">final class UserId {
+    private final int id;
+    UserId(int id) { this.id = id; }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof UserId u &amp;&amp; u.id == id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+}
+</code></pre>
+<p>Practical rules:</p>
+<ul>
+<li>fields used in <code>equals</code> must participate in <code>hashCode</code>;</li>
+<li>do not use mutable fields in a key that change <em>after</em> insertion into the map;</li>
+<li>for data classes prefer <code>record</code> or IDE/Lombok generation — fewer chances to get it wrong by hand.</li>
+</ul>
+<p><strong>Important:</strong> breaking the contract is easy; noticing it in production is expensive. Write tests: equal objects → equal hashes; object as a key → <code>get</code> after <code>put</code> returns the value.</p>
+<hr />
+
+<h3>6.9. When to choose what</h3>
+<table>
+<thead>
+<tr><th>You need</th><th>What to take</th></tr>
+</thead>
+<tbody>
+<tr><td>Fast exact lookup / dictionary</td><td><code>HashMap</code></td></tr>
+<tr><td>Set of unique values</td><td><code>HashSet</code></td></tr>
+<tr><td>Insertion order when iterating</td><td><code>LinkedHashMap</code> / <code>LinkedHashSet</code></td></tr>
+<tr><td>Sorted keys, ranges</td><td><code>TreeMap</code> / <code>TreeSet</code></td></tr>
+<tr><td>Multi-threaded access without external sync</td><td><code>ConcurrentHashMap</code> (overview)</td></tr>
+<tr><td>Simple word-frequency counter</td><td><code>HashMap</code> + <code>merge</code>/<code>getOrDefault</code></td></tr>
+</tbody>
+</table>
+<p>Engineering rule: start with “do I need order?” No → hash. Yes, sorted → tree. Yes, only insertion order → linked-hash.</p>
+<hr />
+
+<h3>6.10. Deeper level: Middle / Senior</h3>
+<p><strong>1. Treeify in <code>HashMap</code>.</strong> Long chains in the JDK may become red-black trees. That is insurance against attacks/degradation when many keys hit one bucket. The average case is still designed around short chains.</p>
+<p><strong>2. Mutable keys.</strong> You put an object into a map, then change a field that <code>equals</code>/<code>hashCode</code> depend on — the key is “lost”: it sits in the old bucket while lookup goes to a new one. Make keys immutable with respect to the hash.</p>
+<p><strong>3. <code>hashCode</code> and security.</strong> A predictable hash of user input plus specially crafted keys can inflate one bucket (hash flooding). In sensitive places you need good mixing and limits.</p>
+<p><strong>4. <code>ConcurrentHashMap</code>.</strong> Not “just a thread-safe HashMap”. A different contract: no <code>null</code> keys/values, weakly consistent iterators, atomic <code>compute</code>/<code>merge</code>. For concurrency do not wrap a plain <code>HashMap</code> in <code>Collections.synchronizedMap</code> by default — often you need CHM itself.</p>
+<p><strong>5. Memory and boxing.</strong> <code>HashMap&lt;Integer, Integer&gt;</code> stores objects. On large numeric dictionaries that pressures the GC. Sometimes specialized libraries (fastutil, etc.) or a compact custom design win — but measure first.</p>
+<p><strong>6. Iterators and fail-fast.</strong> A regular <code>HashMap</code> iterator is fail-fast: structural modification during traversal “not through the iterator” → <code>ConcurrentModificationException</code>. That is not thread safety; it is a detector of logical errors in one thread.</p>
+<hr />
+
+<h3>6.11. Key terms</h3>
+<table>
+<thead>
+<tr><th>Term</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Hash function / <code>hashCode</code></td><td>Turning a key into a number</td></tr>
+<tr><td>Bucket</td><td>A table slot by index</td></tr>
+<tr><td>Collision</td><td>Different keys → same bucket</td></tr>
+<tr><td>Load factor</td><td>Fill threshold before resize</td></tr>
+<tr><td>Chaining</td><td>Chains inside a bucket</td></tr>
+<tr><td><code>equals</code>/<code>hashCode</code> contract</td><td>Equal objects → same hash</td></tr>
+<tr><td><code>LinkedHashMap</code></td><td>Hash + insertion/access order</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>6.12. Short summary</h3>
+<ul>
+<li>Hash structures give average <code>O(1)</code> exact lookup: key → hash → bucket.</li>
+<li>Collisions are normal; what matters is distribution, load factor, and resize (amortization).</li>
+<li><code>HashMap</code> is a dictionary, <code>HashSet</code> is a set; order is not promised.</li>
+<li>The <code>equals</code>/<code>hashCode</code> contract is mandatory; mutable keys are a classic trap.</li>
+<li>Need key order → <code>TreeMap</code>; need insertion order → <code>LinkedHashMap</code>; multi-threaded → look at <code>ConcurrentHashMap</code>.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Next topic:</em> <strong>Data structure in Java</strong> — a JDK collections overview, choosing a structure for the task, and tying module 2 together.
+      </div>

@@ -1,0 +1,149 @@
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure</h1>
+      <h2>Որոնման ալգորիթմներ<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Searching Algorithms</span></h2>
+
+<h3>2.1. Ի՞նչ է որոնումը</h3>
+<p>Մինչև կոնկրետ ալգորիթմները՝ ֆիքսենք խնդիրը։ <strong>Որոնումը</strong> տարրի (կամ նրա դիրքի) գտնումն է տվյալների մեջ ըստ չափանիշի՝ բանալու հավասարություն, «առաջին ≥ X», «կա / չկա» և այլն։</p>
+<p>Որոնումը հանդիպում է գրեթե ամեն հավելվածում՝ օգտատեր ըստ id, ապրանք կատալոգում, առաջին համապատասխան գրառումը տեսակավորված լոգում։</p>
+<p>Ալգորիթմիստի հիմնական հարցը՝ <strong>ինչ նախադրյալներ ունեն տվյալները</strong>։ Տեսակավորվա՞ծ են։ Կա՞ հեշ-ինդեքս։ Պե՞տք է կարգ, թե միայն exact match։ Պատասխանից կախված են և՛ ալգորիթմը, և՛ բարդությունը։</p>
+<p>Նախորդ դասում սովորեցինք կարգավորել տվյալները։ Հիմա կտեսնենք՝ ինչու է դա պետք. տեսակավորված զանգվածում որոնումը դառնում է էապես ավելի արագ։</p>
+<hr />
+
+<h3>2.2. Գծային որոնում (Linear Search)</h3>
+<p>Ամենապարզ և ունիվերսալ մոտեցումը՝ տարրերը նայում ենք մեկ առ մեկ, մինչև գտնենք կամ վերջանա կոլեկցիան։</p>
+<p>Օրինակ՝ <code>[5, 1, 4, 2]</code>, փնտրում ենք <code>4</code>՝</p>
+<ol>
+<li>ինդեքս 0՝ <code>5 ≠ 4</code>;</li>
+<li>ինդեքս 1՝ <code>1 ≠ 4</code>;</li>
+<li>ինդեքս 2՝ <code>4 == 4</code> → վերադարձնում ենք <code>2</code>։</li>
+</ol>
+<pre><code class="language-java">public static int linearSearch(int[] a, int target) {
+    for (int i = 0; i &lt; a.length; i++) {
+        if (a[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+</code></pre>
+<p>Հատկություններ՝ միջինում/վատագույնում <code>O(n)</code>, լավագույնում <code>O(1)</code>; հիշողություն <code>O(1)</code>; աշխատում է <strong>ցանկացած</strong> տվյալների վրա։</p>
+<p><strong>Կարևոր է.</strong> գծային որոնումը «վատ» չէ։ Այն իդեալական է փոքր զանգվածների և այն դեպքերի համար, երբ տեսակավորելն ավելի թանկ է, քան մեկ անցումը։</p>
+<hr />
+
+<h3>2.3. Բինար որոնում (Binary Search)</h3>
+<p>Եթե զանգվածը <strong>տեսակավորված</strong> է, յուրաքանչյուր քայլում կարելի է մերժել միջակայքի կեսը։</p>
+<p>Քայլ առ քայլ՝ <code>[1, 3, 5, 7, 9]</code>, փնտրում ենք <code>7</code>՝</p>
+<ol>
+<li>միջակայք <code>[0..4]</code>, mid = 2, արժեք <code>5</code>; <code>7 &gt; 5</code> → աջ;</li>
+<li>միջակայք <code>[3..4]</code>, mid = 3, արժեք <code>7</code> → գտանք, ինդեքս <code>3</code>։</li>
+</ol>
+<pre><code class="language-java">public static int binarySearch(int[] a, int target) {
+    int low = 0;
+    int high = a.length - 1;
+    while (low &lt;= high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+</code></pre>
+<p>Բարդություն՝ <code>O(log n)</code>։ <strong>Պարտադիր պայման.</strong> տվյալները տեսակավորված են նույն կարգով, որով համեմատում է ալգորիթմը։</p>
+<p><strong>Կապ նախորդ դասի հետ.</strong> եթե հաճախ եք որոնում, ավելի ձեռնտու է մեկ անգամ տեսակավորել (<code>O(n log n)</code>) և հետո որոնել <code>O(log n)</code>-ով։</p>
+<p><strong>Կարևոր է.</strong> «գրեթե տեսակավորված» զանգվածը կարող է կոտրել binary search-ը՝ ինվարիանտը պահանջում է լրիվ կարգ։</p>
+<hr />
+
+<h3>2.4. Բինար որոնումը Java API-ում</h3>
+<pre><code class="language-java">int[] a = {1, 3, 5, 7, 9};
+int idx = Arrays.binarySearch(a, 7); // 3
+
+List&lt;String&gt; names = List.of("Anna", "Bob", "Carl");
+int pos = Collections.binarySearch(names, "Bob"); // 1
+</code></pre>
+<ul>
+<li>եթե տարրը <strong>չկա</strong>, վերադառնում է բացասական թիվ՝ <code>-(insertionPoint) - 1</code>;</li>
+<li>զանգվածը/ցուցակը պետք է տեսակավորված լինի, այլապես արդյունքը <strong>անորոշ</strong> է;</li>
+<li>օբյեկտների համար պետք է համաձայնեցված <code>Comparable</code> / <code>Comparator</code>։</li>
+</ul>
+<pre><code class="language-java">int[] a = {1, 3, 5, 7, 9};
+int r = Arrays.binarySearch(a, 6);
+int insertAt = -r - 1; // 3
+</code></pre>
+<hr />
+
+<h3>2.5. Lower և upper bound</h3>
+<ul>
+<li><strong>lower bound</strong> — առաջին ինդեքսը, որտեղ տարրը ≥ target;</li>
+<li><strong>upper bound</strong> — առաջին ինդեքսը, որտեղ տարրը &gt; target։</li>
+</ul>
+<p>Օրինակ՝ <code>[1, 3, 3, 3, 7]</code>, target = <code>3</code>՝ lower → <code>1</code>, upper → <code>4</code>, երրորդների քանակը = <code>3</code>։</p>
+<pre><code class="language-java">public static int lowerBound(int[] a, int target) {
+    int low = 0, high = a.length;
+    while (low &lt; high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid;
+    }
+    return low;
+}
+</code></pre>
+<hr />
+
+<h3>2.6. Երբ ինչ ընտրել</h3>
+<table>
+<thead>
+<tr><th>Իրավիճակ</th><th>Մոտեցում</th><th>Բարդություն</th></tr>
+</thead>
+<tbody>
+<tr><td>Փոքր, չտեսակավորված զանգված</td><td>Linear Search</td><td><code>O(n)</code></td></tr>
+<tr><td>Տեսակավորված զանգված, շատ հարցումներ</td><td>Binary Search</td><td><code>O(log n)</code></td></tr>
+<tr><td>Հաճախակի տեղադրում + կարգով որոնում</td><td>TreeMap / TreeSet</td><td><code>O(log n)</code></td></tr>
+<tr><td>Շատ արագ exact lookup</td><td>HashMap / HashSet</td><td>միջինում <code>O(1)</code></td></tr>
+<tr><td>Միջակայքային հարցումներ</td><td>տեսակավորված զանգված / TreeMap</td><td><code>O(log n)</code> + ելք</td></tr>
+</tbody>
+</table>
+<p><strong>Կարևոր է.</strong> հեշ-աղյուսակները չեն փոխարինում բինար որոնմանը, երբ պետք է կարգ կամ միջակայք։</p>
+<hr />
+
+<h3>2.7. Խորացված մակարդակ՝ Middle/Senior</h3>
+<p><strong>1. Mid overflow</strong> — օգտագործեք <code>low + (high - low) / 2</code>։</p>
+<p><strong>2. Գրեթե տեսակավորված զանգվածը</strong> կարող է սխալ պատասխան տալ binary search-ում։</p>
+<p><strong>3. Comparator-ի համաձայնեցում</strong> — որոնման և տեսակավորման կոմպարատորները պետք է համարժեք լինեն։</p>
+<pre><code class="language-java">list.sort(Comparator.comparingInt(String::length));
+int i = Collections.binarySearch(list, "Hi",
+        Comparator.comparingInt(String::length));
+</code></pre>
+<p><strong>4. Binary search vs HashMap</strong> — տարբեր պայմանագրեր՝ կարգ/միջակայքեր vs միջին <code>O(1)</code> exact lookup։</p>
+<p><strong>5. Unbounded binary search</strong> — աջ սահմանը ընդլայնել էքսպոնենցիալ (<code>1, 2, 4, 8, …</code>), ապա սովորական binary search։</p>
+<p><strong>6. Պրակտիկա vs Big O</strong> — շատ փոքր <code>n</code>-ի վրա գծային որոնումը երբեմն ավելի արագ է։</p>
+<hr />
+
+<h3>2.8. Հիմնական տերմիններ</h3>
+<table>
+<thead>
+<tr><th>Տերմին</th><th>Իմաստը</th></tr>
+</thead>
+<tbody>
+<tr><td>Linear Search</td><td>Հաջորդական անցում, <code>O(n)</code></td></tr>
+<tr><td>Binary Search</td><td>Կիսումով որոնում տեսակավորված տվյալներում, <code>O(log n)</code></td></tr>
+<tr><td>Insertion point</td><td>Տեղադրման տեղ՝ կարգը պահպանելու համար</td></tr>
+<tr><td>Lower bound</td><td>Առաջին դիրքը, որտեղ տարրը ≥ target</td></tr>
+<tr><td>Upper bound</td><td>Առաջին դիրքը, որտեղ տարրը &gt; target</td></tr>
+<tr><td>Exact lookup</td><td>Ճշգրիտ բանալու որոնում (սովորաբար HashMap)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>2.9. Կարճ ամփոփում</h3>
+<ul>
+<li>Գծային որոնումը ունիվերսալ է և պարզ, բայց աճում է որպես <code>O(n)</code>։</li>
+<li>Բինար որոնումը տալիս է <code>O(log n)</code>, բայց պահանջում է լրիվ տեսակավորված տվյալներ։</li>
+<li>Java-ում օգտագործեք <code>Arrays.binarySearch</code> / <code>Collections.binarySearch</code> և հասկացեք բացասական insertion point-ը։</li>
+<li>Lower/upper bound-ը ընդլայնում են binary search-ը միջակայքային խնդիրների համար։</li>
+<li>HashMap-ն ավելի արագ է exact match-ի համար, բայց չի փոխարինում կարգավորված որոնմանը։</li>
+<li>Senior մակարդակում՝ mid overflow, Comparator, unbounded search, հաստատուններ vs Big O։</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Հաջորդ թեմա՝</em> <strong>Divide and Conquer Algorithms</strong> — «բաժանիր և տիրիր» ռազմավարությունը, ռեկուրսիվ բաժանումը և կապը Merge Sort / բինար որոնման հետ։
+      </div>

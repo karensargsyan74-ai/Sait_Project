@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data structure in Java — Lesson 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blue-900:#0e2a63;--blue-700:#1450d1;--blue-500:#2f6fed;--blue-100:#e8f0fe;--blue-50:#f4f8ff;--ink:#182233;--ink-soft:#4b5768;--line:#e2e7f0;--code-bg:#0f1b33;--code-text:#dbe7ff;--paper:#ffffff;--page-bg:#eef2f9;}
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{background:var(--page-bg);font-family:'Inter',sans-serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .page{max-width:820px;margin:0 auto;padding:56px 24px 120px;}
+  .lesson-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:56px 64px;box-shadow:0 1px 2px rgba(20,40,90,.04),0 12px 40px -18px rgba(20,40,90,.18);}
+  h1{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--blue-700);margin:0 0 14px;}
+  h2{font-family:'Source Serif 4',serif;font-size:34px;font-weight:700;line-height:1.25;color:var(--ink);margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+  h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:600;color:var(--ink);margin:48px 0 16px;display:flex;align-items:baseline;gap:10px;}
+  h3::before{content:"";width:4px;height:20px;background:var(--blue-500);border-radius:2px;display:inline-block;transform:translateY(3px);}
+  p{font-size:16.5px;color:var(--ink);margin:0 0 16px;} strong{color:var(--blue-900);font-weight:600;}
+  ul,ol{margin:0 0 20px;padding-left:22px;} li{font-size:16.5px;margin-bottom:8px;}
+  code{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--blue-50);color:var(--blue-900);padding:2px 6px;border-radius:5px;border:1px solid var(--blue-100);}
+  pre{background:var(--code-bg);color:var(--code-text);padding:22px 24px;border-radius:12px;overflow-x:auto;margin:0 0 24px;box-shadow:0 8px 24px -12px rgba(15,27,51,.5);}
+  pre code{background:none;border:none;color:inherit;padding:0;font-size:13.5px;line-height:1.7;}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:15px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  thead tr{background:var(--blue-700);} th{color:#fff;text-align:left;font-weight:600;font-size:13.5px;padding:12px 16px;}
+  td{padding:12px 16px;border-top:1px solid var(--line);} tbody tr:nth-child(even){background:var(--blue-50);}
+  .next-topic{margin-top:52px;padding:20px 24px;background:var(--blue-50);border:1px dashed var(--blue-500);border-radius:12px;font-size:15px;color:var(--blue-900);}
+  .next-topic em{font-style:normal;} .next-topic strong{color:var(--blue-700);}
+  @media (max-width:680px){.lesson-card{padding:32px 22px;} h2{font-size:26px;}}
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center} .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=EN" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Lessons</div>
+        <div style="font-size:13px;opacity:.9">Learning site</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=EN">Lessons &amp; Tasks</a>
+      <a class="menu-item soon" href="#" title="Coming soon">Tests</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button active" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Module 2: Algorithms &amp; Data Structure</h1>
+      <h2>Data structure in Java<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Структуры данных в Java</span></h2>
+
+<h3>7.1. Why this lesson</h3>
+<p>Module 2 moved from ideas to implementations: sorting and searching, divide and conquer, linear and non-linear structures, hash tables. This lesson is the <strong>assembly</strong>: how all of that looks in the JDK, and how to pick a class for a task without confusing an interface with an implementation.</p>
+<p>In Java you almost never say “I store data in a red-black tree”. You say: “I need a <code>Map</code> with key order” → take <code>TreeMap</code>. Or: “I need a fast dictionary” → <code>HashMap</code>. The lesson teaches you to speak in <em>contracts</em> (<code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Map</code>) and remember what sits behind each popular class.</p>
+<p><strong>Important:</strong> a good habit is to declare the variable as an interface type and create a concrete implementation:</p>
+<pre><code class="language-java">List&lt;String&gt; names = new ArrayList&lt;&gt;();
+Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+</code></pre>
+<p>Then the code depends on the operations contract, not on an accidental implementation.</p>
+<hr />
+
+<h3>7.2. Map of the Collections Framework</h3>
+<p>The <code>java.util</code> package is built around a few root ideas:</p>
+<ul>
+<li><strong><code>Collection&lt;E&gt;</code></strong> — a group of elements (lists, sets, queues);</li>
+<li><strong><code>Map&lt;K,V&gt;</code></strong> — separate: key–value pairs (not a subtype of <code>Collection</code>);</li>
+<li><strong><code>Iterator</code> / <code>Iterable</code></strong> — traversal;</li>
+<li>utilities <strong><code>Collections</code></strong> and <strong><code>Arrays</code></strong> — sorting, searching, wrappers.</li>
+</ul>
+<table>
+<thead>
+<tr><th>Interface</th><th>Meaning</th><th>Typical implementations</th></tr>
+</thead>
+<tbody>
+<tr><td><code>List</code></td><td>Ordered sequence, index access</td><td><code>ArrayList</code>, <code>LinkedList</code></td></tr>
+<tr><td><code>Set</code></td><td>Unique elements</td><td><code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code></td></tr>
+<tr><td><code>Queue</code> / <code>Deque</code></td><td>Queue / double-ended queue (and stack)</td><td><code>ArrayDeque</code>, <code>LinkedList</code>, <code>PriorityQueue</code></td></tr>
+<tr><td><code>Map</code></td><td>Key → value</td><td><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code></td></tr>
+</tbody>
+</table>
+<p>Remember the link to previous lessons: <code>ArrayList</code> — dynamic array; <code>LinkedList</code> — doubly linked list; <code>ArrayDeque</code> — stack/queue on an array; <code>PriorityQueue</code> — heap; <code>HashMap</code>/<code>HashSet</code> — hash; <code>TreeMap</code>/<code>TreeSet</code> — red-black tree.</p>
+<hr />
+
+<h3>7.3. List: when you need order and an index</h3>
+<p>A <code>List</code> stores elements <strong>in order</strong> and allows index access. Duplicates are allowed.</p>
+<pre><code class="language-java">List&lt;Integer&gt; nums = new ArrayList&lt;&gt;();
+nums.add(10);
+nums.add(0, 5);       // insert at front — O(n) for ArrayList
+int x = nums.get(1);  // O(1) for ArrayList
+</code></pre>
+<p>Choosing an implementation (lesson 4):</p>
+<ul>
+<li><strong><code>ArrayList</code></strong> — the default choice: fast index, growth at the end is amortized cheap;</li>
+<li><strong><code>LinkedList</code></strong> — rarely needed as “just a list”; it can make sense for frequent insert/delete when you already have a node/iterator, but in practice it often loses because of the cache.</li>
+</ul>
+<p>Useful operations: <code>subList</code> (a view, not always an independent copy), <code>indexOf</code>, <code>sort</code> via <code>list.sort(comparator)</code>.</p>
+<p><strong>Important:</strong> <code>Arrays.asList(...)</code> gives a fixed-size list backed by an array: <code>add</code>/<code>remove</code> throw. For a mutable list copy into <code>new ArrayList&lt;&gt;(Arrays.asList(...))</code>.</p>
+<hr />
+
+<h3>7.4. Set and Map: uniqueness and a dictionary</h3>
+<p>A <code>Set</code> answers “is the element present?” without duplicates. A <code>Map</code> answers “what value belongs to this key?”.</p>
+<pre><code class="language-java">Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+seen.add("a");
+Map&lt;String, Integer&gt; freq = new HashMap&lt;&gt;();
+freq.merge("java", 1, Integer::sum);
+</code></pre>
+<p>Three axes of choice (lessons 5–6):</p>
+<table>
+<thead>
+<tr><th>You need</th><th>Set</th><th>Map</th></tr>
+</thead>
+<tbody>
+<tr><td>Maximum exact-lookup speed</td><td><code>HashSet</code></td><td><code>HashMap</code></td></tr>
+<tr><td>Insertion order when iterating</td><td><code>LinkedHashSet</code></td><td><code>LinkedHashMap</code></td></tr>
+<tr><td>Sorted keys / ranges</td><td><code>TreeSet</code></td><td><code>TreeMap</code></td></tr>
+</tbody>
+</table>
+<p>Remember the <code>equals</code>/<code>hashCode</code> contract for hash versions, and key comparability (<code>Comparable</code> / <code>Comparator</code>) for tree versions.</p>
+<hr />
+
+<h3>7.5. Queue, Deque, PriorityQueue</h3>
+<p>For FIFO/LIFO in single-threaded code take <strong><code>ArrayDeque</code></strong> as a <code>Deque</code> implementation:</p>
+<pre><code class="language-java">Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();
+stack.push("a");
+stack.pop();
+
+Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+q.offer("a");
+q.poll();
+</code></pre>
+<p><code>PriorityQueue</code> is not a “queue by time”, but a <strong>priority queue</strong> (heap). The head is the minimum (by default) element, not the first one inserted.</p>
+<p>Legacy: do not use the <code>Stack</code> class or <code>Vector</code> in new code. The <code>Queue</code> interface has method pairs (<code>offer</code>/<code>add</code>, <code>poll</code>/<code>remove</code>) with different failure behaviour — that matters for bounded queues.</p>
+<hr />
+
+<h3>7.6. Decision tree: what to take in 30 seconds</h3>
+<ol>
+<li>Need key–value pairs? → <code>Map</code>. Need key order? → <code>TreeMap</code>. Need insertion order? → <code>LinkedHashMap</code>. Otherwise → <code>HashMap</code>.</li>
+<li>Need uniqueness without values? → <code>Set</code> (same Hash / LinkedHash / Tree trio).</li>
+<li>Need a sequence with an index? → <code>ArrayList</code> (almost always).</li>
+<li>Need a stack or a queue? → <code>ArrayDeque</code>.</li>
+<li>Always need the min/max? → <code>PriorityQueue</code>.</li>
+<li>Many threads write to one map? → look at <code>ConcurrentHashMap</code>, not “a synchronized HashMap by default”.</li>
+</ol>
+<p>This is not dogma, it is a starting point. If a profile shows a bottleneck — change the implementation while keeping the interface.</p>
+<hr />
+
+<h3>7.7. Algorithms over collections: a bridge to lessons 1–3</h3>
+<p>A data structure is storage. An algorithm is an action. In the JDK they are often combined:</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("c", "a", "b"));
+list.sort(String::compareTo);           // TimSort, O(n log n)
+int i = Collections.binarySearch(list, "b"); // needs a sorted list
+
+int[] a = {3, 1, 2};
+Arrays.sort(a);
+int j = Arrays.binarySearch(a, 2);
+</code></pre>
+<p>Links:</p>
+<ul>
+<li><code>sort</code> — ideas from lesson 1 (and TimSort stability for objects);</li>
+<li><code>binarySearch</code> — lesson 2: works only on sorted data;</li>
+<li>recursive D&amp;C ideas from lesson 3 live inside many library algorithms.</li>
+</ul>
+<p><strong>Important:</strong> <code>Collections.binarySearch</code> on an unsorted list gives a meaningless result — not a “compile error”, but a logic bug.</p>
+<hr />
+
+<h3>7.8. Traversal, fail-fast, and unmodifiable collections</h3>
+<p>for-each traversal rests on <code>Iterable</code> → <code>Iterator</code>. For mutable collections iterators are usually <strong>fail-fast</strong>: if the structure was changed during traversal “beside” the iterator, you get <code>ConcurrentModificationException</code>.</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("a", "b", "c"));
+Iterator&lt;String&gt; it = list.iterator();
+while (it.hasNext()) {
+    String s = it.next();
+    if (s.equals("b")) it.remove(); // safe
+}
+</code></pre>
+<p>From Java 9+ convenient factories for unmodifiable collections exist: <code>List.of</code>, <code>Set.of</code>, <code>Map.of</code>. They are compact and forbid <code>null</code> (for <code>Map.of</code> — both keys and values). For copies there is <code>List.copyOf</code>.</p>
+<hr />
+
+<h3>7.9. Deeper level: Middle / Senior</h3>
+<p><strong>1. Complexity is part of the API.</strong> JDK docs do not always print Big O in large type, but the contract implies expectations: <code>ArrayList.get</code> — <code>O(1)</code>, <code>LinkedList.get</code> — <code>O(n)</code>. Choosing a class = choosing complexity.</p>
+<p><strong>2. Interface vs class in APIs.</strong> In public methods it is better to accept <code>List</code>/<code>Map</code>, not <code>ArrayList</code>/<code>HashMap</code> — more flexible for tests and swapping implementations.</p>
+<p><strong>3. Concurrent collections.</strong> <code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>, blocking queues from <code>java.util.concurrent</code> — separate contracts (iterators, <code>null</code>, atomic operations). The multithreading module will go deeper; here it is enough to know that “just synchronized” ≠ a modern model.</p>
+<p><strong>4. Stream API.</strong> Streams are convenient for transformations, but they do not replace choosing a structure. A common mistake: repeatedly filter a huge list instead of putting the data into a <code>HashSet</code>/<code>HashMap</code> once.</p>
+<p><strong>5. Memory.</strong> Autoboxing (<code>List&lt;Integer&gt;</code>), node objects (<code>LinkedList</code>), GC pressure — sometimes matter more than “pretty” theory. Measure on real volumes.</p>
+<p><strong>6. Module 2 in one sentence.</strong> An algorithm answers “how to process”; a structure answers “how to store and which operations are cheap”. Together they decide whether you meet the deadline and the SLA.</p>
+<hr />
+
+<h3>7.10. Choice cheat sheet</h3>
+<table>
+<thead>
+<tr><th>Task</th><th>Class</th><th>Idea from</th></tr>
+</thead>
+<tbody>
+<tr><td>Dynamic list with index</td><td><code>ArrayList</code></td><td>Lesson 4</td></tr>
+<tr><td>Stack / queue</td><td><code>ArrayDeque</code></td><td>Lesson 4</td></tr>
+<tr><td>Priority</td><td><code>PriorityQueue</code></td><td>Lesson 5 (heap)</td></tr>
+<tr><td>Dictionary / set</td><td><code>HashMap</code> / <code>HashSet</code></td><td>Lesson 6</td></tr>
+<tr><td>Ordered keys</td><td><code>TreeMap</code> / <code>TreeSet</code></td><td>Lesson 5</td></tr>
+<tr><td>Sort array/list</td><td><code>Arrays.sort</code> / <code>list.sort</code></td><td>Lesson 1</td></tr>
+<tr><td>Search in sorted data</td><td><code>binarySearch</code></td><td>Lesson 2</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>7.11. Key terms</h3>
+<table>
+<thead>
+<tr><th>Term</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Collections Framework</td><td>The set of <code>java.util</code> interfaces and classes</td></tr>
+<tr><td>Interface vs implementation</td><td>Operations contract vs concrete class</td></tr>
+<tr><td>Fail-fast iterator</td><td>Fails on “illegal” modification during traversal</td></tr>
+<tr><td>Unmodifiable collection</td><td>Cannot be changed (<code>List.of</code>, <code>copyOf</code>)</td></tr>
+<tr><td>Amortized complexity</td><td>Average cost of a series of operations (array/table growth)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>7.12. Short summary</h3>
+<ul>
+<li>In Java think in interfaces (<code>List</code>/<code>Set</code>/<code>Queue</code>/<code>Map</code>), choose the implementation by operations and complexity.</li>
+<li>Defaults: <code>ArrayList</code>, <code>HashMap</code>/<code>HashSet</code>, <code>ArrayDeque</code>; key order — <code>Tree*</code>; insertion order — <code>LinkedHash*</code>.</li>
+<li><code>Collections</code>/<code>Arrays</code> connect structures to sorting and searching algorithms.</li>
+<li>Watch fail-fast, unmodifiable factories, <code>equals</code>/<code>hashCode</code> contracts, and (under concurrency) concurrent collections.</li>
+<li>Module 2 as a whole: algorithm + structure = a solution with a clear cost.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Next module:</em> <strong>Client-Server Architecture</strong> — the client–server model, protocols, and components on both sides of the network.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    document.querySelectorAll('.menu-item').forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        window.location.href = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+      });
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>

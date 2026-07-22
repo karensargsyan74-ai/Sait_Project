@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non-Linear Data Structures — Lesson 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blue-900:#0e2a63;--blue-700:#1450d1;--blue-500:#2f6fed;--blue-100:#e8f0fe;--blue-50:#f4f8ff;--ink:#182233;--ink-soft:#4b5768;--line:#e2e7f0;--code-bg:#0f1b33;--code-text:#dbe7ff;--paper:#ffffff;--page-bg:#eef2f9;}
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{background:var(--page-bg);font-family:'Inter',sans-serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .page{max-width:820px;margin:0 auto;padding:56px 24px 120px;}
+  .lesson-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:56px 64px;box-shadow:0 1px 2px rgba(20,40,90,.04),0 12px 40px -18px rgba(20,40,90,.18);}
+  h1{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--blue-700);margin:0 0 14px;}
+  h2{font-family:'Source Serif 4',serif;font-size:34px;font-weight:700;line-height:1.25;color:var(--ink);margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+  h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:600;color:var(--ink);margin:48px 0 16px;display:flex;align-items:baseline;gap:10px;}
+  h3::before{content:"";width:4px;height:20px;background:var(--blue-500);border-radius:2px;display:inline-block;transform:translateY(3px);}
+  p{font-size:16.5px;color:var(--ink);margin:0 0 16px;} strong{color:var(--blue-900);font-weight:600;}
+  ul,ol{margin:0 0 20px;padding-left:22px;} li{font-size:16.5px;margin-bottom:8px;}
+  code{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--blue-50);color:var(--blue-900);padding:2px 6px;border-radius:5px;border:1px solid var(--blue-100);}
+  pre{background:var(--code-bg);color:var(--code-text);padding:22px 24px;border-radius:12px;overflow-x:auto;margin:0 0 24px;box-shadow:0 8px 24px -12px rgba(15,27,51,.5);}
+  pre code{background:none;border:none;color:inherit;padding:0;font-size:13.5px;line-height:1.7;}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:15px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  thead tr{background:var(--blue-700);} th{color:#fff;text-align:left;font-weight:600;font-size:13.5px;padding:12px 16px;}
+  td{padding:12px 16px;border-top:1px solid var(--line);} tbody tr:nth-child(even){background:var(--blue-50);}
+  .next-topic{margin-top:52px;padding:20px 24px;background:var(--blue-50);border:1px dashed var(--blue-500);border-radius:12px;font-size:15px;color:var(--blue-900);}
+  .next-topic em{font-style:normal;} .next-topic strong{color:var(--blue-700);}
+  @media (max-width:680px){.lesson-card{padding:32px 22px;} h2{font-size:26px;}}
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center} .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=EN" aria-label="Open home page">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Lessons</div>
+        <div style="font-size:13px;opacity:.9">Learning site</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=EN">Lessons &amp; Tasks</a>
+      <a class="menu-item soon" href="#" title="Coming soon">Tests</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button active" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Module 2: Algorithms &amp; Data Structure</h1>
+      <h2>Non-Linear Data Structures<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Нелинейные структуры данных</span></h2>
+
+<h3>5.1. Linear vs non-linear</h3>
+<p>In the previous lesson every structure was “in one line”: an element had at most two neighbours — previous and next. That is convenient for sequences, buffers, and queues. But the real world is rarely a checkout line.</p>
+<p>A <strong>non-linear structure</strong> is different: a node may have several children or several neighbours. Relations no longer reduce to “before / after”. That is how we model:</p>
+<ul>
+<li><strong>hierarchies</strong> — a file system, the browser DOM, a company org chart;</li>
+<li><strong>networks</strong> — roads between cities, friends in a social network, module dependencies in a build.</li>
+</ul>
+<p>Two big families: <strong>trees</strong> and <strong>graphs</strong>. Separately we almost always study a <strong>heap</strong>: in shape it is a tree, in storage it is often a plain array. Below we go from trees to heaps to graphs: idea → example → complexities → traps.</p>
+<table>
+<thead>
+<tr><th></th><th>Linear</th><th>Non-linear</th></tr>
+</thead>
+<tbody>
+<tr><td>Links</td><td>prev / next</td><td>parent / children, edges</td></tr>
+<tr><td>Examples</td><td>array, list, stack, queue</td><td>tree, graph, heap</td></tr>
+<tr><td>Typical tasks</td><td>sequences, buffers</td><td>hierarchies, networks, routes, priorities</td></tr>
+</tbody>
+</table>
+<p><strong>Important:</strong> a tree is a special case of a graph (connected, acyclic, often with a designated root). Still, it helps to keep them mentally separate: trees are about traversals and BSTs; graphs are about BFS/DFS, cycles, and shortest paths.</p>
+<hr />
+
+<h3>5.2. Trees: basic ideas</h3>
+<p>A <strong>tree</strong> can be described in two ways that match in practice:</p>
+<ol>
+<li>as a <strong>connected acyclic graph</strong>;</li>
+<li>as a <strong>hierarchy of nodes with one root</strong>: every node has a parent (except the root) and zero or more children.</li>
+</ol>
+<p>Basic terms — you should recognise them on hearing:</p>
+<ul>
+<li><strong>root</strong> — the entry point;</li>
+<li><strong>leaf</strong> — a node with no children;</li>
+<li><strong>parent / child / sibling</strong> — parent, child, children of the same parent;</li>
+<li><strong>depth</strong> — how many steps from the root;</li>
+<li><strong>height</strong> — of a tree or subtree (length of the longest path downward);</li>
+<li><strong>binary tree</strong> — a node has at most two children;</li>
+<li><strong>BST (Binary Search Tree)</strong> — for every node, keys on the left are smaller and keys on the right are larger (by the chosen comparison order).</li>
+</ul>
+<pre><code class="language-java">class Node {
+    int val;
+    Node left, right;
+    Node(int val) { this.val = val; }
+}
+</code></pre>
+<p>Picture a small tree:</p>
+<pre><code>      8
+     / \
+    3   10
+   / \
+  1   6
+</code></pre>
+<p>Here <code>8</code> is the root; <code>1</code>, <code>6</code> (and <code>10</code>) are leaves. If this is a BST, smaller keys lie left of any node and larger keys lie right: <code>1 &lt; 3 &lt; 6 &lt; 8 &lt; 10</code>.</p>
+<p>About height you must agree on a convention: sometimes the root height is 0; sometimes height is the number of edges on the longest path. In problems and interviews always clarify which definition is used — otherwise the “correct” answer differs by one.</p>
+<hr />
+
+<h3>5.3. Tree traversals</h3>
+<p>A <strong>traversal</strong> is a systematic way to “walk” all nodes exactly once (or at least by a clear rule). For the same tree, different traversals produce different orders — and serve different tasks.</p>
+<table>
+<thead>
+<tr><th>Traversal</th><th>Order</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr><td>Pre-order</td><td>node → left → right</td><td>copying structure, prefix expressions</td></tr>
+<tr><td>In-order</td><td>left → node → right</td><td>in a BST yields sorted key order</td></tr>
+<tr><td>Post-order</td><td>left → right → node</td><td>bottom-up deletion, evaluating subtrees</td></tr>
+<tr><td>Level-order (BFS)</td><td>level by level, left to right</td><td>“layer by layer”, shortest path in an unweighted tree</td></tr>
+</tbody>
+</table>
+<pre><code class="language-java">void inorder(Node n) {
+    if (n == null) return;
+    inorder(n.left);
+    System.out.println(n.val);
+    inorder(n.right);
+}
+</code></pre>
+<p>Walk the tree from section 5.2 by hand:</p>
+<ul>
+<li><strong>in-order:</strong> <code>1, 3, 6, 8, 10</code> — sorted order if it is a BST;</li>
+<li><strong>pre-order:</strong> <code>8, 3, 1, 6, 10</code> — root first, then left subtree, then right;</li>
+<li><strong>post-order:</strong> <code>1, 6, 3, 10, 8</code> — root at the very end.</li>
+</ul>
+<p>Level-order uses a queue: enqueue the root, then dequeue a node and enqueue its children. For our tree: <code>8</code>, then <code>3, 10</code>, then <code>1, 6</code>.</p>
+<p><strong>Important:</strong> in practice the ones asked and used most often are <strong>in-order for BSTs</strong> and <strong>level-order (queue)</strong>. The other two still matter — especially post-order when you need “process children first, then the parent”.</p>
+<hr />
+
+<h3>5.4. BST: search, insert, delete</h3>
+<p>In a BST, search is like binary search, except the “halves” live in left and right subtrees, not in array indices. Searching for <code>6</code> in the tree above:</p>
+<ol>
+<li>stand on <code>8</code>: <code>6 &lt; 8</code> → go left;</li>
+<li>stand on <code>3</code>: <code>6 &gt; 3</code> → go right;</li>
+<li>found <code>6</code>.</li>
+</ol>
+<p>Each step discards a whole subtree. So search and insert cost <code>O(h)</code>, where <code>h</code> is the height:</p>
+<ul>
+<li>in a <strong>balanced</strong> tree <code>h = O(log n)</code>;</li>
+<li>in a <strong>degenerate</strong> one (almost a list: keys arrived sorted and always went right) <code>h = O(n)</code>.</li>
+</ul>
+<p>Deletion is harder than insertion. Usually there are three cases:</p>
+<ol>
+<li><strong>leaf</strong> — simply unlink the node;</li>
+<li><strong>one child</strong> — “promote” the child into the deleted node’s place;</li>
+<li><strong>two children</strong> — find the successor (minimum of the right subtree) or predecessor (maximum of the left), copy the key, then delete the now-simple node.</li>
+</ol>
+<p>In Java the ready-made ordered trees are <code>TreeMap</code> and <code>TreeSet</code>. Inside they are red-black trees: operations are guaranteed <code>O(log n)</code>, plus convenient ordered-key operations.</p>
+<pre><code class="language-java">TreeMap&lt;String, Integer&gt; map = new TreeMap&lt;&gt;();
+map.put("b", 2);
+map.put("a", 1);
+map.firstKey();           // "a"
+map.subMap("a", "c");     // key range
+</code></pre>
+<p><strong>Important:</strong> if you only need fast exact lookup without order — take <code>HashMap</code> more often (next lesson). Take <code>TreeMap</code> when you need order, ranges, <code>ceiling</code>/<code>floor</code>, or “the next key”.</p>
+<hr />
+
+<h3>5.5. Heap</h3>
+<p>A <strong>binary heap</strong> is a complete binary tree with the heap property:</p>
+<ul>
+<li><strong>min-heap:</strong> parent ≤ children (the minimum is always on top);</li>
+<li><strong>max-heap:</strong> parent ≥ children (the maximum is on top).</li>
+</ul>
+<p>“Complete” means levels fill top to bottom, left to right, with no holes. That is why a heap is almost always stored in an <strong>array</strong>, not as pointer nodes:</p>
+<pre><code>parent(i) = (i - 1) / 2
+left(i)   = 2*i + 1
+right(i)  = 2*i + 2
+</code></pre>
+<p>Typical operations:</p>
+<ul>
+<li><code>peek</code> of min/max — <code>O(1)</code>;</li>
+<li><code>insert</code> (sift-up) — <code>O(log n)</code>;</li>
+<li><code>extract</code> (sift-down) — <code>O(log n)</code>.</li>
+</ul>
+<pre><code class="language-java">PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(); // min-heap
+pq.offer(5);
+pq.offer(1);
+pq.offer(3);
+pq.poll(); // 1
+</code></pre>
+<p>A heap ≠ a BST. A heap answers “what is the highest-priority element right now?” very well, but it does <em>not</em> promise fast search for an arbitrary key like a balanced search tree. Do not look for “is 42 in the heap?” in <code>O(log n)</code> — in general you may have to inspect many elements.</p>
+<p>In Java the main tool is <code>PriorityQueue</code> (min-heap by default). For a max-heap pass <code>Comparator.reverseOrder()</code> or your own <code>Comparator</code>.</p>
+<hr />
+
+<h3>5.6. Graphs: models and representations</h3>
+<p>A <strong>graph</strong> <code>G = (V, E)</code> is a set of vertices <code>V</code> and a set of edges <code>E</code>. A graph may be:</p>
+<ul>
+<li><strong>directed</strong> or <strong>undirected</strong>;</li>
+<li><strong>weighted</strong> (edges have weights) or <strong>unweighted</strong>;</li>
+<li>with cycles or without (a DAG — directed acyclic graph).</li>
+</ul>
+<p>Two main ways to store a graph in memory:</p>
+<table>
+<thead>
+<tr><th>Representation</th><th>Memory</th><th>Edge u→v exists?</th><th>List neighbours of v</th></tr>
+</thead>
+<tbody>
+<tr><td>Adjacency matrix</td><td><code>O(V²)</code></td><td><code>O(1)</code></td><td><code>O(V)</code></td></tr>
+<tr><td>Adjacency lists</td><td><code>O(V+E)</code></td><td><code>O(degree)</code></td><td><code>O(degree)</code></td></tr>
+</tbody>
+</table>
+<pre><code class="language-java">// adjacency lists (undirected graph)
+Map&lt;Integer, List&lt;Integer&gt;&gt; g = new HashMap&lt;&gt;();
+g.computeIfAbsent(1, k -&gt; new ArrayList&lt;&gt;()).add(2);
+g.computeIfAbsent(2, k -&gt; new ArrayList&lt;&gt;()).add(1);
+</code></pre>
+<p>Practical rule:</p>
+<ul>
+<li><strong>sparse</strong> graph (roads, social network, dependencies) → adjacency lists;</li>
+<li><strong>dense</strong> graph or very frequent “does this edge exist?” checks → matrix.</li>
+</ul>
+<p>For most textbook and industrial tasks, lists are the default: less memory, and BFS/DFS naturally walk neighbours.</p>
+<hr />
+
+<h3>5.7. Graph traversals: BFS and DFS</h3>
+<p>Traversing a graph means “visit all reachable vertices” without looping forever. Two classic methods:</p>
+<table>
+<thead>
+<tr><th></th><th>BFS</th><th>DFS</th></tr>
+</thead>
+<tbody>
+<tr><td>Structure</td><td>queue</td><td>stack / recursion</td></tr>
+<tr><td>What it gives</td><td>shortest path by edge count</td><td>components, cycle detection, toposort (DAG)</td></tr>
+<tr><td>Complexity (lists)</td><td><code>O(V+E)</code></td><td><code>O(V+E)</code></td></tr>
+</tbody>
+</table>
+<pre><code class="language-java">void bfs(int start, Map&lt;Integer, List&lt;Integer&gt;&gt; g) {
+    Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    q.offer(start);
+    seen.add(start);
+    while (!q.isEmpty()) {
+        int v = q.poll();
+        for (int u : g.getOrDefault(v, List.of())) {
+            if (seen.add(u)) q.offer(u);
+        }
+    }
+}
+</code></pre>
+<p>Example. Graph: chain <code>1—2—3</code> plus edge <code>1—4</code>. BFS from <code>1</code> first visits first-level neighbours (<code>2</code> and <code>4</code>), then <code>3</code>. DFS goes “deep” along one branch (e.g. <code>1 → 2 → 3</code>) before returning to <code>4</code>.</p>
+<p>Link to earlier lessons: BFS is a queue from linear structures; DFS is a stack (explicit or the recursive call stack). Non-linear model (graph) + linear access discipline = a standard algorithm.</p>
+<p><strong>Important:</strong> without a <code>seen</code>/<code>visited</code> set, traversal on a cyclic graph loops forever. A “pure” tree has no cycles, so visited is sometimes omitted. On a general graph it is mandatory protection — and a common beginner mistake.</p>
+<hr />
+
+<h3>5.8. When to choose what</h3>
+<table>
+<thead>
+<tr><th>Task</th><th>Structure / algorithm</th></tr>
+</thead>
+<tbody>
+<tr><td>Hierarchy, key order, ranges</td><td><code>TreeMap</code> / BST</td></tr>
+<tr><td>Fast exact lookup without order</td><td><code>HashMap</code> (next lesson)</td></tr>
+<tr><td>Always take min/max priority</td><td><code>PriorityQueue</code> (heap)</td></tr>
+<tr><td>Network of links, reachability, components</td><td>graph + BFS/DFS</td></tr>
+<tr><td>Shortest path, all edges weight 1</td><td>BFS</td></tr>
+<tr><td>Weighted shortest paths</td><td>Dijkstra and related algorithms (overview later)</td></tr>
+<tr><td>Module build order / dependencies</td><td>DAG + topological sort</td></tr>
+</tbody>
+</table>
+<p>An engineer’s practical rule: first name the <em>operations</em> (“need order”, “need the minimum”, “need neighbours”), then pick the structure. Do not start with “let’s make a tree because trees are cool”.</p>
+<hr />
+
+<h3>5.9. Deeper level: Middle / Senior</h3>
+<p><strong>1. Tree balancing.</strong> Without balancing a BST easily degrades to <code>O(n)</code>. AVL and Red-Black keep height <code>O(log n)</code>. In the JDK, <code>TreeMap</code> is red-black: a slightly “looser” height than AVL, but predictable guarantees and fewer rotations on average for inserts.</p>
+<p><strong>2. Recursive DFS and <code>StackOverflowError</code>.</strong> Deep graphs and degenerate trees are dangerous for recursion in Java (limited call stack). On large inputs an iterative DFS with an explicit <code>ArrayDeque</code> as a stack is safer.</p>
+<p><strong>3. Visited is a contract, not an option.</strong> On a cyclic graph, without <code>seen</code> or vertex colours (white/gray/black) BFS/DFS loop or report a false “cycle”. On a tree visited is often unnecessary; on a general graph it is required.</p>
+<p><strong>4. Matrix vs lists in practice.</strong> A matrix is simple and cache-friendly on dense graphs, but <code>O(V²)</code> memory kills large <code>V</code>. Lists are the standard for sparse graphs (social networks, roads, call graphs).</p>
+<p><strong>5. Heap-in-array and cache locality.</strong> The heap layout explains why a heap is a “tree” that lives as a linear array: fewer node objects, better locality. Same motive as “ArrayList is often faster than LinkedList” from the previous lesson.</p>
+<p><strong>6. <code>TreeMap</code> vs <code>HashMap</code> — operations contract.</strong></p>
+<ul>
+<li><code>HashMap</code>: average <code>O(1)</code>, no order;</li>
+<li><code>TreeMap</code>: <code>O(log n)</code>, order and range operations.</li>
+</ul>
+<p>Choose by the operations you need, not by the phrase “hash is always faster”.</p>
+<p><strong>7. Topological sort (DAG).</strong> DFS with vertex colours or Kahn’s algorithm (queue of zero in-degree vertices) is classic for build systems and module dependencies. That is a digraph plus a queue: again a non-linear model and a linear tool.</p>
+<hr />
+
+<h3>5.10. Key terms</h3>
+<table>
+<thead>
+<tr><th>Term</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>BST</td><td>Search tree with a key-order invariant</td></tr>
+<tr><td>Heap</td><td>Priority tree; usually stored in an array</td></tr>
+<tr><td>Adjacency list / matrix</td><td>Graph representations</td></tr>
+<tr><td>BFS / DFS</td><td>Breadth-first / depth-first traversal</td></tr>
+<tr><td>DAG</td><td>Directed acyclic graph</td></tr>
+<tr><td>Balanced tree</td><td>Tree with bounded height (AVL, Red-Black)</td></tr>
+<tr><td>Visited / seen</td><td>Set of already visited vertices during traversal</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>5.11. Short summary</h3>
+<ul>
+<li>Non-linear structures model hierarchies and networks: a node may have many links, not only “prev/next”.</li>
+<li>Trees: terms, traversals (especially in-order and level-order), BST costing <code>O(h)</code>; in Java — <code>TreeMap</code>/<code>TreeSet</code>.</li>
+<li>A heap gives a fast min/max and lives in an array; in Java — <code>PriorityQueue</code>.</li>
+<li>Graphs are stored as lists or a matrix; BFS and DFS run in <code>O(V+E)</code> and need visited on cycles.</li>
+<li>At Senior level what matters is balancing, deep-recursion risk, graph representation choice, TreeMap vs HashMap contracts, and toposort on a DAG.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Next topic:</em> <strong>Hash-Based Structures</strong> — hash tables, collisions, <code>HashMap</code>/<code>HashSet</code>, and the <code>equals</code>/<code>hashCode</code> contract.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    document.querySelectorAll('.menu-item').forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        window.location.href = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+      });
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Searching Algorithms — Lesson 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=AM" aria-label="Գլխավոր էջ">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Դաս</div>
+        <div style="font-size:13px;opacity:.9">Ուսուցողական կայք</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=AM">Դասեր և առաջադրանքներ</a>
+      <a class="menu-item soon" href="#" title="Շուտով">Թեստեր</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button active" data-lang="AM">AM</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure</h1>
+      <h2>Որոնման ալգորիթմներ<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Searching Algorithms</span></h2>
+
+<h3>2.1. Ինչու՞ է պետք որոնումը և ինչպես է ձևակերպվում խնդիրը</h3>
+<p>Նախորդ դասում սովորեցինք կարգավորել տվյալները։ Հիմա կպատասխանենք հարցին՝ իսկ <em>ինչու՞</em> են դա այդքան հաճախ անում։ Հիմնական պատճառներից մեկը որոնումն է։ <strong>Որոնումը</strong> տարրի (կամ նրա դիրքի) գտնումն է տվյալների մեջ՝ ըստ տրված չափանիշի։</p>
+<p>Չափանիշը կարող է տարբեր լինել՝</p>
+<ul>
+<li>բանալու ճշգրիտ հավասարություն՝ «կա՞ օգտատեր id = 42-ով»;</li>
+<li>սահմանային պայման՝ «առաջին օրը, երբ ջերմաստիճանը ≥ 20»;</li>
+<li>պատկանելություն բազմությանը՝ «այս email-ը նախկինում եղե՞լ է»;</li>
+<li>տեղադրման դիրք՝ «որտե՞ղ դնել նոր արժեքը՝ կարգը պահպանելու համար»։</li>
+</ul>
+<p>Որոնումը հանդիպում է գրեթե ամեն հավելվածում՝ կատալոգներ, նույնականացում, լոգեր, բառարաններ, խաղեր, կոմպիլյատորներ։ Ինժեների հարցը միշտ նույնն է՝ <strong>ինչ նախադրյալներ ունեն տվյալները</strong>։ Տեսակավորվա՞ծ են։ Կա՞ հեշ-աղյուսակ։ Պե՞տք է կարգ, թե միայն «այո / ոչ»։ Պատասխանից կախված են և՛ ալգորիթմը, և՛ բարդությունը։</p>
+<p>Այս դասում կանցնենք երկու դասական մոտեցում՝ գծային և բինար որոնում, ապա կտեսնենք՝ ինչպես է դա արված Java API-ում, և երբ արդեն ժամանակն է անցնել <code>HashMap</code> կամ <code>TreeMap</code>։</p>
+<hr />
+
+<h3>2.2. Գծային որոնում (Linear Search)</h3>
+<p>Ամենապարզ և ունիվերսալ ձևը՝ տարրերով անցնում ենք ձախից աջ և յուրաքանչյուրը համեմատում նպատակի հետ։ Հենց գտանք՝ վերադարձնում ենք ինդեքսը։ Եթե հասանք վերջ և չգտանք՝ վերադարձնում ենք բացակայության նշան (սովորաբար <code>-1</code>)։</p>
+<p>Օրինակ. Զանգված <code>[5, 1, 4, 2]</code>, փնտրում ենք <code>4</code>՝</p>
+<ol>
+<li>ինդեքս 0՝ <code>5 ≠ 4</code> — շարունակում ենք;</li>
+<li>ինդեքս 1՝ <code>1 ≠ 4</code> — շարունակում ենք;</li>
+<li>ինդեքս 2՝ <code>4 == 4</code> — գտանք, վերադարձնում ենք <code>2</code>։</li>
+</ol>
+<p>Եթե փնտրեինք <code>9</code>, պետք կլիներ ստուգել բոլոր չորս տարրերը և վերադարձնել <code>-1</code>։</p>
+<pre><code class="language-java">public static int linearSearch(int[] a, int target) {
+    for (int i = 0; i &lt; a.length; i++) {
+        if (a[i] == target) {
+            return i; // գտնված տարրի ինդեքսը
+        }
+    }
+    return -1; // չի գտնվել
+}
+</code></pre>
+<p>Գծային որոնման հատկությունները՝</p>
+<ul>
+<li>ժամանակ՝ միջինում և վատագույնում <code>O(n)</code>. լավագույնում <code>O(1)</code>, եթե տարրը սկզբում է;</li>
+<li>հիշողություն՝ <code>O(1)</code>;</li>
+<li>աշխատում է <strong>ցանկացած</strong> տվյալների վրա՝ տեսակավորում պետք չէ;</li>
+<li>հեշտ է ընդհանրացնել՝ կարելի է որոնել բարդ պայմանով, ոչ միայն հավասարությամբ։</li>
+</ul>
+<p><strong>Կարևոր է.</strong> գծային որոնումը «վատ» ալգորիթմ չէ։ Այն իդեալական է փոքր զանգվածների և այն դեպքերի համար, երբ տեսակավորելն ավելի թանկ է, քան մեկ անցումը։ Java-ում նույն իմաստն ունի ձեռքով ցիկլը կամ <code>List.indexOf</code>-ը փոքր կոլեկցիաների վրա։</p>
+<p>Երբ տարրերը շատ են և հարցումները շատ են, ամեն անգամ <code>O(n)</code> վճարելը թանկ է դառնում։ Այդ ժամանակ կա՛մ մեկ անգամ տեսակավորում ենք և որոնում բինարով, կա՛մ կառուցում ենք արագ մուտքով կառուցվածք (հեշ, ծառ)։</p>
+<hr />
+
+<h3>2.3. Բինար որոնում՝ գաղափար և ինվարիանտ</h3>
+<p>Եթե զանգվածը <strong>տեսակավորված</strong> է, յուրաքանչյուր քայլում կարելի է մերժել միջակայքի կեսը։ Դա էլ <strong>բինար որոնումն</strong> է (binary search)։</p>
+<p>Ինտուիցիա՝ բացում եք բառարանը մեջտեղից։ Եթե փնտրվող բառը այբուբենով ավելի վաղ է՝ աջ կեսն այլևս պետք չէ։ Եթե ավելի ուշ է՝ ձախ կեսը պետք չէ։ Կրկնում եք, մինչև գտնեք բառը կամ համոզվեք, որ այն չկա։</p>
+<p>Ձևականորեն պահում ենք ինվարիանտ՝ եթե նպատակը ընդհանրապես կա զանգվածում, այն գտնվում է ընթացիկ ինդեքսների միջակայքում <code>[low .. high]</code>։ Յուրաքանչյուր քայլում՝</p>
+<ol>
+<li>նայում ենք միջին տարրին <code>mid</code>;</li>
+<li>եթե այն հավասար է նպատակին՝ գտանք;</li>
+<li>եթե նպատակը մեծ է <code>a[mid]</code>-ից՝ որոնում ենք աջում՝ <code>low = mid + 1</code>;</li>
+<li>եթե փոքր է՝ որոնում ենք ձախում՝ <code>high = mid - 1</code>։</li>
+</ol>
+<p>Քայլ առ քայլ տեսակավորված <code>[1, 3, 5, 7, 9]</code>-ի վրա, փնտրում ենք <code>7</code>՝</p>
+<ol>
+<li>միջակայք <code>[0..4]</code>, mid = 2, արժեք <code>5</code>; <code>7 &gt; 5</code> → գնում ենք աջ, low = 3;</li>
+<li>միջակայք <code>[3..4]</code>, mid = 3, արժեք <code>7</code> → գտանք, ինդեքս <code>3</code>։</li>
+</ol>
+<p>Յուրաքանչյուր քայլ մոտավորապես կիսում է խնդիրը, ուստի քայլերի քանակը մոտ <code>log₂ n</code> է, այսինքն բարդությունը՝ <code>O(log n)</code>։</p>
+<pre><code class="language-java">public static int binarySearch(int[] a, int target) {
+    int low = 0;
+    int high = a.length - 1;
+    while (low &lt;= high) {
+        // ավելի անվտանգ է, քան (low + high) / 2 — int overflow չկա
+        int mid = low + (high - low) / 2;
+        if (a[mid] == target) {
+            return mid;
+        }
+        if (a[mid] &lt; target) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+</code></pre>
+<p>Հատկություններ՝</p>
+<ul>
+<li>ժամանակ՝ <code>O(log n)</code>;</li>
+<li>հիշողություն՝ իտերատիվ տարբերակի համար <code>O(1)</code>. ռեկուրսիվի համար՝ <code>O(log n)</code> ստեկի վրա;</li>
+<li><strong>պարտադիր պայման.</strong> տվյալները տեսակավորված են այն նույն կարգով, որով համեմատում է ալգորիթմը։</li>
+</ul>
+<p><strong>Կապ նախորդ դասի հետ.</strong> եթե տվյալները հաճախ են որոնվում, ավելի ձեռնտու է մեկ անգամ տեսակավորել <code>O(n log n)</code>-ով և հետո պատասխանել <code>O(log n)</code>-ով, քան ամեն անգամ գծային անցում անել <code>O(n)</code>։</p>
+<p><strong>Կարևոր է.</strong> «գրեթե տեսակավորված» զանգվածը բավարար պայման չէ։ Մեկ խախտված տարր կարող է որոնումը ուղարկել սխալ կես, և ալգորիթմը կվերադարձնի սխալ պատասխան՝ առանց սխալ նետելու։</p>
+<hr />
+
+<h3>2.4. Բինար որոնումը Java API-ում</h3>
+<p>Ամենօրյա կոդում պարտադիր չէ binary search գրել ձեռքով՝ JDK-ում կան պատրաստ մեթոդներ՝</p>
+<pre><code class="language-java">int[] a = {1, 3, 5, 7, 9};
+int idx = Arrays.binarySearch(a, 7); // 3
+
+List&lt;String&gt; names = List.of("Anna", "Bob", "Carl");
+int pos = Collections.binarySearch(names, "Bob"); // 1
+</code></pre>
+<p>Կարևոր մանրամասներ, որոնք հաճախ հարցնում են հարցազրույցում և հեշտ է մոռանալ պրոդում՝</p>
+<ul>
+<li>եթե տարրը <strong>չի գտնվել</strong>, <code>Arrays.binarySearch</code>-ը վերադարձնում է բացասական թիվ՝ <code>-(insertionPoint) - 1</code>, որտեղ <code>insertionPoint</code>-ը այն ինդեքսն է, որտեղ կարելի է տեղադրել տարրը՝ կարգը պահպանելու համար;</li>
+<li>զանգվածը կամ ցուցակը պետք է տեսակավորված լինի. հակառակ դեպքում արդյունքը <strong>անորոշ</strong> է —— սա կոմպիլյացիայի սխալ չէ, այլ տրամաբանորեն սխալ պատասխան;</li>
+<li>օբյեկտների համար պետք է համաձայնեցված <code>Comparable</code> կամ նույն <code>Comparator</code>-ը, որով ցուցակը տեսակավորվել է։</li>
+</ul>
+<pre><code class="language-java">int[] a = {1, 3, 5, 7, 9};
+int r = Arrays.binarySearch(a, 6); // բացասական
+int insertAt = -r - 1;             // 3 — 5-ի և 7-ի միջև
+</code></pre>
+<p><code>insertAt = -r - 1</code> բանաձևը օգտակար է, երբ պետք է տեղադրել բացակա բանալին և պահպանել կարգը —— օրինակ՝ ձեռքով վարվող տեսակավորված ցուցակի դեպքում։</p>
+<p>Օրինակ կոմպարատորով՝</p>
+<pre><code class="language-java">list.sort(Comparator.comparingInt(String::length));
+int i = Collections.binarySearch(list, "Hi",
+        Comparator.comparingInt(String::length));
+</code></pre>
+<p>Որոնման կոմպարատորը պետք է լինի <strong>համարժեք</strong> տեսակավորման ժամանակ օգտագործվածին։ Հակառակ դեպքում insertion point-ը և գտնված ինդեքսը անիմաստ են։</p>
+<hr />
+
+<h3>2.5. Lower bound և upper bound</h3>
+<p>Հաճախ պետք է ոչ թե «ճշգրիտ հավասարություն», այլ դիրք ըստ պայմանի՝</p>
+<ul>
+<li><strong>lower bound</strong> — առաջին ինդեքսը, որտեղ տարրը ≥ target;</li>
+<li><strong>upper bound</strong> — առաջին ինդեքսը, որտեղ տարրը &gt; target։</li>
+</ul>
+<p>Սա հիմք է այնպիսի խնդիրների համար, ինչպես՝ «առաջին օրը ջերմաստիճանով ≥ 20», «քանի տարր կա [L, R] միջակայքում», «որտեղ տեղադրել արժեքը տեսակավորված զանգվածում»։</p>
+<p>Օրինակ. Զանգված <code>[1, 3, 3, 3, 7]</code>, target = <code>3</code>՝</p>
+<ul>
+<li>lower bound → ինդեքս <code>1</code> (առաջին արժեքը ≥ 3);</li>
+<li>upper bound → ինդեքս <code>4</code> (առաջին արժեքը &gt; 3);</li>
+<li>երրորդների քանակը = <code>upper - lower = 3</code>։</li>
+</ul>
+<pre><code class="language-java">// lower bound: առաջին ինդեքս i, որտեղ a[i] &gt;= target
+public static int lowerBound(int[] a, int target) {
+    int low = 0;
+    int high = a.length; // half-open միջակայք [low, high)
+    while (low &lt; high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] &lt; target) {
+            low = mid + 1;
+        } else {
+            high = mid;
+        }
+    }
+    return low;
+}
+
+// upper bound: առաջին ինդեքս i, որտեղ a[i] &gt; target
+public static int upperBound(int[] a, int target) {
+    int low = 0;
+    int high = a.length;
+    while (low &lt; high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] &lt;= target) {
+            low = mid + 1;
+        } else {
+            high = mid;
+        }
+    }
+    return low;
+}
+</code></pre>
+<p>Ուշադրություն դարձրեք half-open միջակայքին <code>[low, high)</code>՝ սկզբում <code>high = a.length</code>, ուստի պատասխանը կարող է լինել «տեղադրել վերջում»։ Մաքուր JDK-ում առանձին lower/upper bound մեթոդներ չկան, բայց դրանք հեշտ է ստանալ <code>binarySearch</code>-ի insertion point-ից կամ գրել բացահայտ, ինչպես վերևում։</p>
+<p><strong>Կարևոր է.</strong> lower/upper bound-ը «այլ ալգորիթմ» չեն —— դրանք նույն կիսման տարբերակներն են։ Փոխվում է միայն այն պայմանը, թե երբ սեղմել աջ կամ ձախ սահմանը։</p>
+<hr />
+
+<h3>2.6. Երբ ինչ մոտեցում ընտրել</h3>
+<table>
+<thead>
+<tr><th>Իրավիճակ</th><th>Մոտեցում</th><th>Բարդություն</th></tr>
+</thead>
+<tbody>
+<tr><td>Փոքր, չտեսակավորված զանգված</td><td>Linear Search</td><td><code>O(n)</code></td></tr>
+<tr><td>Տեսակավորված զանգված, շատ հարցումներ</td><td>Binary Search</td><td><code>O(log n)</code> մեկ հարցման համար</td></tr>
+<tr><td>Հաճախակի տեղադրումներ + կարգով որոնում</td><td>TreeMap / TreeSet</td><td><code>O(log n)</code></td></tr>
+<tr><td>Շատ արագ exact lookup</td><td>HashMap / HashSet</td><td>միջինում <code>O(1)</code></td></tr>
+<tr><td>Միջակայքային հարցումներ ըստ բանալու</td><td>տեսակավորված զանգված / TreeMap</td><td><code>O(log n)</code> + ելք</td></tr>
+</tbody>
+</table>
+<p>Գործնական մտածողություն՝</p>
+<ul>
+<li>մեկ հազվադեպ որոնում փոքր ցուցակում —— մի բարդացրեք, գծային անցումը նորմալ է;</li>
+<li>շատ որոնումներ անփոփոխ տվյալների վրա —— մեկ անգամ տեսակավորեք և օգտագործեք binary search;</li>
+<li>պետք է միայն exact match առանց կարգի —— <code>HashMap</code>/<code>HashSet</code>-ը սովորաբար լավագույն ընտրությունն է;</li>
+<li>պետք են միջակայքեր («բոլոր բանալիները 10-ից 20») —— հեշը չի օգնի, պետք է կարգ։</li>
+</ul>
+<p><strong>Կարևոր է.</strong> հեշ-աղյուսակները չեն փոխարինում բինար որոնմանը։ Դրանք ունեն այլ պայմանագիր։ Հեշը տալիս է արագ exact match, բայց ոչ կարգավորվածություն և ոչ lower/upper bound «տուփից դուրս»։</p>
+<hr />
+
+<h3>2.7. Տիպիկ սխալներ և նրբություններ</h3>
+<p><strong>1. Overflow mid-ը հաշվելիս.</strong> Դասական սխալ՝ <code>int mid = (low + high) / 2;</code>։ Մեծ ինդեքսների դեպքում <code>low + high</code>-ը կարող է լցնել <code>int</code>-ը և տալ բացասական mid։ Անվտանգ ձևեր՝</p>
+<pre><code class="language-java">int mid = low + (high - low) / 2;
+// կամ՝ int mid = (low + high) &gt;&gt;&gt; 1;
+</code></pre>
+<p><strong>2. Որոնում չտեսակավորված տվյալներում.</strong> <code>Arrays.binarySearch</code>-ը ձեր համար տեսակավորումը չի ստուգում։ Եթե պայմանագիրը խախտված է, կստանաք «լուռ» սխալ պատասխան։</p>
+<p><strong>3. Անհամաձայնեցված Comparator.</strong> Տեսակավորել եք ըստ տողի երկարության, իսկ որոնում եք այբբենական <code>compareTo</code>-ով —— արդյունքն անիմաստ է։</p>
+<p><strong>4. Կրկնօրինակներ.</strong> Սովորական binary search-ը կարող է վերադարձնել հավասար տարրի <em>ցանկացած</em> ինդեքս, ոչ պարտադիր առաջինը կամ վերջինը։ Եթե պետք է հենց առաջինը/վերջինը —— օգտագործեք lower/upper bound։</p>
+<p><strong>5. Փոքր n և հաստատուններ.</strong> Շատ փոքր զանգվածների վրա գծային որոնումը երբեմն ավելի արագ է բինարից՝ ճյուղերի կանխատեսելիության և ավելի քիչ ծախսերի պատճառով։ Big O տեսությունը չի չեղարկում հաստատուններն ու երկաթի պրոֆիլը։</p>
+<hr />
+
+<h3>2.8. Խորացված մակարդակ՝ Middle / Senior</h3>
+<p><strong>1. Unbounded binary search.</strong> Եթե վերին սահմանը անհայտ է (շատ մեծ կամ «անվերջ» աճող հոսք), նախ էքսպոնենցիալ ընդլայնում են աջ սահմանը՝ ստուգում են <code>1, 2, 4, 8, …</code> դիրքերը, մինչև «անցնեն» նպատակը։ Ապա սովորական binary search գտնված հատվածում։ Բարդությունը մնում է <code>O(log n)</code>՝ պատասխանի դիրքի նկատմամբ։</p>
+<p><strong>2. Binary search vs HashMap՝ տարբեր պայմանագրեր.</strong></p>
+<ul>
+<li><code>HashMap</code>՝ միջին <code>O(1)</code> exact lookup, կարգ չկա;</li>
+<li>binary search / <code>TreeMap</code>՝ կայուն <code>O(log n)</code>, կա կարգ և միջակայքեր։</li>
+</ul>
+<p>Ընտրությունը ոչ թե «ինչն է ավելի արագ թղթի վրա», այլ ինչ գործողություններ են պետք համակարգին։</p>
+<p><strong>3. Որոնում կառուցվածքում, ոչ զանգվածում.</strong> Երբեմն տվյալներն արդեն <code>TreeMap</code>-ում են՝ այդ ժամանակ <code>floorKey</code>, <code>ceilingKey</code>, <code>subMap</code>-ը տալիս են lower/upper bound և միջակայքեր՝ առանց ձեռքով ցիկլեր գրելու։ Երբեմն տվյալները հեշում են —— և բինար որոնումը պարզապես կիրառելի չէ։</p>
+<p><strong>4. Կարգը հավասար բանալիների դեպքում.</strong> Եթե զանգվածում շատ նույն արժեքներ կան և ձեզ կարևոր է հենց առաջինը կամ վերջինը, մի հենվեք սովորական binary search-ի «պատահական» ինդեքսի վրա —— սահմանները հաշվեք բացահայտ։</p>
+<p><strong>5. Երբ տեսակավորում + binary search-ը պարտվում են.</strong> Եթե տվյալները մշտապես փոխվում են (շատ տեղադրումներ և ջնջումներ), ամեն անգամ զանգվածը նորից տեսակավորելը թանկ է։ Այդ ժամանակ ավելի լավ է հավասարակշռված ծառը (<code>TreeMap</code>) կամ այլ կառուցվածք՝ ձեր պայմանագրին համապատասխան։</p>
+<hr />
+
+<h3>2.9. Հիմնական տերմիններ</h3>
+<table>
+<thead>
+<tr><th>Տերմին</th><th>Իմաստը</th></tr>
+</thead>
+<tbody>
+<tr><td>Linear Search</td><td>Տարրերի հաջորդական անցում, <code>O(n)</code></td></tr>
+<tr><td>Binary Search</td><td>Կիսումով որոնում տեսակավորված տվյալներում, <code>O(log n)</code></td></tr>
+<tr><td>Insertion point</td><td>Տարրի տեղադրման տեղ՝ կարգը պահպանելու համար</td></tr>
+<tr><td>Lower bound</td><td>Առաջին դիրքը, որտեղ տարրը ≥ target</td></tr>
+<tr><td>Upper bound</td><td>Առաջին դիրքը, որտեղ տարրը &gt; target</td></tr>
+<tr><td>Exact lookup</td><td>Ճշգրիտ բանալու որոնում (սովորաբար HashMap)</td></tr>
+<tr><td>Invariant</td><td>Պայման, որը պահպանվում է ալգորիթմի յուրաքանչյուր քայլում</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>2.10. Կարճ ամփոփում</h3>
+<ul>
+<li>Որոնումը տարրի կամ դիրքի գտնումն է ըստ չափանիշի. ալգորիթմի ընտրությունը կախված է տվյալների հատկություններից։</li>
+<li>Գծային որոնումը ունիվերսալ է և պարզ, բայց աճում է որպես <code>O(n)</code>. այն տեղին է փոքր տվյալների և առանց տեսակավորման դեպքում։</li>
+<li>Բինար որոնումը տալիս է <code>O(log n)</code>, բայց պահանջում է լրիվ տեսակավորված տվյալներ և համաձայնեցված համեմատման կարգ։</li>
+<li>Java-ում օգտագործեք <code>Arrays.binarySearch</code> / <code>Collections.binarySearch</code> և հասկացեք բացասական insertion point-ը։</li>
+<li>Lower/upper bound-ը ընդլայնում են binary search-ը միջակայքային խնդիրների և հավասար տարրերի հաշվման համար։</li>
+<li>HashMap-ն ավելի արագ է exact match-ի համար, բայց չի փոխարինում կարգավորված որոնմանը և միջակայքերին։</li>
+<li>Խորացված մակարդակում՝ mid overflow, Comparator-ի համաձայնեցում, unbounded search, և ընտրություն զանգվածի, ծառի ու հեշի միջև։</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Հաջորդ թեմա՝</em> <strong>Divide and Conquer Algorithms</strong> — «բաժանիր և տիրիր» ռազմավարությունը, ռեկուրսիվ բաժանումը և կապը Merge Sort / բինար որոնման հետ։
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<h1>Модуль 2: Algorithms &amp; Data Structure</h1>
+      <h2>Алгоритмы «разделяй и властвуй»<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Divide and Conquer Algorithms</span></h2>
+
+<h3>3.1. Что такое Divide and Conquer</h3>
+<p><strong>Divide and Conquer</strong> («разделяй и властвуй») — стратегия решения задач в три шага:</p>
+<ol>
+<li><strong>Divide</strong> — разбить задачу на меньшие подзадачи того же типа;</li>
+<li><strong>Conquer</strong> — решить подзадачи (обычно рекурсивно);</li>
+<li><strong>Combine</strong> — объединить ответы подзадач в ответ исходной задачи.</li>
+</ol>
+<p>Вы уже встречали эту идею:</p>
+<ul>
+<li><strong>Merge Sort</strong> — делит массив пополам, сортирует половины, сливает;</li>
+<li><strong>Binary Search</strong> — делит диапазон поиска пополам (combine почти тривиален).</li>
+</ul>
+<p>Цель стратегии — часто получить лучшую асимптотику, чем у «наивного» перебора, за счёт уменьшения размера задачи на каждом шаге. Но важно понимать заранее: <strong>не каждый</strong> divide-and-conquer автоматически быстрее цикла. Скорость зависит от того, сколько подзадач вы создаёте и насколько дорог шаг Combine.</p>
+<p><strong>Важно:</strong> D&amp;C — это не «магическая рекурсия», а способ <em>структурировать</em> решение. Дальше мы увидим и ускоряющие примеры (<code>pow</code>, Merge Sort), и пример, где сложность остаётся <code>O(n)</code> (максимум в массиве).</p>
+<hr />
+
+<h3>3.2. Шаблон мышления</h3>
+<p>Когда видите задачу, полезно задать себе вопросы — почти как чек-лист перед написанием кода:</p>
+<ul>
+<li>Можно ли разбить вход на независимые (или почти независимые) части?</li>
+<li>Решается ли подзадача тем же алгоритмом?</li>
+<li>Как из ответов частей получить полный ответ?</li>
+<li>Где базовый случай рекурсии (когда дальше делить нельзя / не нужно)?</li>
+</ul>
+<pre><code>solve(problem):
+  if problem is small:
+      return direct_answer(problem)
+  parts = split(problem)
+  results = [solve(p) for p in parts]
+  return combine(results)
+</code></pre>
+<hr />
+
+<h3>3.3. Классический пример: Merge Sort как D&amp;C</h3>
+<p>Напомним логику в терминах трёх шагов:</p>
+<ul>
+<li><strong>Divide:</strong> <code>mid = n/2</code>, левая и правая половины;</li>
+<li><strong>Conquer:</strong> рекурсивно <code>mergeSort(left)</code>, <code>mergeSort(right)</code>;</li>
+<li><strong>Combine:</strong> <code>merge</code> двух отсортированных массивов за <code>O(n)</code>.</li>
+</ul>
+<p>Представьте дерево рекурсии для массива из 8 элементов: на верхнем уровне один merge на 8 элементов, ниже — два merge на 4, ещё ниже — четыре merge на 2. На <em>каждом уровне</em> суммарно делается работа порядка <code>O(n)</code>, а уровней — <code>O(log n)</code>. Отсюда и <code>O(n log n)</code>.</p>
+<p>Рекуррентность:</p>
+<pre><code>T(n) = 2 · T(n/2) + O(n)   →   T(n) = O(n log n)
+</code></pre>
+<p>Именно <strong>combine</strong> здесь даёт <code>O(n)</code> на каждом уровне, а глубина дерева рекурсии — <code>O(log n)</code>. Если бы merge был бесплатным, сложность была бы другой — поэтому всегда спрашивайте себя: «сколько стоит Combine?»</p>
+<hr />
+
+<h3>3.4. Пример: максимум в массиве через D&amp;C</h3>
+<p>Можно искать максимум линейно за <code>O(n)</code>. Через divide and conquer получится та же сложность, но структура решения хорошо иллюстрирует шаблон:</p>
+<pre><code class="language-java">public static int maxDC(int[] a, int low, int high) {
+    if (low == high) return a[low];          // base case
+    int mid = low + (high - low) / 2;
+    int leftMax = maxDC(a, low, mid);        // conquer left
+    int rightMax = maxDC(a, mid + 1, high);  // conquer right
+    return Math.max(leftMax, rightMax);      // combine
+}
+</code></pre>
+<ul>
+<li>Divide: середина диапазона;</li>
+<li>Conquer: максимум слева и справа;</li>
+<li>Combine: <code>Math.max</code>.</li>
+</ul>
+<p>Сложность: <code>T(n) = 2T(n/2) + O(1) → O(n)</code>. Здесь D&amp;C <strong>не ускоряет</strong> задачу относительно простого цикла <code>for</code>: мы всё равно «трогаем» каждый элемент хотя бы раз. Зато структура решения хорошо показывает шаблон и учит читать рекуррентность.</p>
+<p><strong>Важно:</strong> не каждая рекурсия автоматически даёт <code>O(n log n)</code>. Если вы создаёте две подзадачи размера <code>n/2</code>, а Combine стоит <code>O(1)</code>, итог будет <code>O(n)</code>. Если Combine стоит <code>O(n)</code> — уже <code>O(n log n)</code>, как у Merge Sort.</p>
+<hr />
+
+<h3>3.5. Пример: возведение в степень за O(log n)</h3>
+<p>Наивное <code>x^n</code> делает примерно <code>n</code> умножений: <code>x*x*…*x</code>. Divide and conquer использует идею «сначала посчитай половину степени».</p>
+<p>Пример для <code>x^10</code>: достаточно один раз получить <code>x^5</code>, затем возвести результат в квадрат. Для нечётной степени добавляется ещё одно умножение на <code>x</code>. Так размер показателя степени каждый раз примерно делится пополам — отсюда <code>O(log n)</code> умножений.</p>
+<p>Код:</p>
+<pre><code class="language-java">public static long pow(long x, int n) {
+    if (n == 0) return 1;
+    long half = pow(x, n / 2);
+    long result = half * half;
+    if (n % 2 == 1) result *= x;
+    return result;
+}
+</code></pre>
+<ul>
+<li>Divide: считаем <code>x^(n/2)</code>;</li>
+<li>Conquer: рекурсивный вызов;</li>
+<li>Combine: возводим в квадрат (+ ещё одно умножение, если <code>n</code> нечётно).</li>
+</ul>
+<p>Сложность: <code>O(log n)</code> умножений — классический выигрыш D&amp;C. Здесь подзадача одна (не две!), поэтому дерево рекурсии — это цепочка длины <code>O(log n)</code>, а не «полное бинарное дерево» как у Merge Sort.</p>
+<hr />
+
+<h3>3.6. Master Theorem (обзорно)</h3>
+<p>Чтобы не угадывать сложность «на глаз», многие D&amp;C-алгоритмы записывают рекуррентностью. На этом этапе достаточно уметь <strong>составить</strong> такую запись и сопоставить её с известными примерами:</p>
+<pre><code>T(n) = a · T(n/b) + f(n)
+</code></pre>
+<p>где:</p>
+<ul>
+<li><code>a</code> — число подзадач;</li>
+<li><code>n/b</code> — размер каждой подзадачи;</li>
+<li><code>f(n)</code> — стоимость divide + combine вне рекурсии.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Пример</th>
+<th>Рекуррентность</th>
+<th>Итог</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binary Search</td>
+<td><code>T(n)=T(n/2)+O(1)</code></td>
+<td><code>O(log n)</code></td>
+</tr>
+<tr>
+<td>Merge Sort</td>
+<td><code>T(n)=2T(n/2)+O(n)</code></td>
+<td><code>O(n log n)</code></td>
+</tr>
+<tr>
+<td>Naive max DC</td>
+<td><code>T(n)=2T(n/2)+O(1)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>pow</td>
+<td><code>T(n)=T(n/2)+O(1)</code></td>
+<td><code>O(log n)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Полный Master Theorem и все случаи сравнения <code>f(n)</code> с <code>n^(log_b a)</code> — тема для отдельного углубления; на этом этапе важно <strong>уметь составить рекуррентность</strong> и понять, откуда берётся <code>log n</code>.</p>
+<hr />
+
+<h3>3.7. Когда D&amp;C уместен, а когда нет</h3>
+<table>
+<thead>
+<tr>
+<th>Подходит</th>
+<th>Не лучший выбор</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Задачу естественно делить пополам / на части</td>
+<td>Подзадачи сильно пересекаются (лучше DP / мемоизация)</td>
+</tr>
+<tr>
+<td>Combine дешёвый или приемлемый</td>
+<td>Combine слишком дорогой и «съедает» выигрыш</td>
+</tr>
+<tr>
+<td>Нужен параллелизм (подзадачи независимы)</td>
+<td>Накладные расходы рекурсии больше пользы на малых n</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Связь с динамическим программированием:</strong> если одни и те же подзадачи решаются многократно, «чистый» D&amp;C без кэша может быть экспоненциальным (классический пример — наивный Fibonacci). Тогда нужен memoization или bottom-up DP — это уже соседняя парадигма.</p>
+<hr />
+
+<h3>3.8. Углублённый уровень: для Middle/Senior разработчиков</h3>
+<p><strong>1. Баланс разбиения</strong></p>
+<p>Quick Sort тоже «похож» на D&amp;C, но качество зависит от pivot: несбалансированное разбиение даёт <code>O(n²)</code>. Merge Sort всегда делит пополам — отсюда стабильный <code>O(n log n)</code>. Senior-уровень: уметь объяснить, почему «одинаковый шаблон» даёт разную гарантию.</p>
+<p><strong>2. Стоимость combine и память</strong></p>
+<p>У Merge Sort combine требует <code>O(n)</code> дополнительной памяти. Иногда выбирают in-place алгоритмы ценой худшей константы или усложнения кода. В продакшене важен не только Big O, но и cache locality и аллокации.</p>
+<p><strong>3. Параллельный D&amp;C</strong></p>
+<p>Независимые подзадачи хорошо ложатся на Fork/Join:</p>
+<pre><code class="language-java">// идея: left.fork(); right.compute(); left.join();
+</code></pre>
+<p><code>Arrays.parallelSort</code> как раз использует параллельное разбиение. На малых данных fork дороже, чем последовательный код — нужен порог (cutoff), после которого считают «в лоб».</p>
+<p><strong>4. Closest pair of points / Strassen — зачем знать</strong></p>
+<p>Классические учебные D&amp;C-задачи (ближайшая пара точек, умножение матриц Штрассена) показывают: иногда после divide нужны нетривиальные combine-шаги, и именно они определяют сложность. На собеседованиях чаще спрашивают понимание шаблона и рекуррентности, чем полную реализацию Strassen.</p>
+<p><strong>5. Хвостовая рекурсия и стек в Java</strong></p>
+<p>Java не гарантирует tail-call optimization. Глубокая рекурсия D&amp;C на огромных входах может привести к <code>StackOverflowError</code>. Итеративные формулировки / явный стек / ограничение глубины — практические защиты.</p>
+<p><strong>6. От D&amp;C к algorithm design interview</strong></p>
+<p>Типичный путь решения: распознать «можно ли уменьшить задачу в константное число раз», записать рекуррентность, проверить base case и корректность combine. Это тот же навык, что и при разборе Merge Sort / Binary Search на первых двух уроках модуля.</p>
+<hr />
+
+<h3>3.9. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr>
+<th>Термин</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divide</td>
+<td>Разбиение задачи на подзадачи</td>
+</tr>
+<tr>
+<td>Conquer</td>
+<td>Решение подзадач (часто рекурсией)</td>
+</tr>
+<tr>
+<td>Combine</td>
+<td>Сборка полного ответа из частей</td>
+</tr>
+<tr>
+<td>Base case</td>
+<td>Случай, когда рекурсия останавливается</td>
+</tr>
+<tr>
+<td>Recurrence</td>
+<td>Уравнение для <code>T(n)</code> через меньшие размеры</td>
+</tr>
+<tr>
+<td>Master Theorem</td>
+<td>Инструмент оценки многих D&amp;C-рекуррентностей</td>
+</tr>
+</tbody>
+</table>
+<hr />
+
+<h3>3.10. Краткое резюме</h3>
+<ul>
+<li>Divide and Conquer = разбить → решить → объединить.</li>
+<li>Merge Sort и Binary Search — классические примеры этой стратегии.</li>
+<li>Сложность зависит от числа подзадач, размера частей и стоимости combine.</li>
+<li>Не каждый D&amp;C быстрее наивного решения — смотрите рекуррентность.</li>
+<li>Пересекающиеся подзадачи часто требуют DP, а не «голого» D&amp;C.</li>
+<li>На Senior-уровне: баланс разбиения, память combine, parallel cutoff, риск глубокой рекурсии в Java.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Linear Data Structures</strong> — массивы, списки, стек, очередь и когда какую структуру выбирать.
+      </div>

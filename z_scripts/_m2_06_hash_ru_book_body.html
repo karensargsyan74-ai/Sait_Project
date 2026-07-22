@@ -1,0 +1,205 @@
+      <h1>Модуль 2: Algorithms &amp; Data Structure</h1>
+      <h2>Хеш-структуры<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Hash-Based Structures</span></h2>
+
+<h3>6.1. Зачем нужны хеш-структуры</h3>
+<p>В прошлых уроках вы уже видели разные контракты доступа:</p>
+<ul>
+<li>массив / <code>ArrayList</code> — быстрый индекс, но поиск значения за <code>O(n)</code>;</li>
+<li><code>TreeMap</code> — порядок ключей и диапазоны за <code>O(log n)</code>;</li>
+<li>очередь / стек — дисциплина концов, а не «найти ключ».</li>
+</ul>
+<p>Частая задача другая: <em>по ключу мгновенно достать значение</em> — «есть ли пользователь с id=42?», «какой счёт у email?» Порядок ключей не нужен, нужен <strong>exact lookup</strong>.</p>
+<p><strong>Хеш-таблица</strong> (и поверх неё <code>HashMap</code> / <code>HashSet</code>) как раз про это: в среднем <code>put</code>/<code>get</code>/<code>contains</code> за <code>O(1)</code>. Не «магия», а договорённость: хорошая хеш-функция + массив корзин + обработка коллизий + контролируемая заполненность.</p>
+<p>Дальше разберём идею по шагам: ключ → хеш → индекс → корзина → значение. Затем — ловушки Java: <code>equals</code>/<code>hashCode</code>, resize, mutable keys.</p>
+<hr />
+
+<h3>6.2. Идея хеш-таблицы</h3>
+<p>Представьте массив «корзин» (buckets) длины <code>capacity</code>. Для ключа <code>k</code> делаем:</p>
+<ol>
+<li>вычислить хеш: <code>h = hash(k)</code>;</li>
+<li>свести к индексу: <code>i = h % capacity</code> (в JDK формула аккуратнее, но смысл тот же);</li>
+<li>положить пару ключ–значение в корзину <code>i</code>.</li>
+</ol>
+<p>Поиск идёт тем же путём: тот же хеш → тот же индекс → смотрим только одну корзину (или короткую цепочку), а не весь массив.</p>
+<pre><code class="language-java">Map&lt;String, Integer&gt; ages = new HashMap&lt;&gt;();
+ages.put("Anna", 28);
+ages.put("Bob", 31);
+Integer a = ages.get("Anna"); // 28
+boolean has = ages.containsKey("Bob"); // true
+</code></pre>
+<p>Аналогия: библиотека без алфавитного каталога, но с «номером полки» из фамилии. Если номер посчитан стабильно и полки не переполнены — книга находится быстро. Если все фамилии дают один номер — вы снова стоите в одной очереди.</p>
+<p><strong>Важно:</strong> «средний <code>O(1)</code>» — не гарантия каждой операции. При плохом хеше или переполнении корзин стоимость растёт. Поэтому инженерия хеш-таблицы — это не только <code>put</code>/<code>get</code>, но и распределение и load factor.</p>
+<hr />
+
+<h3>6.3. Хеш-функция и <code>hashCode</code> в Java</h3>
+<p><strong>Хеш-функция</strong> превращает ключ произвольного вида в целое число. Хорошая функция:</p>
+<ul>
+<li><strong>детерминирована</strong> — один и тот же ключ всегда даёт один и тот же хеш (в рамках одной JVM-сессии для обычных объектов);</li>
+<li><strong>хорошо распределяет</strong> — похожие ключи редко попадают в одну корзину;</li>
+<li><strong>быстра</strong> — иначе «O(1)» съедается самим хешированием.</li>
+</ul>
+<p>В Java у каждого объекта есть <code>hashCode()</code>. Для ключей <code>HashMap</code> использует его (плюс внутреннее «перемешивание» битов), а равенство ключей проверяет через <code>equals</code>.</p>
+<pre><code class="language-java">String s = "hello";
+int h = s.hashCode(); // стабильно для одинакового содержимого String
+</code></pre>
+<p>Для строк, чисел-обёрток, <code>record</code> с корректными полями хеш обычно разумный «из коробки». Для <em>своих</em> классов-ключей ответственность на вас: если переопределили <code>equals</code>, обязаны согласовать <code>hashCode</code> (см. 6.8).</p>
+<hr />
+
+<h3>6.4. Коллизии: когда два ключа претендуют на одну корзину</h3>
+<p><strong>Коллизия</strong> — разные ключи получили один и тот же индекс корзины. Это нормально: индексов конечное число, ключей может быть больше. Вопрос — как жить с коллизиями.</p>
+<p>Два классических подхода:</p>
+<table>
+<thead>
+<tr><th>Подход</th><th>Идея</th><th>Плюс / минус</th></tr>
+</thead>
+<tbody>
+<tr><td>Цепочки (chaining)</td><td>В корзине список (или дерево) пар</td><td>просто; при плохом хеше корзина растёт</td></tr>
+<tr><td>Открытая адресация</td><td>Ищем свободную ячейку по правилу (linear probing и др.)</td><td>компактнее в памяти; сложнее удаление и кластеризация</td></tr>
+</tbody>
+</table>
+<p>В современном JDK <code>HashMap</code> использует <strong>цепочки</strong>: в корзине связанный список узлов. Если цепочка становится длинной (и capacity достаточная), JDK может <strong>превратить её в дерево</strong> (treeify) — защита от деградации к <code>O(n)</code> на одной корзине.</p>
+<p>Мысленный эксперимент: capacity = 4, ключи с хешами, дающими индекс <code>1</code>. Все они окажутся в одной корзине. <code>get</code> будет линейно смотреть цепочку. Отсюда вывод: коллизии неизбежны, но их <em>средняя</em> длина должна быть маленькой.</p>
+<hr />
+
+<h3>6.5. Load factor, capacity и resize</h3>
+<p><strong>Capacity</strong> — число корзин (длина таблицы). <strong>Size</strong> — число реальных пар ключ–значение. <strong>Load factor</strong> — порог заполненности: когда <code>size &gt; capacity × loadFactor</code>, таблица растёт.</p>
+<p>В <code>HashMap</code> по умолчанию load factor ≈ <code>0.75</code>. Это компромисс:</p>
+<ul>
+<li>слишком низкий — мало коллизий, но много пустой памяти;</li>
+<li>слишком высокий — память плотнее, но цепочки длиннее и операции медленнее.</li>
+</ul>
+<p>При resize выделяется больший массив корзин (обычно ×2), и элементы <strong>перекладываются</strong> по новым индексам. Одна такая операция стоит <code>O(n)</code>, поэтому на серии вставок говорят об <strong>амортизированном</strong> <code>O(1)</code> — та же логика, что у роста <code>ArrayList</code>.</p>
+<pre><code class="language-java">// начальная ёмкость 16, load factor по умолчанию 0.75
+Map&lt;String, String&gt; m = new HashMap&lt;&gt;(16, 0.75f);
+</code></pre>
+<p><strong>Важно:</strong> если заранее знаете порядок величины числа ключей, задайте initial capacity. Это уменьшит число дорогих resize на старте прогрева кэша/сервиса.</p>
+<hr />
+
+<h3>6.6. <code>HashMap</code> на практике</h3>
+<p><code>HashMap&lt;K,V&gt;</code> — основная map «ключ → значение» без гарантии порядка обхода.</p>
+<pre><code class="language-java">Map&lt;String, Integer&gt; stock = new HashMap&lt;&gt;();
+stock.put("apple", 10);
+stock.put("apple", 12);          // замена значения по тому же ключу
+stock.getOrDefault("pear", 0);   // 0
+stock.remove("apple");
+for (Map.Entry&lt;String, Integer&gt; e : stock.entrySet()) {
+    // порядок НЕ обещан
+}
+</code></pre>
+<p>Типичные операции (среднее при нормальном распределении):</p>
+<table>
+<thead>
+<tr><th>Операция</th><th>Средняя сложность</th></tr>
+</thead>
+<tbody>
+<tr><td><code>put</code> / <code>get</code> / <code>remove</code> / <code>containsKey</code></td><td><code>O(1)</code></td></tr>
+<tr><td>обход всех пар</td><td><code>O(capacity + size)</code></td></tr>
+<tr><td>resize</td><td><code>O(n)</code> редко</td></tr>
+</tbody>
+</table>
+<p><code>null</code>: в обычном <code>HashMap</code> допускается один ключ <code>null</code> и сколько угодно значений <code>null</code>. В <code>Hashtable</code> (legacy) и в <code>ConcurrentHashMap</code> ключ <code>null</code> запрещён — не путайте.</p>
+<p>Если нужен предсказуемый порядок вставки при обходе — смотрите <code>LinkedHashMap</code> (хеш-таблица + связный список порядка). Если нужен sorted order ключей — <code>TreeMap</code>, не хеш.</p>
+<hr />
+
+<h3>6.7. <code>HashSet</code> — множество уникальных элементов</h3>
+<p><code>HashSet&lt;E&gt;</code> хранит уникальные элементы. Внутри это по сути <code>HashMap</code>, где элемент — ключ, а значение — заглушка. Поэтому все правила хеша и <code>equals</code> те же.</p>
+<pre><code class="language-java">Set&lt;String&gt; tags = new HashSet&lt;&gt;();
+tags.add("java");
+tags.add("java"); // дубликат не добавится
+tags.contains("java"); // true
+</code></pre>
+<p>Где применяют:</p>
+<ul>
+<li>убрать дубликаты;</li>
+<li>быстрая проверка «уже видели?» (visited в графах из прошлого урока);</li>
+<li>множество id, ролей, флагов.</li>
+</ul>
+<p>Порядок обхода <code>HashSet</code> тоже не гарантирован. Нужен порядок вставки — <code>LinkedHashSet</code>; нужен sorted — <code>TreeSet</code>.</p>
+<hr />
+
+<h3>6.8. Контракт <code>equals</code> и <code>hashCode</code></h3>
+<p>Это центральный Senior-junior барьер. Правило Java:</p>
+<ul>
+<li>если <code>a.equals(b) == true</code>, то <code>a.hashCode() == b.hashCode()</code> <strong>обязательно</strong>;</li>
+<li>обратное неверно: одинаковый хеш не значит равенство (коллизия допустима).</li>
+</ul>
+<p>Почему это критично для <code>HashMap</code>: сначала таблица ищет корзину по хешу, <em>потом</em> сравнивает ключи через <code>equals</code>. Если два «равных» объекта имеют разный <code>hashCode</code>, map положит их в разные корзины и будет считать разными ключами. Симптом: «положил — не нахожу», дубликаты в set, странные баги после деплоя.</p>
+<pre><code class="language-java">final class UserId {
+    private final int id;
+    UserId(int id) { this.id = id; }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof UserId u &amp;&amp; u.id == id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+}
+</code></pre>
+<p>Практические правила:</p>
+<ul>
+<li>поля, участвующие в <code>equals</code>, должны участвовать в <code>hashCode</code>;</li>
+<li>не используйте в ключе мутабельные поля, которые меняются <em>после</em> вставки в map;</li>
+<li>для data-классов предпочтительны <code>record</code> или генерация IDE/Lombok — меньше шансов ошибиться вручную.</li>
+</ul>
+<p><strong>Важно:</strong> сломать контракт легко; заметить в проде — дорого. Пишите тесты: равные объекты → равные хеши; объект как ключ → <code>get</code> после <code>put</code> возвращает значение.</p>
+<hr />
+
+<h3>6.9. Когда что выбирать</h3>
+<table>
+<thead>
+<tr><th>Нужно</th><th>Что брать</th></tr>
+</thead>
+<tbody>
+<tr><td>Быстрый exact lookup / словарь</td><td><code>HashMap</code></td></tr>
+<tr><td>Множество уникальных значений</td><td><code>HashSet</code></td></tr>
+<tr><td>Порядок вставки при обходе</td><td><code>LinkedHashMap</code> / <code>LinkedHashSet</code></td></tr>
+<tr><td>Сортированные ключи, диапазоны</td><td><code>TreeMap</code> / <code>TreeSet</code></td></tr>
+<tr><td>Многопотоковый доступ без внешней синхронизации</td><td><code>ConcurrentHashMap</code> (обзорно)</td></tr>
+<tr><td>Простой счётчик частоты слов</td><td><code>HashMap</code> + <code>merge</code>/<code>getOrDefault</code></td></tr>
+</tbody>
+</table>
+<p>Инженерное правило: начните с вопроса «нужен ли порядок?». Нет → хеш. Да, sorted → дерево. Да, только insertion order → linked-hash.</p>
+<hr />
+
+<h3>6.10. Углублённый уровень: Middle / Senior</h3>
+<p><strong>1. Treeify в <code>HashMap</code>.</strong> Длинные цепочки в JDK могут стать красно-чёрными деревьями. Это страховка от атак/деградации, когда много ключей бьёт в одну корзину. Средний случай всё равно рассчитывают на короткие цепочки.</p>
+<p><strong>2. Мутабельные ключи.</strong> Положили объект в map, потом изменили поле, от которого зависят <code>equals</code>/<code>hashCode</code> — ключ «потерялся»: лежит в старой корзине, а поиск идёт в новую. Ключи делайте неизменяемыми по смыслу хеша.</p>
+<p><strong>3. <code>hashCode</code> и безопасность.</strong> Предсказуемый хеш пользовательского ввода + специально подобранные ключи могут раздуть одну корзину (hash flooding). В чувствительных местах важны качественное перемешивание и лимиты.</p>
+<p><strong>4. <code>ConcurrentHashMap</code>.</strong> Не «просто потокобезопасный HashMap». Другой контракт: нет <code>null</code>-ключей/значений, итераторы слабо согласованы, есть атомарные <code>compute</code>/<code>merge</code>. Для многопоточности не оборачивайте обычный <code>HashMap</code> в <code>Collections.synchronizedMap</code> «на автомате» — часто нужен именно CHM.</p>
+<p><strong>5. Память и boxing.</strong> <code>HashMap&lt;Integer, Integer&gt;</code> хранит объекты. На больших числовых словарях это давление на GC. Иногда выгоднее специализированные библиотеки (fastutil и т.п.) или свой компактный дизайн — но сначала измерьте.</p>
+<p><strong>6. Итераторы и fail-fast.</strong> Итератор обычного <code>HashMap</code> fail-fast: структурная модификация во время обхода «не через итератор» → <code>ConcurrentModificationException</code>. Это не потокобезопасность, а детектор логических ошибок в одном потоке.</p>
+<hr />
+
+<h3>6.11. Основные термины</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Hash function / <code>hashCode</code></td><td>Преобразование ключа в число</td></tr>
+<tr><td>Bucket</td><td>Корзина таблицы по индексу</td></tr>
+<tr><td>Collision</td><td>Разные ключи → одна корзина</td></tr>
+<tr><td>Load factor</td><td>Порог заполненности до resize</td></tr>
+<tr><td>Chaining</td><td>Цепочки в корзине</td></tr>
+<tr><td><code>equals</code>/<code>hashCode</code> contract</td><td>Равные объекты → одинаковый хеш</td></tr>
+<tr><td><code>LinkedHashMap</code></td><td>Хеш + порядок вставки/доступа</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>6.12. Краткое резюме</h3>
+<ul>
+<li>Хеш-структуры дают средний <code>O(1)</code> exact lookup: ключ → хеш → корзина.</li>
+<li>Коллизии нормальны; важны распределение, load factor и resize (амортизация).</li>
+<li><code>HashMap</code> — словарь, <code>HashSet</code> — множество; порядок не обещан.</li>
+<li>Контракт <code>equals</code>/<code>hashCode</code> — обязателен; мутабельные ключи — классическая ловушка.</li>
+<li>Нужен порядок ключей → <code>TreeMap</code>; нужен порядок вставки → <code>LinkedHashMap</code>; многопоток → смотрите <code>ConcurrentHashMap</code>.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Data structure in Java</strong> — обзор коллекций JDK, выбор структуры под задачу и связка всего модуля 2.
+      </div>

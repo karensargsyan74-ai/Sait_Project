@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorting Algorithms — Lesson 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=AM" aria-label="Գլխավոր էջ">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Դաս</div>
+        <div style="font-size:13px;opacity:.9">Ուսուցողական կայք</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=AM">Դասեր և առաջադրանքներ</a>
+      <a class="menu-item soon" href="#" title="Շուտով">Թեստեր</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button active" data-lang="AM">AM</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure</h1>
+      <h2>Տեսակավորման ալգորիթմներ<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Sorting Algorithms</span></h2>
+
+<h3>1.1. Ինչու՞ է ընդհանրապես պետք տեսակավորումը</h3>
+<p>Պատկերացրեք ապրանքների կատալոգ, աշակերտների ցուցակ կամ լոգերի մատյան։ Մինչև տվյալները «ինչպես պատահի» են դասավորված, և՛ մարդուն, և՛ ծրագրին դժվար է աշխատել դրանց հետ. դժվար է գտնել գրառումը, համեմատել երկու ցուցակ, ցույց տալ «թոփ-10», հեռացնել կրկնօրինակները։ <strong>Տեսակավորումը</strong> տարրերի վերադասավորումն է այնպես, որ դրանք գնան պահանջվող կարգով՝ փոքրից մեծ, Ա-ից Յա, հին ամսաթվերից նորերին կամ ցանկացած այլ համեմատման կանոնով։</p>
+<p>Ձևականորեն՝ տրված է <code>n</code> տարրից բաղկացած զանգված (կամ ցուցակ) և կանոն՝ «ինչն է համարվում ավելի փոքր»։ Պետք է ստանալ նույն տարրերի նոր հաջորդականություն, որտեղ յուրաքանչյուր հաջորդը նախորդից փոքր չէ (աճման կարգի համար)։</p>
+<p>Տեսակավորումը հանդիպում է գրեթե ամենուր՝</p>
+<ul>
+<li>ինտերֆեյսում՝ աղյուսակներ, ժապավեններ, վարկանիշներ;</li>
+<li>ալգորիթմներում՝ բինար որոնումը աշխատում է միայն կարգավորված տվյալների վրա;</li>
+<li>տվյալների մշակման մեջ՝ ֆայլերի միավորում, խմբավորում, մոտակա արժեքների որոնում;</li>
+<li>գրադարանների ներսում՝ նույնիսկ երբ կանչում եք <code>Arrays.sort</code>, «ներքևում» աշխատում է կոնկրետ ալգորիթմ։</li>
+</ul>
+<p>Կարևոր է անմիջապես տարբերել երկու մակարդակ, որոնք հաճախ շփոթում են՝</p>
+<ul>
+<li><strong>ալգորիթմ</strong> — գաղափարը և քայլերը, թե ինչպես կարգավորել տարրերը (պղպջակային, միաձուլմամբ, արագ տեսակավորում…);</li>
+<li><strong>գրադարանային մեթոդ</strong> — <code>Arrays.sort</code>, <code>List.sort</code>. դուք ասում եք «տեսակավորիր», իսկ JVM-ն արդեն ընտրել է իրականացումը։</li>
+</ul>
+<p>Սովորական աշխատանքային կոդում գրեթե միշտ ճիշտ է կանչել գրադարանը։ Ալգորիթմները սովորում են, որպեսզի հասկանաք գործողությունների գինը, կարողանաք բացատրել վարքը հարցազրույցում և իմանաք՝ ինչ անել, երբ ստանդարտ տեսակավորումը բավարար չէ (հսկայական ֆայլ սկավառակի վրա, պետք է միայն top-K, պետք է հատուկ կարգ)։</p>
+<hr />
+
+<h3>1.2. Ինչպես համեմատել տեսակավորման ալգորիթմները</h3>
+<p>«Merge Sort-ն ավելի լավ է, քան Bubble Sort-ը» կարելի է ասել միայն եթե պարզ է՝ <em>որ չափորոշիչով</em>։ Դասականորեն նայում են չորս բանի։</p>
+<p><strong>1. Ժամանակ (ժամանակային բարդություն).</strong> Քանի համեմատություն և փոխանակում է պետք լավագույն, միջին և վատագույն դեպքերում։ Սովորաբար գրում են Big O-ով՝ <code>O(n²)</code>, <code>O(n log n)</code>։ Լավագույն դեպքը կարևոր է «գրեթե տեսակավորված» տվյալների համար. վատագույնը՝ երաշխիքների համար։</p>
+<p><strong>2. Հիշողություն.</strong> Արդյոք պետք է երկրորդ զանգված՝ <code>n</code> չափով, թե ալգորիթմը աշխատում է «տեղում» (in-place)՝ օգտագործելով միայն մի քանի փոփոխական և, հնարավոր է, ռեկուրսիայի ստեկ։</p>
+<p><strong>3. Կայունություն (stability).</strong> Եթե երկու տարր տեսակավորման բանալիով համարվում են <em>հավասար</em>, արդյոք ալգորիթմը պահպանո՞ւմ է նրանց սկզբնական հարաբերական կարգը։</p>
+<p>Օրինակ. Գրառումներն էին՝ <code>Anna, 20</code>, հետո <code>Bob, 20</code>։ Տեսակավորում ենք միայն ըստ տարիքի։ Կայուն ալգորիթմը կթողնի Աննային Բոբից առաջ։ Անկայունը կարող է փոխել նրանց տեղերը՝ տարիքով նրանք «նույնն» են, բայց անունների կարգը ձեզ համար կարող է կարևոր լինել։</p>
+<p><strong>4. Ադապտիվություն.</strong> Արագանո՞ւմ է ալգորիթմը, եթե մուտքն արդեն գրեթե կարգավորված է։ Insertion Sort-ը գրեթե տեսակավորված զանգվածի վրա աշխատում է գրեթե գծայնորեն. Selection Sort-ը՝ ոչ։</p>
+<table>
+<thead>
+<tr><th>Չափորոշիչ</th><th>Կարճ</th></tr>
+</thead>
+<tbody>
+<tr><td>Ժամանակ</td><td>լավագույն / միջին / վատագույն դեպք</td></tr>
+<tr><td>Հիշողություն</td><td>in-place կամ լրացուցիչ <code>O(n)</code> հիշողություն</td></tr>
+<tr><td>Կայունություն</td><td>պահպանվո՞ւմ է հավասարների կարգը</td></tr>
+<tr><td>Ադապտիվություն</td><td>օգուտ գրեթե տեսակավորված տվյալների վրա</td></tr>
+</tbody>
+</table>
+<p><strong>Կարևոր է.</strong> Big O-ն թաքցնում է հաստատունները։ Փոքր <code>n</code>-ի վրա պարզ Insertion Sort-ը հաճախ ավելի արագ է, քան «տեսականորեն ավելի լավ» Merge Sort-ը՝ ավելի քիչ ծախսեր։ Դրա համար իրական համակարգերում հիբրիդներ են՝ կարճ հատվածների համար տեղադրումներ, մեծերի համար՝ միաձուլում կամ quick։</p>
+<hr />
+
+<h3>1.3. Bubble Sort — պղպջակային տեսակավորում</h3>
+<p>Սա ամենապատկերավոր ուսումնական ալգորիթմն է։ Գաղափարը՝ անցնում ենք զանգվածով ձախից աջ և համեմատում <em>հարևաններին</em>։ Եթե ձախը մեծ է աջից՝ փոխում ենք տեղերը։ Մեկ լրիվ անցումից հետո ամենամեծ տարրը հայտնվում է վերջում՝ այն «բարձրացել է», ինչպես պղպջակ։ Հետո կրկնում ենք անցումը մնացած ձախ մասով։</p>
+<p>Վերցնենք <code>[5, 1, 4, 2]</code> զանգվածը և տեսակավորենք աճման կարգով։</p>
+<p><strong>Առաջին անցում</strong> (մաքսիմումը տանում ենք վերջ)՝</p>
+<ol>
+<li><code>5</code> և <code>1</code> — սխալ կարգ → փոխանակում → <code>[1, 5, 4, 2]</code></li>
+<li><code>5</code> և <code>4</code> → փոխանակում → <code>[1, 4, 5, 2]</code></li>
+<li><code>5</code> և <code>2</code> → փոխանակում → <code>[1, 4, 2, 5]</code></li>
+</ol>
+<p><code>5</code> տարրը տեղում է։ Երկրորդ անցումում համեմատում ենք միայն մինչև նախավերջին դիրքը՝</p>
+<ol>
+<li><code>1</code> և <code>4</code> — լավ է;</li>
+<li><code>4</code> և <code>2</code> → փոխանակում → <code>[1, 2, 4, 5]</code>։</li>
+</ol>
+<p>Եվս մեկ անցում կհաստատի, որ ամեն ինչ կարգավորված է։</p>
+<p>Օպտիմիզացիա՝ եթե ամբողջ անցման ընթացքում ոչ մի փոխանակում չի եղել, զանգվածն արդեն տեսակավորված է՝ կարելի է վաղ դուրս գալ։ Կոդում սա <code>swapped</code> դրոշն է։</p>
+<pre><code class="language-java">public static void bubbleSort(int[] a) {
+    int n = a.length;
+    for (int i = 0; i &lt; n - 1; i++) {
+        boolean swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                int tmp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = tmp;
+                swapped = true;
+            }
+        }
+        if (!swapped) {
+            break; // այլևս փոխելու բան չկա
+        }
+    }
+}
+</code></pre>
+<p>Bubble Sort-ի հատկությունները՝</p>
+<ul>
+<li>ժամանակ՝ միջինում և վատագույնում <code>O(n²)</code>. լավագույնում (արդեն տեսակավորված + դրոշ)՝ <code>O(n)</code>;</li>
+<li>հիշողություն՝ <code>O(1)</code>, աշխատում է տեղում;</li>
+<li>կայուն է՝ փոխում ենք միայն հարևանները <em>խիստ</em> «մեծ է» դեպքում, հավասարները միմյանց վրայով չեն ցատկում։</li>
+</ul>
+<p><strong>Կարևոր է.</strong> պրոդակշնում Bubble Sort գրեթե չի օգտագործվում։ Դրա ուժը ուսուցման մեջ է՝ երևում են համեմատությունները, փոխանակումները և «մաքսիմումը գնում է վերջ» գաղափարը։ Իրական խնդիրների համար վերցրեք գրադարանային տեսակավորումը։</p>
+<hr />
+
+<h3>1.4. Selection Sort — ընտրությամբ տեսակավորում</h3>
+<p>Մյուս պարզ գաղափարը՝ <code>i</code> քայլում գտնում ենք <strong>նվազագույնը</strong> <code>i</code>-ից մինչև վերջ ինդեքսներով տարրերի մեջ և մեկ փոխանակումով դնում <code>i</code> դիրքում։ Հետո մեծացնում ենք <code>i</code>-ն և կրկնում։</p>
+<p>Նույն <code>[5, 1, 4, 2]</code> զանգվածը՝</p>
+<ol>
+<li>ամբողջ զանգվածում նվազագույնը → <code>1</code> (ինդեքս 1), փոխում ենք <code>a[0]</code>-ի հետ → <code>[1, 5, 4, 2]</code>;</li>
+<li>պոչում <code>[5, 4, 2]</code> նվազագույնը → <code>2</code>, դնում ենք երկրորդ տեղում → <code>[1, 2, 4, 5]</code>;</li>
+<li><code>[4, 5]</code> պոչն արդեն գրեթե պատրաստ է՝ ավարտում ենք մնացած համեմատությունները։</li>
+</ol>
+<pre><code class="language-java">public static void selectionSort(int[] a) {
+    int n = a.length;
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (a[j] &lt; a[minIdx]) {
+                minIdx = j;
+            }
+        }
+        int tmp = a[i];
+        a[i] = a[minIdx];
+        a[minIdx] = tmp;
+    }
+}
+</code></pre>
+<p>Հատկություններ՝</p>
+<ul>
+<li>ժամանակ՝ միշտ մոտավորապես <code>O(n²)</code> համեմատություն՝ մուտքի կարգը գրեթե չի օգնում;</li>
+<li>հիշողություն՝ <code>O(1)</code>;</li>
+<li>փոխանակումները քիչ են՝ մոտ <code>O(n)</code>, սա պլյուս է, եթե փոխանակումը թանկ է;</li>
+<li>սովորաբար <strong>անկայուն</strong> է՝ հեռավոր փոխանակումը կարող է տեղափոխել հավասար տարրերը։</li>
+</ul>
+<p>Պրակտիկայում Selection Sort-ը հազվադեպ է ավելի ձեռնտու, քան Insertion Sort-ը, և գրեթե երբեք պետք չէ <code>Arrays.sort</code>-ի փոխարեն։ Այն սովորում են, որպեսզի տեսնեն հակադրությունը՝ «քիչ փոխանակումներ, բայց շատ համեմատություններ»։</p>
+<hr />
+
+<h3>1.5. Insertion Sort — տեղադրմամբ տեսակավորում</h3>
+<p>Այս ալգորիթմը հարմար է պատկերացնել որպես ձեռքի քարտերի տեսակավորում։ Զանգվածի ձախ մասն արդեն կարգավորված է։ Վերցնում ենք հաջորդ տարրը (<code>key</code>) և <strong>տեղադրում</strong> ենք ձախում ճիշտ տեղում՝ մեծերին տեղաշարժելով աջ։</p>
+<p><code>[5, 1, 4, 2]</code>-ի վերլուծություն՝</p>
+<ol>
+<li>վերցնում ենք <code>1</code>՝ <code>5</code>-ը մեծ է → տեղաշարժում ենք <code>5</code> → <code>[1, 5, 4, 2]</code>;</li>
+<li>վերցնում ենք <code>4</code>՝ տեղաշարժում ենք <code>5</code> → <code>[1, 4, 5, 2]</code>;</li>
+<li>վերցնում ենք <code>2</code>՝ տեղաշարժում ենք <code>5</code>, ապա <code>4</code> → <code>[1, 2, 4, 5]</code>։</li>
+</ol>
+<pre><code class="language-java">public static void insertionSort(int[] a) {
+    for (int i = 1; i &lt; a.length; i++) {
+        int key = a[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; a[j] &gt; key) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}
+</code></pre>
+<p>Ուշադրություն դարձրեք <code>a[j] &gt; key</code> պայմանին, ոչ թե <code>&gt;=</code>-ին։ Դրա շնորհիվ հավասար տարրերը չեն ցատկում արդեն ձախում կանգնածների վրայով՝ ալգորիթմը <strong>կայուն</strong> է։</p>
+<p>Հատկություններ՝</p>
+<ul>
+<li>միջին և վատագույն ժամանակ՝ <code>O(n²)</code>;</li>
+<li>գրեթե տեսակավորված տվյալների վրա՝ մոտ <code>O(n)</code>՝ քիչ տեղաշարժեր (ադապտիվություն);</li>
+<li>հիշողություն՝ <code>O(1)</code>;</li>
+<li>կայուն է։</li>
+</ul>
+<p><strong>Կարևոր է.</strong> Insertion Sort-ը ապրում է ոչ միայն դասագրքերում։ TimSort-ի ներսում (օբյեկտների տեսակավորում JDK-ում) կարճ հատվածները հաճախ վերջացնում են հենց տեղադրումներով՝ փոքր <code>n</code>-ի վրա պարզ ալգորիթմների հաստատունները հաղթում են «ծանր» <code>O(n log n)</code> սխեմաներին։</p>
+<hr />
+
+<h3>1.6. Merge Sort — միաձուլմամբ տեսակավորում</h3>
+<p>Մինչ այժմ կարգը բարելավում էինք տեղական փոխանակումներով և տեղաշարժերով։ Merge Sort-ը աշխատում է այլ կերպ՝ <strong>բաժանիր և տիրիր</strong> ռազմավարությամբ՝</p>
+<ol>
+<li><strong>Divide</strong> — զանգվածը կտրել կիսով;</li>
+<li><strong>Conquer</strong> — ռեկուրսիվ տեսակավորել ձախ և աջ կեսերը;</li>
+<li><strong>Combine</strong> — <em>միաձուլել</em> երկու արդեն տեսակավորված կեսերը մեկի մեջ։</li>
+</ol>
+<p>Ալգորիթմի սիրտը <code>merge</code> պրոցեդուրան է։ Թող լինեն երկու տեսակավորված կտոր՝ <code>[1, 5]</code> և <code>[2, 4]</code>։ Նայում ենք ընթացիկ «գլուխներին» և ամեն անգամ վերցնում փոքր տարրը՝</p>
+<ul>
+<li><code>1 &lt; 2</code> → վերցնում ենք 1;</li>
+<li>մնացել են <code>[5]</code> և <code>[2, 4]</code>, <code>2 &lt; 5</code> → վերցնում ենք 2;</li>
+<li><code>4 &lt; 5</code> → վերցնում ենք 4;</li>
+<li>մնացել է 5 → արդյունք <code>[1, 2, 4, 5]</code>։</li>
+</ul>
+<p>Երկու տեսակավորված զանգվածների միաձուլումը, որոնց երկարությունների գումարը <code>n</code> է, արվում է մեկ անցումով՝ <code>O(n)</code>։</p>
+<pre><code class="language-java">public static void mergeSort(int[] a) {
+    if (a.length &lt; 2) {
+        return;
+    }
+    int mid = a.length / 2;
+    int[] left = Arrays.copyOfRange(a, 0, mid);
+    int[] right = Arrays.copyOfRange(a, mid, a.length);
+    mergeSort(left);
+    mergeSort(right);
+    merge(a, left, right);
+}
+
+private static void merge(int[] a, int[] left, int[] right) {
+    int i = 0, j = 0, k = 0;
+    while (i &lt; left.length &amp;&amp; j &lt; right.length) {
+        if (left[i] &lt;= right[j]) {
+            a[k++] = left[i++];
+        } else {
+            a[k++] = right[j++];
+        }
+    }
+    while (i &lt; left.length) {
+        a[k++] = left[i++];
+    }
+    while (j &lt; right.length) {
+        a[k++] = right[j++];
+    }
+}
+</code></pre>
+<p><code>&lt;=</code> պայմանը (ոչ թե <code>&lt;</code>) հավասարության դեպքում նախ վերցնում է ձախ կեսից՝ այդպես պահպանվում է կայունությունը։</p>
+<p>Ինչու՞ է ժամանակը <code>O(n log n)</code>։ Պատկերացրեք 8 տարրի ռեկուրսիայի ծառը՝ յուրաքանչյուր «մակարդակում» ընդհանուր աշխատանքը մոտ <code>O(n)</code> է (այդ մակարդակի բոլոր merge-երը), իսկ մակարդակները մոտավորապես <code>log₂ n</code> են։ Ընդամենը՝ <code>O(n log n)</code>՝ և՛ լավագույն, և՛ վատագույն դեպքում։ Սա կանխատեսելի է։</p>
+<p>Մինուսը՝ սովորաբար պետք է մոտ <code>O(n)</code> լրացուցիչ հիշողություն օժանդակ զանգվածների համար (գումարած ռեկուրսիայի ստեկ՝ <code>O(log n)</code>)։</p>
+<p>Merge Sort-ը սիրում են այնտեղ, որտեղ կարևոր են ժամանակի երաշխիքը և կայունությունը՝ մեծ տվյալներ, արտաքին տեսակավորում (երբ զանգվածը չի տեղավորվում օպերատիվ հիշողությունում և կտորները կարդում են սկավառակից), օբյեկտների կայուն տեսակավորում։</p>
+<hr />
+
+<h3>1.7. Quick Sort — արագ տեսակավորում</h3>
+<p>Quick Sort-ը նույնպես խնդիրը բաժանում է մասերի, բայց «միավորումը» գրեթե անվճար է։ Ալգորիթմը՝</p>
+<ol>
+<li>ընտրել հենակետային տարր՝ <strong>pivot</strong>;</li>
+<li>տարրերը վերադասավորել այնպես, որ ձախում լինեն փոքրերը, աջում՝ մեծերը (<strong>partition</strong>);</li>
+<li>ռեկուրսիվ տեսակավորել ձախ և աջ մասերը։</li>
+</ol>
+<p>Partition-ից հետո ինքը pivot-ն արդեն կանգնած է իր <em>վերջնական</em> դիրքում։ Սա կարևոր տարբերություն է Merge Sort-ից. այնտեղ կարգը հայտնվում է միաձուլման ժամանակ, այստեղ՝ բաժանման ժամանակ։</p>
+<p>Ստորև դասական Lomuto սխեման է՝ pivot-ը վերցնում ենք ընթացիկ միջակայքի աջ եզրային տարրը։</p>
+<pre><code class="language-java">public static void quickSort(int[] a, int low, int high) {
+    if (low &gt;= high) {
+        return;
+    }
+    int p = partition(a, low, high);
+    quickSort(a, low, p - 1);
+    quickSort(a, p + 1, high);
+}
+
+private static int partition(int[] a, int low, int high) {
+    int pivot = a[high];
+    int i = low;
+    for (int j = low; j &lt; high; j++) {
+        if (a[j] &lt; pivot) {
+            int tmp = a[i];
+            a[i] = a[j];
+            a[j] = tmp;
+            i++;
+        }
+    }
+    int tmp = a[i];
+    a[i] = a[high];
+    a[high] = tmp;
+    return i;
+}
+</code></pre>
+<p>Պրակտիկայում Quick Sort-ը հաճախ շատ արագ է՝ լավ օգտագործում է պրոցեսորի քեշը, քիչ է պատճենում տվյալները։ Միջին ժամանակը՝ <code>O(n log n)</code>։</p>
+<p>Բայց կա թակարդ։ Եթե pivot-ը ամեն անգամ նվազագույնն է կամ առավելագույնը (տիպիկ օրինակ՝ արդեն տեսակավորված զանգված և pivot = եզրային տարր), բաժանումը դառնում է «1 և n−1»։ Այդ ժամանակ ժամանակը դեգրադացվում է մինչև <code>O(n²)</code>, իսկ ռեկուրսիայի խորությունը՝ մինչև <code>O(n)</code>՝ ստեկի լցվածության ռիսկ։</p>
+<p><strong>Կարևոր է.</strong> այս վատագույն դեպքը բացատրել կարողանալը պարտադիր նվազագույն է։ Լուրջ իրականացումներում պաշտպանություններ՝ պատահական pivot, median-of-three, dual-pivot, ռեկուրսիայի խորության սահմանափակում այլ ալգորիթմի անցումով (introsort)։</p>
+<p>Դասական in-place Quick Sort-ը սովորաբար <strong>անկայուն</strong> է։ Տվյալների հիշողությունը՝ in-place, գումարած ռեկուրսիայի ստեկ՝ միջինում <code>O(log n)</code>։</p>
+<hr />
+
+<h3>1.8. Ամփոփ աղյուսակ և գործնական կանոն</h3>
+<table>
+<thead>
+<tr><th>Ալգորիթմ</th><th>Միջին</th><th>Վատագույն</th><th>Հիշողություն</th><th>Կայուն</th></tr>
+</thead>
+<tbody>
+<tr><td>Bubble Sort</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>այո</td></tr>
+<tr><td>Selection Sort</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>սովորաբար ոչ</td></tr>
+<tr><td>Insertion Sort</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>այո</td></tr>
+<tr><td>Merge Sort</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n)</code></td><td>այո</td></tr>
+<tr><td>Quick Sort</td><td><code>O(n log n)</code></td><td><code>O(n²)</code></td><td><code>O(log n)</code></td><td>սովորաբար ոչ</td></tr>
+</tbody>
+</table>
+<p>Գործնական կանոն ինժեների համար՝</p>
+<ul>
+<li>ուսումնասիրության համար՝ հասկանալ և կարողանալ գրել բոլոր հինգ հիմնական տարբերակները;</li>
+<li>աշխատանքի համար՝ գրեթե միշտ <code>Arrays.sort</code> / <code>List.sort</code>;</li>
+<li>եթե պետք են երաշխիքներ և կայունություն «ձեռքով»՝ մտածեք merge-անման սխեմաների ուղղությամբ;</li>
+<li>եթե կարևոր է արագությունը տիպիկ տվյալների վրա և կարելի է ռիսկել վատագույն դեպքով՝ quick ընտանիքը (բայց ավելի լավ է վստահել JDK-ին)։</li>
+</ul>
+<hr />
+
+<h3>1.9. Ինչպես տեսակավորել Java-ում պրակտիկայում</h3>
+<p>Ամենօրյա կոդում դուք գրեթե երբեք merge ձեռքով չեք գրում։ Կանչում եք API՝</p>
+<pre><code class="language-java">int[] nums = {5, 1, 4, 2};
+Arrays.sort(nums); // [1, 2, 4, 5]
+
+List&lt;String&gt; names = new ArrayList&lt;&gt;(List.of("Bob", "Anna", "Carl"));
+names.sort(String::compareToIgnoreCase);
+
+// սեփական կարգ՝ նախ կարճ տողերը
+names.sort(Comparator.comparingInt(String::length));
+</code></pre>
+<p>Ինչ է կարևոր իմանալ JDK-ի մասին՝</p>
+<ul>
+<li><strong>պրիմիտիվների</strong> համար (<code>int[]</code>, <code>long[]</code>…) օգտագործվում է բարձր օպտիմիզացված ալգորիթմ (ժամանակակից JDK-ում՝ Dual-Pivot QuickSort տարբերակներ);</li>
+<li><strong>օբյեկտների</strong> համար՝ սովորաբար <strong>TimSort</strong>՝ միաձուլման և տեղադրումների հիբրիդ, <strong>կայուն</strong>, լավ է վարվում մասամբ կարգավորված տվյալների հետ;</li>
+<li>դրա համար օբյեկտների ցուցակների տեսակավորումը պահպանում է հավասար տարրերի կարգը, իսկ նաիվ ուսումնական Quick Sort-ը՝ ոչ։</li>
+</ul>
+<p>Եթե պետք են մի քանի բանալի, ավելի հուսալի է մեկ կոմպարատոր, ոչ թե առանձին տեսակավորումների շղթա՝</p>
+<pre><code class="language-java">people.sort(Comparator.comparing(Person::name)
+        .thenComparingInt(Person::age));
+</code></pre>
+<p>«Նախ ըստ տարիքի, հետո ըստ անվան» շղթան ճիշտ է աշխատում միայն եթե երկրորդ տեսակավորումը կայուն է։ Մեկ կոմպարատոր <code>thenComparing</code>-ով հանում է այդ թակարդը։</p>
+<hr />
+
+<h3>1.10. Խորացված մակարդակ՝ Middle / Senior</h3>
+<p><strong>1. Quick Sort-ի վատագույն դեպքը և պաշտպանությունը դրանից.</strong> Վատ pivot արդեն տեսակավորված մուտքի վրա տալիս է <code>O(n²)</code> և խոր ռեկուրսիա։ Պրոդակշն կոդում՝ pivot-ի պատահականացում, median-of-three, dual-pivot, introsort (երբ ռեկուրսիան չափազանց խոր է՝ անցում heap sort-ի)։</p>
+<p><strong>2. Ինչու է TimSort-ը հարմար իրական տվյալների համար.</strong> Կյանքում զանգվածները հաճախ արդեն պարունակում են կարգավորված «ընթացքներ» (runs)։ TimSort-ը գտնում է դրանք, միաձուլում է և կարճ կտորները վերջացնում տեղադրումներով։ Այստեղից՝ կայունություն, ադապտիվություն և <code>O(n log n)</code> երաշխիք։</p>
+<p><strong>3. Parallel sort.</strong></p>
+<pre><code class="language-java">Arrays.parallelSort(largeArray);
+</code></pre>
+<p>Մեծ զանգվածների և բազմամիջուկ CPU-ի վրա ձեռնտու է։ Փոքր տվյալների վրա հոսքերի ծախսերը կարող են այն դանդաղեցնել սովորական <code>sort</code>-ից։</p>
+<p><strong>4. Երբ <code>sort</code>-ը պատասխան չէ.</strong></p>
+<ul>
+<li>պետք է միայն top-K —— հաճախ բավարար է կույտը (<code>PriorityQueue</code>)՝ առանց լրիվ տեսակավորման;</li>
+<li>տվյալները գալիս են հոսքով —— պահպանեք կարգը կառուցվածքով, ոչ թե ամեն անգամ նորից տեսակավորեք ամեն ինչ;</li>
+<li>տվյալները չեն տեղավորվում RAM-ում —— արտաքին տեսակավորում (external merge sort) սկավառակի վրա կտորներով։</li>
+</ul>
+<p><strong>5. Համեմատություններ vs վերագրումներ.</strong> Selection Sort-ը քիչ փոխանակումներ է անում, բայց շատ համեմատություններ։ Եթե կոմպարատորը թանկ է (բարդ օբյեկտներ, սկավառակի դիմում), կարևոր է հենց համեմատությունները նվազեցնել։ Պրոֆիլավորեք իրական տվյալների վրա, մի վիճեք միայն Big O-ով գրատախտակի մոտ։</p>
+<hr />
+
+<h3>1.11. Հիմնական տերմիններ</h3>
+<table>
+<thead>
+<tr><th>Տերմին</th><th>Իմաստը</th></tr>
+</thead>
+<tbody>
+<tr><td>In-place</td><td>Քիչ լրացուցիչ հիշողություն (կոնստանտ կամ լոգարիթմական)</td></tr>
+<tr><td>Stability</td><td>Հավասար տարրերի կարգի պահպանում</td></tr>
+<tr><td>Pivot</td><td>Հենակետային տարր Quick Sort-ում</td></tr>
+<tr><td>Partition</td><td>Զանգվածի բաժանում pivot-ի շուրջ</td></tr>
+<tr><td>Merge</td><td>Երկու տեսակավորված մասերի միաձուլում</td></tr>
+<tr><td>Divide and Conquer</td><td>«Բաժանիր → լուծիր → միավորիր»</td></tr>
+<tr><td>TimSort</td><td>Կայուն հիբրիդ JDK-ում օբյեկտների համար</td></tr>
+<tr><td>Big O</td><td>Գործողությունների քանակի աճի գնահատում <code>n</code>-ի աճի հետ</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>1.12. Կարճ ամփոփում</h3>
+<ul>
+<li>Տեսակավորումը կարգավորում է տվյալները և բացում է արագ որոնում, հարմար ցուցադրում և շատ այլ ալգորիթմներ։</li>
+<li>Ալգորիթմները համեմատեք ժամանակով, հիշողությամբ, կայունությամբ և ադապտիվությամբ՝ ոչ միայն «միջին Big O»-ով։</li>
+<li>Bubble, Selection և Insertion տալիս են <code>O(n²)</code>. Insertion-ը հատկապես օգտակար է փոքր և գրեթե տեսակավորված զանգվածների վրա։</li>
+<li>Merge Sort-ը տալիս է կայուն <code>O(n log n)</code>՝ <code>O(n)</code> լրացուցիչ հիշողությամբ։</li>
+<li>Quick Sort-ը միջինում <code>O(n log n)</code> է, բայց <code>O(n²)</code> վատագույն դեպքը պետք է հասկանալ և մեղմել։</li>
+<li>Java-ում աշխատանքի համար օգտագործեք <code>Arrays.sort</code> և <code>List.sort</code>. օբյեկտների համար կարևոր է TimSort-ի կայունությունը։</li>
+<li>Խորացված մակարդակում՝ dual-pivot / TimSort, բազմաբանալի կոմպարատորներ, <code>parallelSort</code>, top-K և արտաքին տեսակավորում։</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Հաջորդ թեմա՝</em> <strong>Searching Algorithms</strong> — գծային և բինար որոնում, կապը տեսակավորված տվյալների հետ և երբ որ մոտեցումն ընտրել։
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

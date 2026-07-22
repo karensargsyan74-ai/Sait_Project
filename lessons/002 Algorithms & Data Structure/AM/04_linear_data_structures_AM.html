@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Data Structures — Lesson 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63; --blue-700:#1450d1; --blue-500:#2f6fed;
+    --blue-100:#e8f0fe; --blue-50:#f4f8ff; --ink:#182233; --ink-soft:#4b5768;
+    --line:#e2e7f0; --code-bg:#0f1b33; --code-text:#dbe7ff;
+    --paper:#ffffff; --page-bg:#eef2f9;
+  }
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{background:var(--page-bg);font-family:'Inter',sans-serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .page{max-width:820px;margin:0 auto;padding:56px 24px 120px;}
+  .lesson-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:56px 64px;box-shadow:0 1px 2px rgba(20,40,90,.04),0 12px 40px -18px rgba(20,40,90,.18);}
+  h1{font-family:'Source Serif 4',serif;font-size:22px;font-weight:700;color:var(--blue-700);margin:0 0 14px;}
+  h2{font-family:'Source Serif 4',serif;font-size:34px;font-weight:700;line-height:1.25;color:var(--ink);margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+  h3{font-family:'Source Serif 4',serif;font-size:22px;font-weight:600;color:var(--ink);margin:48px 0 16px;display:flex;align-items:baseline;gap:10px;}
+  h3::before{content:"";width:4px;height:20px;background:var(--blue-500);border-radius:2px;display:inline-block;transform:translateY(3px);}
+  p{font-size:16.5px;color:var(--ink);margin:0 0 16px;} strong{color:var(--blue-900);font-weight:600;}
+  ul,ol{margin:0 0 20px;padding-left:22px;} li{font-size:16.5px;margin-bottom:8px;}
+  code{font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--blue-50);color:var(--blue-900);padding:2px 6px;border-radius:5px;border:1px solid var(--blue-100);}
+  pre{background:var(--code-bg);color:var(--code-text);padding:22px 24px;border-radius:12px;overflow-x:auto;margin:0 0 24px;box-shadow:0 8px 24px -12px rgba(15,27,51,.5);}
+  pre code{background:none;border:none;color:inherit;padding:0;font-size:13.5px;line-height:1.7;}
+  hr{border:none;border-top:1px solid var(--line);margin:44px 0;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:15px;border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  thead tr{background:var(--blue-700);} th{color:#fff;text-align:left;font-weight:600;font-size:13.5px;padding:12px 16px;}
+  td{padding:12px 16px;border-top:1px solid var(--line);} tbody tr:nth-child(even){background:var(--blue-50);}
+  .next-topic{margin-top:52px;padding:20px 24px;background:var(--blue-50);border:1px dashed var(--blue-500);border-radius:12px;font-size:15px;color:var(--blue-900);}
+  .next-topic em{font-style:normal;} .next-topic strong{color:var(--blue-700);}
+  @media (max-width:680px){.lesson-card{padding:32px 22px;} h2{font-size:26px;}}
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=AM" aria-label="Գլխավոր էջ">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Դաս</div>
+        <div style="font-size:13px;opacity:.9">Ուսուցողական կայք</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=AM">Դասեր և առաջադրանքներ</a>
+      <a class="menu-item soon" href="#" title="Շուտով">Թեստեր</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button active" data-lang="AM">AM</button>
+    </div>
+  </div>
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure</h1>
+      <h2>Գծային տվյալների կառուցվածքներ<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Linear Data Structures</span></h2>
+
+<h3>4.1. Ի՞նչ են գծային կառուցվածքները և ինչու՞ են պետք</h3>
+<p>Մինչ այժմ խոսում էինք զանգվածների վրա ալգորիթմների մասին՝ տեսակավորում, որոնում, «բաժանիր և տիրիր»։ Հիմա փոխում ենք անկյունը՝ <em>ինչպես են տվյալներն իրենք դասավորված հիշողության մեջ</em> և որ գործողություններն են էժան կամ թանկ։</p>
+<p><strong>Գծային տվյալների կառուցվածքը</strong> տարրերը պահում է հաջորդականությամբ։ Յուրաքանչյուր տարր (բացի ծայրերից) ունի նախորդ և հաջորդ։ Կարգը տրվում է «գծով», ոչ թե «ծնող — զավակ» հիերարխիայով, ինչպես ծառերում, և ոչ թե կապերի կամայական ցանցով, ինչպես գրաֆներում։</p>
+<p>Java-ում գրեթե ամեն օր հանդիպում եք՝</p>
+<ul>
+<li><strong>զանգված</strong> (<code>int[]</code>, <code>String[]</code>) — ֆիքսված contiguous բլոկ;</li>
+<li><strong>դինամիկ զանգված</strong> — <code>ArrayList</code>;</li>
+<li><strong>կապված ցուցակ</strong> — <code>LinkedList</code>;</li>
+<li><strong>ստեկ</strong> (LIFO), <strong>հերթ</strong> (FIFO), <strong>դեկ</strong> — մուտքի կարգապահություններ գծային պահման վրա։</li>
+</ul>
+<p>Կառուցվածքի ընտրությունը <strong>գործողությունների պայմանագրի</strong> ընտրություն է։ Պե՞տք է արագ մուտք ըստ ինդեքսի։ Հաճա՞խ ենք տեղադրում սկզբում։ Խիստ կա՞ «վերջինը մտավ — առաջինը դուրս եկավ» կարգ։ Պատասխաններից է կախված՝ կվերցնե՞ք զանգված, ցուցակ, թե հերթ։ Հետո կանցնենք յուրաքանչյուր կառուցվածքով՝ գաղափար → օրինակ → բարդություններ → տիպիկ թակարդներ։</p>
+<hr />
+
+<h3>4.2. Զանգված (Array)</h3>
+<p>Նույն տիպի տարրերը հիշողության մեջ ընկած են <strong>իրար կողքի</strong>։ Դրա համար ինդեքսով մուտքը պարզ տեղաշարժ է՝ սկզբի հասցե + ինդեքս × տարրի չափ։ Այստեղից էլ <code>get</code>/<code>set</code>-ը <code>O(1)</code> է։</p>
+<pre><code class="language-java">int[] a = new int[5];
+a[0] = 10;
+int x = a[0];     // O(1)
+int n = a.length; // դաշտ է, ոչ թե մեթոդ
+</code></pre>
+<p>Պատկերացրեք հինգ բջիջ իրար կողքի՝ <code>[_, _, _, _, _]</code>։ Արժեքը երրորդ բջիջ դնելը ակնթարթային է՝ գիտեք հասցեն։ Իսկ նոր տարր <em>առաջինի և երկրորդի միջև</em> տեղադրելն արդեն թանկ է՝ պետք է պոչը տեղաշարժել աջ։</p>
+<table>
+<thead>
+<tr><th>Գործողություն</th><th>Բարդություն</th><th>Մեկնաբանություն</th></tr>
+</thead>
+<tbody>
+<tr><td>get / set ըստ ինդեքսի</td><td><code>O(1)</code></td><td>տեղաշարժ հիշողության մեջ</td></tr>
+<tr><td>արժեքի որոնում</td><td><code>O(n)</code></td><td>առանց լրացուցիչ ինդեքսի</td></tr>
+<tr><td>տեղադրում / հեռացում մեջտեղում</td><td><code>O(n)</code></td><td>տարրերի տեղաշարժ</td></tr>
+<tr><td>վերջում (տեղ կա)</td><td><code>O(1)</code></td><td>եթե capacity-ն թույլ է տալիս</td></tr>
+</tbody>
+</table>
+<p><strong>Առավելություններ.</strong> cache-բարեկամություն (հարևանները մոտ են RAM-ում), կոմպակտություն, կանխատեսելի մուտք։<br>
+<strong>Թերություններ.</strong> «հում» զանգվածի չափը ֆիքսված է. մեջտեղը թանկ է տեղաշարժերի պատճառով։</p>
+<p><strong>Կարևոր է.</strong> զանգվածը հիմք է։ Java-ում գրեթե բոլոր «արագ» կառուցվածքները (<code>ArrayList</code>, <code>ArrayDeque</code>, հեշ-աղյուսակներ) ներսում հենվում են զանգվածների վրա։</p>
+<hr />
+
+<h3>4.3. Դինամիկ զանգված — <code>ArrayList</code></h3>
+<p><code>ArrayList</code>-ը զանգված է, որը կարող է աճել։ Ներսում պահում է սովորական զանգված և <code>size</code> դաշտ (քանի տարր է իրականում զբաղված)։ Երբ տեղը չի բավարարում, JVM-ը հատկացնում է ավելի մեծ զանգված (JDK-ում աճի գործակիցը սովորաբար մոտ 1.5 է) և պատճենում տարրերը։ Մեկ այդպիսի գործողությունը արժե <code>O(n)</code>, բայց հազվադեպ է լինում — դրա համար վերջում <code>add</code>-ը համարվում է <strong>ամորտիզացված</strong> <code>O(1)</code>։</p>
+<p>Անալոգիա. ունեք դարակ 8 գրքի համար։ Երբ դնում եք իններորդը, գնում եք դարակ 12-ի համար, տեղափոխում եք գրքերը և շարունակում։ Տեղափոխումը տհաճ է, բայց հազվադեպ։</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;();
+list.add("A");                 // amortized O(1)
+list.add(0, "Z");              // O(n) — տեղաշարժ
+list.get(0);                   // O(1)
+list.remove(list.size() - 1);  // O(1) վերջից
+list.remove(0);                // O(n)
+</code></pre>
+<p>Հատկություններ՝</p>
+<ul>
+<li><code>get</code>/<code>set</code> — <code>O(1)</code>;</li>
+<li><code>add</code> վերջում — ամորտիզացված <code>O(1)</code>;</li>
+<li><code>add</code>/<code>remove</code> մեջտեղում — <code>O(n)</code>;</li>
+<li><code>contains</code> / <code>indexOf</code> — <code>O(n)</code>։</li>
+</ul>
+<p><strong>Գործնական կանոն.</strong> շատ պատահական մուտք և աճ վերջում — վերցրեք <code>ArrayList</code>։ Եթե հաճախ տեղադրում եք սկզբում «տեսությամբ», նախ մտածեք. պրոցեսորի cache-ի պատճառով <code>ArrayList</code>-ը հաճախ ավելի արագ է կապված ցուցակից նույնիսկ այնտեղ, որտեղ Big O-ն «սիրում է» ցուցակը։</p>
+<p><strong>Կարևոր է.</strong> ամորտիզացիան գործողությունների շարքի միջին արժեքն է, ոչ թե յուրաքանչյուր առանձին գործողության երաշխիք։ Հազվագյուտ resize-ը թանկ է, բայց «տարածվում է» բազմաթիվ էժան <code>add</code>-երի վրա։</p>
+<hr />
+
+<h3>4.4. Կապված ցուցակ — <code>LinkedList</code></h3>
+<p>Կապված ցուցակում տարրերը <strong>հանգույցներ</strong> են՝ արժեք գումարած հղումներ դեպի հարևաններ։ Java-ում <code>LinkedList</code>-ը <strong>երկկապ</strong> ցուցակ է (հղումներ և առաջ, և հետ)։ Տեղադրումը կամ հեռացումը ծայրերում էժան է՝ բավական է մի քանի հղում ուղղել, առանց ամբողջ զանգվածը տեղաշարժելու։</p>
+<p>Բայց ինդեքսով մուտքը թանկ է. 100-րդ տարրին հասնելու համար պետք է անցնել 100 հղում։ Չկա «հասցեի բանաձև», ինչպես զանգվածում։</p>
+<pre><code class="language-java">LinkedList&lt;Integer&gt; ll = new LinkedList&lt;&gt;();
+ll.addFirst(1);    // O(1)
+ll.addLast(2);     // O(1)
+ll.removeFirst();  // O(1)
+int v = ll.get(5); // O(n) — պետք է հասնել հանգույցին
+</code></pre>
+<table>
+<thead>
+<tr><th>Գործողություն</th><th>LinkedList</th><th>ArrayList</th></tr>
+</thead>
+<tbody>
+<tr><td>մուտք ըստ ինդեքսի</td><td><code>O(n)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>տեղադրում սկզբում</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>տեղադրում վերջում</td><td><code>O(1)</code></td><td>ամորտ. <code>O(1)</code></td></tr>
+<tr><td>տեղադրում «մեջտեղում», եթե արդեն կա իտերատոր/հանգույց</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>հիշողություն մեկ տարրի համար</td><td>ավելի բարձր (հղումներ + հանգույցների օբյեկտներ)</td><td>ավելի ցածր</td></tr>
+</tbody>
+</table>
+<p><strong>Թակարդ.</strong> <code>list.add(i, x)</code> կանչը <code>LinkedList</code>-ում միևնույն է <code>O(n)</code> է, որովհետև նախ պետք է <em>գտնել</em> i-րդ հանգույցը։ Շահումը հայտնվում է, երբ հանգույցն արդեն հայտնի է (իտերատորով)։ Գործնականում cache-ի և բազմաթիվ փոքր օբյեկտների պատճառով <code>ArrayList</code>-ը հաճախ ավելի արագ է <code>LinkedList</code>-ից նույնիսկ այն սցենարներում, որտեղ տեսությունը «ցուցակի կողմն է»։</p>
+<hr />
+
+<h3>4.5. Ստեկ (Stack) — LIFO</h3>
+<p><strong>Ստեկը</strong> <strong>Last In, First Out</strong> մուտքի կարգապահություն է. վերջին ավելացված տարրը հանվում է առաջինը։ Անալոգիա՝ ափսեների կույտ. վերևից եք դնում, վերևից էլ եք վերցնում։</p>
+<p>Հիմնական գործողություններ՝</p>
+<ul>
+<li><code>push</code> — դնել վերև;</li>
+<li><code>pop</code> — հանել վերինը;</li>
+<li><code>peek</code> / <code>top</code> — նայել վերինին առանց հեռացնելու։</li>
+</ul>
+<p>Բոլորը պետք է աշխատեն <code>O(1)</code>-ով։</p>
+<p>Օրինակ. դնում ենք <code>10</code>, հետո <code>20</code>։ <code>pop()</code>-ը կվերադարձնի <code>20</code> —— հենց վերջին մտածը։</p>
+<pre><code class="language-java">Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+stack.push(10);
+stack.push(20);
+int top = stack.pop(); // 20
+</code></pre>
+<p>Որտեղ են կիրառում ստեկը՝</p>
+<ul>
+<li>գործողությունների չեղարկում (undo);</li>
+<li>փակագծերի ստուգում և արտահայտությունների վերլուծություն;</li>
+<li>DFS բացահայտ ստեկով;</li>
+<li>մեթոդների կանչերի ստեկ (call stack) runtime մակարդակում։</li>
+</ul>
+<p>Ժամանակակից Java-ում նախընտրեք <code>ArrayDeque</code>-ը որպես ստեկ, ոչ թե հնացած <code>Stack</code> դասը (այն սինխրոնիզացված է և ժառանգում է <code>Vector</code> —— ավելորդ գին և տարօրինակ API նոր կոդի համար)։</p>
+<hr />
+
+<h3>4.6. Հերթ (Queue) — FIFO</h3>
+<p><strong>Հերթը</strong> <strong>First In, First Out</strong> կարգապահություն է. ով ավելի վաղ է մտել, նրան ավելի վաղ են սպասարկում։ Ինչպես դրամարկղի հերթը. մտնում եք հետևից, դուրս եք գալիս առջևից։</p>
+<p>Տիպիկ գործողություններ՝</p>
+<ul>
+<li><code>offer</code> / <code>add</code> — դնել պոչում;</li>
+<li><code>poll</code> / <code>remove</code> — վերցնել գլխից;</li>
+<li><code>peek</code> — նայել գլխին առանց հեռացնելու։</li>
+</ul>
+<pre><code class="language-java">Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+q.offer("A");
+q.offer("B");
+String first = q.poll(); // "A"
+</code></pre>
+<p>Հերթերը պետք են BFS-ի, առաջադրանքների «մուտքի կարգով» մշակման, արտադրողի և սպառողի միջև բուֆերների, պլանավորման համար։</p>
+<p><strong>Կարևոր է.</strong> Java-ում <code>Queue</code> ինտերֆեյսն ունի մեթոդների զույգեր՝ սխալների դեպքում տարբեր վարքով. օրինակ՝ <code>add</code>-ը կարող է բացառություն նետել, երբ տեղադրումը հնարավոր չէ, իսկ <code>offer</code>-ը՝ վերադարձնել <code>false</code>։ Սովորական <code>ArrayDeque</code>-ի համար սա հազվադեպ է երևում, բայց սահմանափակ հերթերում տարբերությունը կարևոր է։</p>
+<hr />
+
+<h3>4.7. Դեկ (Deque) — հերթ երկու ծայրերով</h3>
+<p><strong>Deque</strong>-ը (double-ended queue) թույլ է տալիս ավելացնել և հեռացնել <em>երկու</em> ծայրերից։ Դրա համար հարմար է մեկ կառուցվածքով իրականացնել և՛ ստեկ, և՛ հերթ։</p>
+<pre><code class="language-java">Deque&lt;Integer&gt; d = new ArrayDeque&lt;&gt;();
+d.addFirst(1);
+d.addLast(2);
+d.removeFirst();
+d.removeLast();
+</code></pre>
+<p>JDK-ում ստեկ/հերթ/դեկի հիմնական աշխատանքային ընտրությունը միաթել կոդում <code>ArrayDeque</code>-ն է՝ արագ, առանց ավելորդ սինխրոնիզացիայի, ներսում զանգվածով։</p>
+<p><code>LinkedList</code>-ը նույնպես իրականացնում է <code>Deque</code>, բայց հանգույցների և cache-ի պատճառով սովորաբար զիջում է <code>ArrayDeque</code>-ին տիպիկ խնդիրներում։</p>
+<hr />
+
+<h3>4.8. Ընտրության ամփոփ աղյուսակ</h3>
+<table>
+<thead>
+<tr><th>Պետք է</th><th>Ինչ վերցնել</th></tr>
+</thead>
+<tbody>
+<tr><td>Արագ ինդեքս, աճ վերջում</td><td><code>ArrayList</code></td></tr>
+<tr><td>Ստեկ / հերթ / դեկ միաթել կոդում</td><td><code>ArrayDeque</code></td></tr>
+<tr><td>Հաճախակի տեղադրումներ մեջտեղում <em>արդեն հայտնի հանգույցով</em></td><td>երբեմն <code>LinkedList</code> (գործնականում ստուգեք պրոֆիլով)</td></tr>
+<tr><td>Ֆիքսված չափ, պրիմիտիվներ առանց boxing-ի</td><td>հում զանգված</td></tr>
+<tr><td>LIFO</td><td>ստեկ <code>ArrayDeque</code>-ի վրա</td></tr>
+<tr><td>FIFO</td><td>հերթ <code>ArrayDeque</code>-ի վրա</td></tr>
+</tbody>
+</table>
+<p>Ինժեների գործնական կանոն. սկսեք <code>ArrayList</code>-ից և <code>ArrayDeque</code>-ից։ Անցեք <code>LinkedList</code>-ի միայն երբ ունեք չափում, որ հենց հանգույցներն ու իտերատորով տեղադրումներն են տալիս շահում —— ոչ թե այն պատճառով, որ «դասագրքում գրված է O(1)»։</p>
+<hr />
+
+<h3>4.9. Խորացված մակարդակ. Middle / Senior</h3>
+<p><strong>1. Ամորտիզացիա.</strong> <code>ArrayList</code>-ի աճը թվում է «թաքնված O(n)»։ <code>n</code> ավելացումների շարքում պատճենման ընդհանուր արժեքը մնում է գծային, ուստի միջինը մեկ գործողության վրա՝ <code>O(1)</code>։ Սա չի չեղարկում հազվագյուտ «թանկ» կադրերը latency-sensitive համակարգերում։</p>
+<p><strong>2. Cache vs տեսություն.</strong> Contiguous զանգվածը բարեկամ է CPU cache-ի հետ։ Կապված ցուցակը թռչկոտում է heap-ում —— ավելի շատ cache miss։ Դրա համար <code>ArrayList</code>-ը հաճախ հաղթում է <code>LinkedList</code>-ին նույնիսկ սկզբում տեղադրումներում՝ իրական միջին չափի տվյալների վրա։</p>
+<p><strong>3. Fail-fast իտերատորներ.</strong> <code>ArrayList</code>/<code>LinkedList</code>-ի իտերատորները սովորաբար fail-fast են. եթե հավաքածուն փոխվել է անցման ժամանակ «ոչ իտերատորով», կստանաք <code>ConcurrentModificationException</code>։ Սա տրամաբանական սխալներից պաշտպանություն է, ոչ թե հոսքային անվտանգություն։</p>
+<p><strong>4. Legacy <code>Stack</code> և <code>Vector</code>.</strong> Մի օգտագործեք <code>Stack</code>-ը նոր կոդում։ Մի վերցրեք <code>Vector</code>-ը «պարզապես այնպես». մեթոդների սինխրոնիզացիան ժամանակակից concurrency մոդել չէ։</p>
+<p><strong>5. Հիշողություն և GC.</strong> Կապված ցուցակը պահում է շատ փոքր հանգույց-օբյեկտներ → ճնշում աղբահավաքիչի վրա։ Զանգվածը/<code>ArrayList</code>-ը ավելի կոմպակտ է։ Բարձր բեռնվածությամբ սերվիսներում սա հաճախ ավելի կարևոր է, քան տեղադրման «գեղեցիկ» տեսությունը։</p>
+<p><strong>6. Boxing.</strong> <code>ArrayList&lt;Integer&gt;</code>-ը պահում է օբյեկտներ, ոչ թե պրիմիտիվներ։ Մեծ թվային զանգվածների համար հում <code>int[]</code>-ը խնայում է հիշողություն և նվազեցնում GC-ի բեռը։</p>
+<hr />
+
+<h3>4.10. Հիմնական տերմիններ</h3>
+<table>
+<thead>
+<tr><th>Տերմին</th><th>Նշանակություն</th></tr>
+</thead>
+<tbody>
+<tr><td>Contiguous</td><td>Տարրերը իրար կողքի հիշողության մեջ (զանգված)</td></tr>
+<tr><td>Amortized O(1)</td><td>Գործողությունների շարքի միջին արժեք</td></tr>
+<tr><td>LIFO / FIFO</td><td>Ստեկի / հերթի կարգապահություններ</td></tr>
+<tr><td>Node</td><td>Կապված ցուցակի հանգույց՝ հղումներով</td></tr>
+<tr><td>Deque</td><td>Երկկողմանի հերթ</td></tr>
+<tr><td>Fail-fast</td><td>Իտերատորը ընկնում է անցման ժամանակ «անօրինական» փոփոխության դեպքում</td></tr>
+<tr><td>Capacity / size</td><td>Ներքին զանգվածի տարողություն / իրական տարրերի թիվ</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>4.11. Կարճ ամփոփում</h3>
+<ul>
+<li>Գծային կառուցվածքները տարրերը պահում են հաջորդականությամբ. ընտրությունը գործողությունների պայմանագիր է, ոչ թե «որ կառուցվածքն է ավելի գեղեցիկ»։</li>
+<li>Զանգվածը տալիս է <code>O(1)</code> ըստ ինդեքսի, բայց թանկ մեջտեղ և ֆիքսված չափ «հում» տարբերակի համար։</li>
+<li><code>ArrayList</code>-ը աճող զանգված է. ինդեքսը արագ է, վերջը ամորտիզացված էժան, մեջտեղը՝ թանկ։</li>
+<li><code>LinkedList</code>-ը էժան է ծայրերում հայտնի հանգույցով, բայց թանկ է ըստ ինդեքսի և հաճախ պարտվում է cache-ի ու GC-ի պատճառով։</li>
+<li>Ստեկ = LIFO, հերթ = FIFO. ժամանակակից Java-ում վերցրեք <code>ArrayDeque</code>։</li>
+<li>Senior մակարդակում կարևոր են ամորտիզացիան, cache-ը, fail-fast-ը, legacy API-ն և boxing/GC-ի արժեքը։</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Հաջորդ թեմա.</em> <strong>Non-Linear Data Structures</strong> — ծառեր, գրաֆներ և կառուցվածքներ, որտեղ կապերն արդեն «մեկ գծով» չեն։
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        window.location.href = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+      });
+    });
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>

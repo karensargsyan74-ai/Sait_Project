@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divide and Conquer Algorithms — Lesson 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{ font-size:16.5px; color:var(--ink); margin:0 0 16px; }
+  strong{color:var(--blue-900); font-weight:600;}
+  ul,ol{ margin:0 0 20px; padding-left:22px; }
+  li{ font-size:16.5px; margin-bottom:8px; }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none; border:none; color:inherit; padding:0;
+    font-size:13.5px; line-height:1.7;
+  }
+
+  hr{ border:none; border-top:1px solid var(--line); margin:44px 0; }
+
+  table{
+    width:100%; border-collapse:collapse; margin:8px 0 28px;
+    font-size:15px; border-radius:10px; overflow:hidden; border:1px solid var(--line);
+  }
+  thead tr{ background:var(--blue-700); }
+  th{
+    color:#fff; text-align:left; font-weight:600; font-size:13.5px;
+    letter-spacing:.02em; padding:12px 16px;
+  }
+  td{ padding:12px 16px; border-top:1px solid var(--line); }
+  tbody tr:nth-child(even){ background:var(--blue-50); }
+  td code, th code{ font-size:13px; }
+
+  .next-topic{
+    margin-top:52px; padding:20px 24px; background:var(--blue-50);
+    border:1px dashed var(--blue-500); border-radius:12px;
+    font-size:15px; color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Модуль 2: Algorithms &amp; Data Structure</h1>
+      <h2>Алгоритмы «разделяй и властвуй»<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Divide and Conquer Algorithms</span></h2>
+
+<h3>3.1. Что такое Divide and Conquer</h3>
+<p>В двух предыдущих уроках вы уже пользовались идеей, даже если она не называлась вслух. Merge Sort режет массив пополам, сортирует части и сливает их. Бинарный поиск отбрасывает половину диапазона. Оба подхода живут на одной стратегии — <strong>Divide and Conquer</strong> («разделяй и властвуй»).</p>
+<p>Стратегия состоит из трёх шагов:</p>
+<ol>
+<li><strong>Divide</strong> — разбить большую задачу на меньшие подзадачи <em>того же типа</em>;</li>
+<li><strong>Conquer</strong> — решить подзадачи (обычно рекурсивно тем же алгоритмом);</li>
+<li><strong>Combine</strong> — собрать ответы частей в ответ исходной задачи.</li>
+</ol>
+<p>Зачем это нужно? Часто — чтобы получить лучшую асимптотику, чем у «наивного» перебора: задача уменьшается на каждом шаге, а стоимость склейки остаётся приемлемой. Но важно заранее понимать: <strong>не каждый</strong> divide-and-conquer автоматически быстрее простого цикла. Скорость зависит от того, сколько подзадач вы создаёте и насколько дорог Combine.</p>
+<p><strong>Важно:</strong> D&amp;C — это не «магическая рекурсия». Это способ <em>структурировать</em> решение. Дальше мы разберём и ускоряющие примеры (возведение в степень, Merge Sort), и пример, где сложность остаётся <code>O(n)</code> (максимум в массиве) — чтобы вы видели разницу.</p>
+<hr />
+
+<h3>3.2. Шаблон мышления перед кодом</h3>
+<p>Когда видите задачу, полезно пройти чек-лист:</p>
+<ul>
+<li>Можно ли разбить вход на независимые (или почти независимые) части?</li>
+<li>Решается ли каждая часть <em>тем же</em> алгоритмом?</li>
+<li>Как из ответов частей получить полный ответ?</li>
+<li>Где базовый случай — когда дальше делить нельзя или не нужно?</li>
+</ul>
+<p>В псевдокоде шаблон выглядит так:</p>
+<pre><code>solve(problem):
+  if problem is small:
+      return direct_answer(problem)   // base case
+  parts = split(problem)              // divide
+  results = [solve(p) for p in parts] // conquer
+  return combine(results)             // combine
+</code></pre>
+<p>Если на любой из четырёх вопросов ответа нет — D&amp;C, скорее всего, не лучший инструмент. Иногда подзадачи сильно пересекаются (тогда ближе динамическое программирование). Иногда Combine настолько дорог, что «съедает» весь выигрыш от деления.</p>
+<hr />
+
+<h3>3.3. Merge Sort как классический D&amp;C</h3>
+<p>Напомним Merge Sort уже в терминах трёх шагов — это лучший «учебник внутри учебника» для D&amp;C:</p>
+<ul>
+<li><strong>Divide:</strong> <code>mid = n / 2</code>, левая и правая половины;</li>
+<li><strong>Conquer:</strong> рекурсивно <code>mergeSort(left)</code> и <code>mergeSort(right)</code>;</li>
+<li><strong>Combine:</strong> <code>merge</code> двух отсортированных массивов за <code>O(n)</code>.</li>
+</ul>
+<p>Представьте дерево рекурсии для 8 элементов. На верхнем уровне один merge на 8 элементов. Ниже — два merge на 4. Ещё ниже — четыре merge на 2. На <em>каждом уровне</em> суммарно делается работа порядка <code>O(n)</code>, а уровней примерно <code>log₂ n</code>. Отсюда:</p>
+<pre><code>T(n) = 2 · T(n/2) + O(n)   →   T(n) = O(n log n)
+</code></pre>
+<p>Именно Combine даёт <code>O(n)</code> на уровне, а глубина дерева — <code>O(log n)</code>. Если бы merge был бесплатным, сложность была бы другой. Поэтому всегда спрашивайте себя: «сколько стоит Combine?»</p>
+<p>Ещё одно важное свойство: Merge Sort всегда делит пополам, поэтому худший случай такой же, как средний — <code>O(n log n)</code>. Это предсказуемость, которой нет у «наивного» Quick Sort при плохом pivot.</p>
+<hr />
+
+<h3>3.4. Бинарный поиск тоже D&amp;C — но Combine почти пустой</h3>
+<p>Бинарный поиск тоже делит задачу, но у него другая «арифметика»:</p>
+<ul>
+<li><strong>Divide:</strong> смотрим середину диапазона;</li>
+<li><strong>Conquer:</strong> продолжаем только в <em>одной</em> половине;</li>
+<li><strong>Combine:</strong> почти ничего — ответ либо найден на mid, либо приходит из рекурсивного/итеративного продолжения.</li>
+</ul>
+<p>Рекуррентность:</p>
+<pre><code>T(n) = T(n/2) + O(1)   →   T(n) = O(log n)
+</code></pre>
+<p>Сравните с Merge Sort: там <strong>две</strong> подзадачи размера <code>n/2</code> и дорогой Combine. Здесь <strong>одна</strong> подзадача размера <code>n/2</code> и дешёвый шаг. Отсюда и разная сложность. Один и тот же шаблон D&amp;C — разные числа в формуле.</p>
+<hr />
+
+<h3>3.5. Пример: максимум в массиве через D&amp;C</h3>
+<p>Можно найти максимум обычным циклом за <code>O(n)</code>. Через divide and conquer получится та же сложность — зато хорошо виден шаблон.</p>
+<p>Идея: делим массив пополам, находим максимум слева и справа, затем берём больший из двух.</p>
+<pre><code class="language-java">public static int maxDC(int[] a, int low, int high) {
+    if (low == high) {
+        return a[low]; // base case: один элемент
+    }
+    int mid = low + (high - low) / 2;
+    int leftMax = maxDC(a, low, mid);       // conquer left
+    int rightMax = maxDC(a, mid + 1, high); // conquer right
+    return Math.max(leftMax, rightMax);     // combine
+}
+</code></pre>
+<p>Разбор на <code>[5, 1, 4, 2]</code>:</p>
+<ol>
+<li>делим на <code>[5, 1]</code> и <code>[4, 2]</code>;</li>
+<li>слева максимум 5, справа — 4;</li>
+<li>Combine: <code>max(5, 4) = 5</code>.</li>
+</ol>
+<p>Рекуррентность:</p>
+<pre><code>T(n) = 2 · T(n/2) + O(1)   →   T(n) = O(n)
+</code></pre>
+<p>Почему не <code>O(n log n)</code>? Потому что Combine стоит константу, а не <code>O(n)</code>. Мы всё равно «трогаем» каждый элемент хотя бы раз — быстрее линейного пройтись нельзя, если нужно учесть все значения.</p>
+<p><strong>Важно:</strong> этот пример специально показывает: рекурсия сама по себе не ускоряет задачу. Без понимания стоимости Divide/Conquer/Combine легко нарисовать «красивое дерево» и ошибиться в Big O.</p>
+<hr />
+
+<h3>3.6. Пример: возведение в степень за O(log n)</h3>
+<p>Наивное <code>x^n</code> делает примерно <code>n</code> умножений: <code>x * x * … * x</code>. Divide and conquer использует идею «сначала посчитай половину степени».</p>
+<p>Пример для <code>x^10</code>:</p>
+<ol>
+<li>считаем <code>x^5</code>;</li>
+<li>возводим результат в квадрат — получаем <code>x^10</code>.</li>
+</ol>
+<p>Для нечётной степени добавляется ещё одно умножение на <code>x</code>. Размер показателя каждый раз примерно делится пополам — отсюда <code>O(log n)</code> умножений.</p>
+<pre><code class="language-java">public static long pow(long x, int n) {
+    if (n == 0) {
+        return 1; // base case
+    }
+    long half = pow(x, n / 2); // conquer: одна подзадача
+    long result = half * half; // combine
+    if (n % 2 == 1) {
+        result *= x;
+    }
+    return result;
+}
+</code></pre>
+<p>Рекуррентность:</p>
+<pre><code>T(n) = T(n/2) + O(1)   →   T(n) = O(log n)
+</code></pre>
+<p>Здесь подзадача <strong>одна</strong>, поэтому дерево рекурсии — цепочка длины <code>O(log n)</code>, а не полное бинарное дерево как у Merge Sort. Это классический выигрыш D&amp;C: та же задача, но гораздо меньше умножений.</p>
+<p><strong>Важно:</strong> следите за переполнением <code>long</code> на больших степенях и за отрицательными показателями (для них нужна отдельная логика). В учебных примерах обычно берут <code>n ≥ 0</code>.</p>
+<hr />
+
+<h3>3.7. Master Theorem — обзорно, без перегруза</h3>
+<p>Многие D&amp;C-алгоритмы описываются рекуррентностью:</p>
+<pre><code>T(n) = a · T(n/b) + f(n)
+</code></pre>
+<p>где:</p>
+<ul>
+<li><code>a</code> — сколько подзадач;</li>
+<li><code>n/b</code> — размер каждой подзадачи;</li>
+<li><code>f(n)</code> — стоимость работы вне рекурсии (обычно Divide + Combine).</li>
+</ul>
+<p>На этом этапе курса достаточно уметь <strong>составить</strong> такую запись и сопоставить с известными примерами:</p>
+<table>
+<thead>
+<tr><th>Пример</th><th>Рекуррентность</th><th>Итог</th></tr>
+</thead>
+<tbody>
+<tr><td>Binary Search</td><td><code>T(n)=T(n/2)+O(1)</code></td><td><code>O(log n)</code></td></tr>
+<tr><td>pow</td><td><code>T(n)=T(n/2)+O(1)</code></td><td><code>O(log n)</code></td></tr>
+<tr><td>max через D&amp;C</td><td><code>T(n)=2T(n/2)+O(1)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>Merge Sort</td><td><code>T(n)=2T(n/2)+O(n)</code></td><td><code>O(n log n)</code></td></tr>
+</tbody>
+</table>
+<p>Полный Master Theorem со всеми случаями сравнения <code>f(n)</code> и <code>n^(log_b a)</code> — отдельная математическая тема. Сейчас важнее навык: увидеть в коде числа <code>a</code>, <code>b</code> и стоимость Combine, а не угадывать сложность «на глаз».</p>
+<hr />
+
+<h3>3.8. Когда D&amp;C уместен, а когда нет</h3>
+<table>
+<thead>
+<tr><th>Подходит</th><th>Скорее не лучший выбор</th></tr>
+</thead>
+<tbody>
+<tr><td>Задачу естественно делить пополам / на части</td><td>Подзадачи сильно пересекаются (лучше DP / мемоизация)</td></tr>
+<tr><td>Combine дешёвый или приемлемый</td><td>Combine слишком дорогой и «съедает» выигрыш</td></tr>
+<tr><td>Нужен параллелизм (подзадачи независимы)</td><td>Накладные расходы рекурсии больше пользы на малых n</td></tr>
+<tr><td>Есть ясный base case</td><td>Деление несбалансированное и плохо контролируется</td></tr>
+</tbody>
+</table>
+<p><strong>Связь с динамическим программированием.</strong> Если одни и те же подзадачи решаются многократно, «чистый» D&amp;C без кэша может стать экспоненциальным. Классический пример — наивный Fibonacci: дерево рекурсии раздувается, потому что <code>fib(n-2)</code> считается снова и снова. Тогда нужны memoization или bottom-up DP — соседняя парадигма, не «ещё один D&amp;C».</p>
+<hr />
+
+<h3>3.9. Углублённый уровень: Middle / Senior</h3>
+<p><strong>1. Баланс разбиения.</strong> Quick Sort тоже похож на D&amp;C, но качество зависит от pivot. Несбалансированное разбиение даёт <code>O(n²)</code>. Merge Sort всегда делит пополам — отсюда стабильный <code>O(n log n)</code>. Senior-уровень: уметь объяснить, почему «одинаковый шаблон» даёт разную гарантию.</p>
+<p><strong>2. Стоимость Combine и память.</strong> У Merge Sort Combine требует около <code>O(n)</code> дополнительной памяти. Иногда выбирают in-place алгоритмы ценой худших констант или усложнения кода. В продакшене важны не только Big O, но и cache locality и аллокации.</p>
+<p><strong>3. Параллельный D&amp;C.</strong> Независимые подзадачи хорошо ложатся на Fork/Join: левую и правую половину можно считать на разных ядрах, затем объединить. Но на маленьких <code>n</code> стоимость запуска задач часто больше выигрыша — поэтому в реальных реализациях есть порог (cutoff), ниже которого идут последовательно.</p>
+<p><strong>4. Глубина рекурсии в Java.</strong> Глубокая рекурсия рискует <code>StackOverflowError</code>. Иногда D&amp;C переписывают итеративно или ограничивают глубину. Для бинарного поиска итеративная форма обычно предпочтительнее.</p>
+<p><strong>5. Не путать «рекурсию» и «D&amp;C».</strong> Любой D&amp;C часто пишут рекурсивно, но не всякая рекурсия — divide and conquer. Рекурсивный обход дерева каталогов — это обход структуры, а не обязательно стратегия «раздели задачу на меньшие копии той же задачи и склей ответ».</p>
+<hr />
+
+<h3>3.10. Основные термины</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Divide</td><td>Разбиение задачи на подзадачи</td></tr>
+<tr><td>Conquer</td><td>Решение подзадач (часто рекурсивно)</td></tr>
+<tr><td>Combine</td><td>Сборка ответа из ответов частей</td></tr>
+<tr><td>Base case</td><td>Случай, когда рекурсия останавливается</td></tr>
+<tr><td>Recurrence</td><td>Формула вида <code>T(n) = …</code> для сложности</td></tr>
+<tr><td>Master Theorem</td><td>Инструмент оценки многих D&amp;C-рекуррентностей</td></tr>
+<tr><td>Balanced split</td><td>Разбиение на части сравнимого размера</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>3.11. Краткое резюме</h3>
+<ul>
+<li>Divide and Conquer — стратегия «разделить → решить → объединить», а не просто рекурсия ради рекурсии.</li>
+<li>Merge Sort — классика: две половины + Combine <code>O(n)</code> → <code>O(n log n)</code>.</li>
+<li>Binary Search и <code>pow</code> — одна подзадача размера <code>n/2</code> → обычно <code>O(log n)</code>.</li>
+<li>Максимум через D&amp;C показывает: две половины + дешёвый Combine всё равно дают <code>O(n)</code>.</li>
+<li>Учитесь составлять рекуррентность и смотреть на стоимость Combine — это главный навык темы.</li>
+<li>D&amp;C уместен при естественном делении и приемлемой склейке; при пересекающихся подзадачах чаще нужен DP.</li>
+<li>На Senior-уровне: баланс разбиения, память, параллелизм, глубина стека и отличие D&amp;C от «просто рекурсии».</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Linear Data Structures</strong> — массивы, списки, стек, очередь и когда какую структуру выбирать.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

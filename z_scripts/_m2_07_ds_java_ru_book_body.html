@@ -1,0 +1,182 @@
+      <h1>Модуль 2: Algorithms &amp; Data Structure</h1>
+      <h2>Структуры данных в Java<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Data structure in Java</span></h2>
+
+<h3>7.1. Зачем этот урок</h3>
+<p>Модуль 2 шёл от идей к реализациям: сортировка и поиск, «разделяй и властвуй», линейные и нелинейные структуры, хеш-таблицы. Этот урок — <strong>сборка</strong>: как всё это выглядит в JDK и как выбирать класс под задачу, не путая интерфейс с реализацией.</p>
+<p>В Java почти никогда не пишут «я храню данные в красно-чёрном дереве». Пишут: «мне нужен <code>Map</code> с порядком ключей» → берут <code>TreeMap</code>. Или: «нужен быстрый словарь» → <code>HashMap</code>. Урок учит говорить на языке <em>контрактов</em> (<code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Map</code>) и помнить, что стоит за каждым популярным классом.</p>
+<p><strong>Важно:</strong> хорошая привычка — объявлять переменную типом интерфейса, создавать — конкретной реализацией:</p>
+<pre><code class="language-java">List&lt;String&gt; names = new ArrayList&lt;&gt;();
+Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+</code></pre>
+<p>Так код зависит от контракта операций, а не от случайной реализации.</p>
+<hr />
+
+<h3>7.2. Карта Collections Framework</h3>
+<p>Пакет <code>java.util</code> строится вокруг нескольких корневых идей:</p>
+<ul>
+<li><strong><code>Collection&lt;E&gt;</code></strong> — группа элементов (списки, множества, очереди);</li>
+<li><strong><code>Map&lt;K,V&gt;</code></strong> — отдельно: пары ключ–значение (не наследник <code>Collection</code>);</li>
+<li><strong><code>Iterator</code> / <code>Iterable</code></strong> — обход;</li>
+<li>утилиты <strong><code>Collections</code></strong> и <strong><code>Arrays</code></strong> — сортировка, поиск, обёртки.</li>
+</ul>
+<table>
+<thead>
+<tr><th>Интерфейс</th><th>Смысл</th><th>Типичные реализации</th></tr>
+</thead>
+<tbody>
+<tr><td><code>List</code></td><td>Упорядоченная последовательность, доступ по индексу</td><td><code>ArrayList</code>, <code>LinkedList</code></td></tr>
+<tr><td><code>Set</code></td><td>Уникальные элементы</td><td><code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code></td></tr>
+<tr><td><code>Queue</code> / <code>Deque</code></td><td>Очередь / двусторонняя очередь (и стек)</td><td><code>ArrayDeque</code>, <code>LinkedList</code>, <code>PriorityQueue</code></td></tr>
+<tr><td><code>Map</code></td><td>Ключ → значение</td><td><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code></td></tr>
+</tbody>
+</table>
+<p>Запомните связь с прошлыми уроками: <code>ArrayList</code> — динамический массив; <code>LinkedList</code> — двусвязный список; <code>ArrayDeque</code> — стек/очередь на массиве; <code>PriorityQueue</code> — куча; <code>HashMap</code>/<code>HashSet</code> — хеш; <code>TreeMap</code>/<code>TreeSet</code> — красно-чёрное дерево.</p>
+<hr />
+
+<h3>7.3. List: когда нужен порядок и индекс</h3>
+<p><code>List</code> хранит элементы <strong>в порядке</strong> и позволяет обращаться по индексу. Дубликаты разрешены.</p>
+<pre><code class="language-java">List&lt;Integer&gt; nums = new ArrayList&lt;&gt;();
+nums.add(10);
+nums.add(0, 5);       // вставка в начало — O(n) для ArrayList
+int x = nums.get(1);  // O(1) для ArrayList
+</code></pre>
+<p>Выбор реализации (урок 4):</p>
+<ul>
+<li><strong><code>ArrayList</code></strong> — выбор по умолчанию: быстрый индекс, рост в конец амортизированно дешёвый;</li>
+<li><strong><code>LinkedList</code></strong> — редко нужен как «просто список»; имеет смысл при частых вставках/удалениях при уже известном узле/итераторе, но на практике часто проигрывает из‑за кэша.</li>
+</ul>
+<p>Полезные операции: <code>subList</code> (представление, не всегда независимая копия), <code>indexOf</code>, <code>sort</code> через <code>list.sort(comparator)</code>.</p>
+<p><strong>Важно:</strong> <code>Arrays.asList(...)</code> даёт список фиксированного размера поверх массива: <code>add</code>/<code>remove</code> бросят исключение. Для изменяемого списка копируйте в <code>new ArrayList&lt;&gt;(Arrays.asList(...))</code>.</p>
+<hr />
+
+<h3>7.4. Set и Map: уникальность и словарь</h3>
+<p><code>Set</code> — «есть ли элемент?» без дубликатов. <code>Map</code> — «какое значение у ключа?».</p>
+<pre><code class="language-java">Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+seen.add("a");
+Map&lt;String, Integer&gt; freq = new HashMap&lt;&gt;();
+freq.merge("java", 1, Integer::sum);
+</code></pre>
+<p>Три оси выбора (уроки 5–6):</p>
+<table>
+<thead>
+<tr><th>Нужно</th><th>Set</th><th>Map</th></tr>
+</thead>
+<tbody>
+<tr><td>Максимальная скорость exact lookup</td><td><code>HashSet</code></td><td><code>HashMap</code></td></tr>
+<tr><td>Порядок вставки при обходе</td><td><code>LinkedHashSet</code></td><td><code>LinkedHashMap</code></td></tr>
+<tr><td>Сортировка / диапазоны ключей</td><td><code>TreeSet</code></td><td><code>TreeMap</code></td></tr>
+</tbody>
+</table>
+<p>Помните контракт <code>equals</code>/<code>hashCode</code> для хеш-версий и сравнимость ключей (<code>Comparable</code> / <code>Comparator</code>) для tree-версий.</p>
+<hr />
+
+<h3>7.5. Queue, Deque, PriorityQueue</h3>
+<p>Для FIFO/LIFO в однопоточном коде берите <strong><code>ArrayDeque</code></strong> как реализацию <code>Deque</code>:</p>
+<pre><code class="language-java">Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();
+stack.push("a");
+stack.pop();
+
+Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+q.offer("a");
+q.poll();
+</code></pre>
+<p><code>PriorityQueue</code> — не «очередь по времени», а <strong>очередь по приоритету</strong> (куча). Голова — минимальный (по умолчанию) элемент, не первый вставленный.</p>
+<p>Legacy: класс <code>Stack</code> и <code>Vector</code> не используйте в новом коде. Интерфейс <code>Queue</code> имеет пары методов (<code>offer</code>/<code>add</code>, <code>poll</code>/<code>remove</code>) с разным поведением при ошибках — это важно для ограниченных очередей.</p>
+<hr />
+
+<h3>7.6. Дерево решений: что взять за 30 секунд</h3>
+<ol>
+<li>Нужны пары ключ–значение? → <code>Map</code>. Нужен порядок ключей? → <code>TreeMap</code>. Нужен порядок вставки? → <code>LinkedHashMap</code>. Иначе → <code>HashMap</code>.</li>
+<li>Нужна уникальность без значений? → <code>Set</code> (та же тройка Hash / LinkedHash / Tree).</li>
+<li>Нужна последовательность с индексом? → <code>ArrayList</code> (почти всегда).</li>
+<li>Нужен стек или очередь? → <code>ArrayDeque</code>.</li>
+<li>Нужен всегда минимальный/максимальный? → <code>PriorityQueue</code>.</li>
+<li>Много потоков пишут в одну map? → смотрите <code>ConcurrentHashMap</code>, не «синхронизированный HashMap на автомате».</li>
+</ol>
+<p>Это не догма, а стартовая точка. Если профиль показывает узкое место — меняете реализацию, сохраняя интерфейс.</p>
+<hr />
+
+<h3>7.7. Алгоритмы над коллекциями: мост к урокам 1–3</h3>
+<p>Структура данных — хранение. Алгоритм — действие. В JDK их часто комбинируют:</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("c", "a", "b"));
+list.sort(String::compareTo);           // TimSort, O(n log n)
+int i = Collections.binarySearch(list, "b"); // нужен отсортированный список
+
+int[] a = {3, 1, 2};
+Arrays.sort(a);
+int j = Arrays.binarySearch(a, 2);
+</code></pre>
+<p>Связи:</p>
+<ul>
+<li><code>sort</code> — идеи урока 1 (и устойчивость TimSort для объектов);</li>
+<li><code>binarySearch</code> — урок 2: работает только на отсортированных данных;</li>
+<li>рекурсивные идеи D&amp;C из урока 3 живут внутри многих библиотечных алгоритмов.</li>
+</ul>
+<p><strong>Важно:</strong> <code>Collections.binarySearch</code> на неотсортированном списке даёт бессмысленный результат — не «ошибку компиляции», а логический баг.</p>
+<hr />
+
+<h3>7.8. Обход, fail-fast и неизменяемые коллекции</h3>
+<p>Обход через for-each опирается на <code>Iterable</code> → <code>Iterator</code>. У модифицируемых коллекций итераторы обычно <strong>fail-fast</strong>: если структуру изменили во время обхода «мимо» итератора, получите <code>ConcurrentModificationException</code>.</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of("a", "b", "c"));
+Iterator&lt;String&gt; it = list.iterator();
+while (it.hasNext()) {
+    String s = it.next();
+    if (s.equals("b")) it.remove(); // безопасно
+}
+</code></pre>
+<p>С Java 9+ удобны фабрики неизменяемых коллекций: <code>List.of</code>, <code>Set.of</code>, <code>Map.of</code>. Они компактны и запрещают <code>null</code> (у <code>Map.of</code> — и ключи, и значения). Для копий есть <code>List.copyOf</code>.</p>
+<hr />
+
+<h3>7.9. Углублённый уровень: Middle / Senior</h3>
+<p><strong>1. Сложность — часть API.</strong> Документация JDK не всегда пишет Big O крупным шрифтом, но контракт подразумевает ожидания: <code>ArrayList.get</code> — <code>O(1)</code>, <code>LinkedList.get</code> — <code>O(n)</code>. Выбор класса = выбор сложности.</p>
+<p><strong>2. Интерфейс vs класс в API.</strong> В публичных методах предпочтительнее принимать <code>List</code>/<code>Map</code>, а не <code>ArrayList</code>/<code>HashMap</code> — гибче для тестов и смены реализации.</p>
+<p><strong>3. Concurrent-коллекции.</strong> <code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>, блокирующие очереди из <code>java.util.concurrent</code> — отдельные контракты (итераторы, <code>null</code>, атомарные операции). Модуль про многопоточность раскроет их глубже; здесь достаточно знать, что «просто synchronized» ≠ современная модель.</p>
+<p><strong>4. Stream API.</strong> Потоки удобны для преобразований, но не заменяют выбор структуры. Частая ошибка: многократно фильтровать огромный список вместо того, чтобы один раз положить данные в <code>HashSet</code>/<code>HashMap</code>.</p>
+<p><strong>5. Память.</strong> Автобоксинг (<code>List&lt;Integer&gt;</code>), объекты-узлы (<code>LinkedList</code>), нагрузка на GC — иногда важнее «красивой» теории. Измеряйте на реальных объёмах.</p>
+<p><strong>6. Сводка модуля 2 в одной фразе.</strong> Алгоритм отвечает на «как обработать»; структура — на «как хранить и какие операции дёшевы». Вместе они определяют, уложитесь ли вы в срок и в SLA.</p>
+<hr />
+
+<h3>7.10. Шпаргалка выбора</h3>
+<table>
+<thead>
+<tr><th>Задача</th><th>Класс</th><th>Откуда идея</th></tr>
+</thead>
+<tbody>
+<tr><td>Динамический список с индексом</td><td><code>ArrayList</code></td><td>Урок 4</td></tr>
+<tr><td>Стек / очередь</td><td><code>ArrayDeque</code></td><td>Урок 4</td></tr>
+<tr><td>Приоритет</td><td><code>PriorityQueue</code></td><td>Урок 5 (heap)</td></tr>
+<tr><td>Словарь / множество</td><td><code>HashMap</code> / <code>HashSet</code></td><td>Урок 6</td></tr>
+<tr><td>Упорядоченные ключи</td><td><code>TreeMap</code> / <code>TreeSet</code></td><td>Урок 5</td></tr>
+<tr><td>Сортировка массива/списка</td><td><code>Arrays.sort</code> / <code>list.sort</code></td><td>Урок 1</td></tr>
+<tr><td>Поиск в отсортированном</td><td><code>binarySearch</code></td><td>Урок 2</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>7.11. Основные термины</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Collections Framework</td><td>Набор интерфейсов и классов <code>java.util</code></td></tr>
+<tr><td>Interface vs implementation</td><td>Контракт операций vs конкретный класс</td></tr>
+<tr><td>Fail-fast iterator</td><td>Падает при «нелегальной» модификации во время обхода</td></tr>
+<tr><td>Unmodifiable collection</td><td>Нельзя изменить (<code>List.of</code>, <code>copyOf</code>)</td></tr>
+<tr><td>Amortized complexity</td><td>Средняя стоимость серии операций (рост массива/таблицы)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>7.12. Краткое резюме</h3>
+<ul>
+<li>В Java думайте интерфейсами (<code>List</code>/<code>Set</code>/<code>Queue</code>/<code>Map</code>), выбирайте реализацию по операциям и сложности.</li>
+<li>По умолчанию: <code>ArrayList</code>, <code>HashMap</code>/<code>HashSet</code>, <code>ArrayDeque</code>; порядок ключей — <code>Tree*</code>; порядок вставки — <code>LinkedHash*</code>.</li>
+<li><code>Collections</code>/<code>Arrays</code> связывают структуры с алгоритмами сортировки и поиска.</li>
+<li>Следите за fail-fast, неизменяемыми фабриками, контрактами <code>equals</code>/<code>hashCode</code> и (в многопотоке) concurrent-коллекциями.</li>
+<li>Модуль 2 целиком: алгоритм + структура = решение с понятной стоимостью.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующий модуль:</em> <strong>Client-Server Architecture</strong> — модель клиент–сервер, протоколы и компоненты по обе стороны сети.
+      </div>

@@ -1,0 +1,199 @@
+      <h1>Модуль 2: Algorithms &amp; Data Structure</h1>
+      <h2>Алгоритмы поиска<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Searching Algorithms</span></h2>
+
+<h3>2.1. Что такое поиск</h3>
+<p>Прежде чем разбирать конкретные алгоритмы, зафиксируем задачу. <strong>Поиск</strong> — это нахождение элемента (или его позиции) в наборе данных по заданному критерию: равенству ключу, условию «первый ≥ X», проверке «есть / нет» и т.д.</p>
+<p>Поиск встречается почти в каждом приложении:</p>
+<ul>
+<li>найти пользователя по id;</li>
+<li>проверить, есть ли товар в каталоге;</li>
+<li>найти первую подходящую запись в отсортированном логе;</li>
+<li>ответить «есть / нет» за минимальное время.</li>
+</ul>
+<p>Ключевой вопрос алгоритмиста: <strong>какие предпосылки есть у данных</strong>? Отсортированы ли они? Есть ли хеш-индекс? Нужен ли порядок или только exact match? От ответа зависят и алгоритм, и сложность.</p>
+<p>В прошлом уроке мы научились упорядочивать данные. Теперь увидим, зачем это нужно: на отсортированном массиве поиск становится принципиально быстрее.</p>
+<hr />
+
+<h3>2.2. Линейный поиск (Linear Search)</h3>
+<p>Самый простой и универсальный подход: просматриваем элементы один за другим, пока не найдём нужный или не закончится коллекция.</p>
+<p>Пример. Массив <code>[5, 1, 4, 2]</code>, ищем <code>4</code>:</p>
+<ol>
+<li>индекс 0: <code>5 ≠ 4</code>;</li>
+<li>индекс 1: <code>1 ≠ 4</code>;</li>
+<li>индекс 2: <code>4 == 4</code> → возвращаем <code>2</code>.</li>
+</ol>
+<p>Если бы искали <code>9</code>, пришлось бы пройти весь массив и вернуть «не найден» (обычно <code>-1</code>).</p>
+<pre><code class="language-java">public static int linearSearch(int[] a, int target) {
+    for (int i = 0; i &lt; a.length; i++) {
+        if (a[i] == target) {
+            return i; // индекс найденного элемента
+        }
+    }
+    return -1; // не найден
+}
+</code></pre>
+<p>Свойства:</p>
+<ul>
+<li>сложность: <code>O(n)</code> в среднем и худшем; <code>O(1)</code> в лучшем (элемент в начале);</li>
+<li>память: <code>O(1)</code>;</li>
+<li>работает на <strong>любых</strong> данных — сортировка не нужна.</li>
+</ul>
+<p><strong>Важно:</strong> линейный поиск не «плохой» алгоритм. Он идеален для маленьких массивов и ситуаций, когда сортировать дороже, чем один проход. В Java тот же смысл у ручного перебора или <code>List.indexOf</code> на небольших коллекциях.</p>
+<hr />
+
+<h3>2.3. Бинарный поиск (Binary Search)</h3>
+<p>Если массив <strong>отсортирован</strong>, можно отбрасывать половину диапазона на каждом шаге — это и есть бинарный поиск.</p>
+<p>Идея:</p>
+<ol>
+<li>смотрим средний элемент текущего диапазона;</li>
+<li>если он равен цели — нашли;</li>
+<li>если цель меньше — ищем только слева;</li>
+<li>если больше — только справа.</li>
+</ol>
+<p>Пошагово на отсортированном <code>[1, 3, 5, 7, 9]</code>, ищем <code>7</code>:</p>
+<ol>
+<li>диапазон <code>[0..4]</code>, mid = 2, значение <code>5</code>; <code>7 &gt; 5</code> → ищем справа;</li>
+<li>диапазон <code>[3..4]</code>, mid = 3, значение <code>7</code> → нашли, индекс <code>3</code>.</li>
+</ol>
+<p>Каждый шаг сужает задачу примерно вдвое, поэтому сложность — <code>O(log n)</code>.</p>
+<pre><code class="language-java">public static int binarySearch(int[] a, int target) {
+    int low = 0;
+    int high = a.length - 1;
+    while (low &lt;= high) {
+        int mid = low + (high - low) / 2; // безопаснее, чем (low + high) / 2
+        if (a[mid] == target) return mid;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+</code></pre>
+<p>Свойства:</p>
+<ul>
+<li>сложность: <code>O(log n)</code>;</li>
+<li>память: <code>O(1)</code> для итеративной версии (<code>O(log n)</code> стек — у рекурсивной);</li>
+<li><strong>обязательное условие:</strong> данные отсортированы в том же порядке, в котором сравнивает алгоритм.</li>
+</ul>
+<p><strong>Связь с прошлым уроком:</strong> если данные часто ищутся, выгоднее один раз отсортировать (<code>O(n log n)</code>) и дальше искать за <code>O(log n)</code>, чем каждый раз делать линейный проход <code>O(n)</code>.</p>
+<p><strong>Важно:</strong> если массив «почти отсортирован», но порядок нарушен хотя бы в одном месте, бинарный поиск может вернуть неверный ответ — инвариант алгоритма требует полного порядка.</p>
+<hr />
+
+<h3>2.4. Бинарный поиск в Java API</h3>
+<p>В повседневном коде не обязательно писать binary search вручную — в JDK есть готовые методы:</p>
+<pre><code class="language-java">int[] a = {1, 3, 5, 7, 9};
+int idx = Arrays.binarySearch(a, 7); // 3
+
+List&lt;String&gt; names = List.of("Anna", "Bob", "Carl");
+int pos = Collections.binarySearch(names, "Bob"); // 1
+</code></pre>
+<p>Важные детали, которые часто спрашивают на собеседованиях:</p>
+<ul>
+<li>если элемент <strong>не найден</strong>, <code>Arrays.binarySearch</code> возвращает отрицательное число: <code>-(insertionPoint) - 1</code>, где <code>insertionPoint</code> — индекс, куда можно вставить элемент, чтобы сохранить порядок;</li>
+<li>массив/список должен быть отсортирован; иначе результат <strong>неопределён</strong> (это не ошибка компиляции, а логически неверный ответ);</li>
+<li>для объектов нужен согласованный <code>Comparable</code> / <code>Comparator</code>.</li>
+</ul>
+<pre><code class="language-java">int[] a = {1, 3, 5, 7, 9};
+int r = Arrays.binarySearch(a, 6); // отрицательное
+int insertAt = -r - 1;             // 3 — между 5 и 7
+</code></pre>
+<p>Формула <code>insertAt = -r - 1</code> полезна, когда нужно вставить отсутствующий ключ и сохранить упорядоченность.</p>
+<hr />
+
+<h3>2.5. Нижняя и верхняя граница (lower / upper bound)</h3>
+<p>Часто нужна не «точное равенство», а позиция по условию:</p>
+<ul>
+<li><strong>lower bound</strong> — первый индекс, где элемент ≥ target;</li>
+<li><strong>upper bound</strong> — первый индекс, где элемент &gt; target.</li>
+</ul>
+<p>Это база для задач вроде: «первый день с температурой ≥ 20», «сколько элементов в диапазоне [L, R]», «куда вставить значение в отсортированный массив».</p>
+<p>Пример. Массив <code>[1, 3, 3, 3, 7]</code>, target = <code>3</code>:</p>
+<ul>
+<li>lower bound → индекс <code>1</code> (первое ≥ 3);</li>
+<li>upper bound → индекс <code>4</code> (первое &gt; 3);</li>
+<li>количество троек = <code>4 - 1 = 3</code>.</li>
+</ul>
+<pre><code class="language-java">// lower bound: первый индекс i, где a[i] &gt;= target
+public static int lowerBound(int[] a, int target) {
+    int low = 0, high = a.length; // half-open [low, high)
+    while (low &lt; high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid;
+    }
+    return low;
+}
+</code></pre>
+<p>В чистом JDK нет отдельных методов lower/upper bound, но их легко выразить через insertion point из <code>binarySearch</code> или написать явно, как выше. Обратите внимание на half-open интервал <code>[low, high)</code>: <code>high</code> изначально равен <code>a.length</code>, поэтому ответ может быть «вставить в конец».</p>
+<hr />
+
+<h3>2.6. Когда какой алгоритм выбирать</h3>
+<table>
+<thead>
+<tr><th>Ситуация</th><th>Подход</th><th>Сложность</th></tr>
+</thead>
+<tbody>
+<tr><td>Маленький массив, без сортировки</td><td>Linear Search</td><td><code>O(n)</code></td></tr>
+<tr><td>Отсортированный массив, много запросов</td><td>Binary Search</td><td><code>O(log n)</code> на запрос</td></tr>
+<tr><td>Частые вставки + поиск по порядку</td><td>TreeMap / TreeSet</td><td><code>O(log n)</code></td></tr>
+<tr><td>Очень быстрый exact lookup</td><td>HashMap / HashSet</td><td>в среднем <code>O(1)</code></td></tr>
+<tr><td>Диапазонные запросы по ключу</td><td>отсортированный массив / TreeMap</td><td><code>O(log n)</code> + вывод</td></tr>
+</tbody>
+</table>
+<p><strong>Важно:</strong> хеш-таблицы не заменяют бинарный поиск, когда нужен порядок или диапазон («все ключи от 10 до 20»). Хеш даёт быстрый exact match, но не упорядоченность. Выбор — не «что быстрее на бумаге», а какие операции нужны системе.</p>
+<hr />
+
+<h3>2.7. Углублённый уровень: для Middle/Senior разработчиков</h3>
+<p>Этот раздел разбирает нюансы, которые обычно всплывают на собеседованиях и в реальном коде.</p>
+<p><strong>1. Overflow при вычислении mid</strong></p>
+<p>Классическая ошибка: <code>int mid = (low + high) / 2;</code> — при больших индексах <code>low + high</code> может переполнить <code>int</code> и дать отрицательный mid. Безопасные формы:</p>
+<pre><code class="language-java">int mid = low + (high - low) / 2;
+// или: int mid = (low + high) &gt;&gt;&gt; 1;
+</code></pre>
+<p><strong>2. Почему «почти отсортированный» массив ломает binary search</strong></p>
+<p>Инвариант алгоритма опирается на тотальный порядок. Один нарушенный элемент может отправить поиск в неверную половину. Перед <code>Arrays.binarySearch</code> либо гарантируйте контракт сортировки, либо явно вызывайте <code>Arrays.sort</code>.</p>
+<p><strong>3. <code>Collections.binarySearch</code> и Comparator</strong></p>
+<pre><code class="language-java">list.sort(Comparator.comparingInt(String::length));
+int i = Collections.binarySearch(list, "Hi",
+        Comparator.comparingInt(String::length));
+</code></pre>
+<p>Компаратор при поиске должен быть <strong>тем же</strong> (эквивалентным), что и при сортировке. Иначе insertion point и найденный индекс бессмысленны.</p>
+<p><strong>4. Binary search vs HashMap: разный контракт</strong></p>
+<ul>
+<li><code>HashMap</code>: средний <code>O(1)</code>, нет порядка;</li>
+<li>Binary search / <code>TreeMap</code>: стабильный <code>O(log n)</code>, есть порядок и диапазоны.</li>
+</ul>
+<p><strong>5. Unbounded binary search</strong></p>
+<p>Если верхняя граница неизвестна (очень большой или «бесконечный» возрастающий поток), сначала экспоненциально расширяют правую границу (<code>1, 2, 4, 8, …</code>), затем делают обычный binary search на найденном отрезке.</p>
+<p><strong>6. Branch prediction и практика</strong></p>
+<p>На очень маленьких <code>n</code> линейный поиск иногда быстрее бинарного из‑за предсказуемости ветвлений. Теория Big O не отменяет константы и профиль железа.</p>
+<hr />
+
+<h3>2.8. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Linear Search</td><td>Последовательный просмотр элементов, <code>O(n)</code></td></tr>
+<tr><td>Binary Search</td><td>Поиск делением пополам на отсортированных данных, <code>O(log n)</code></td></tr>
+<tr><td>Insertion point</td><td>Место вставки элемента, чтобы сохранить порядок</td></tr>
+<tr><td>Lower bound</td><td>Первая позиция, где элемент ≥ target</td></tr>
+<tr><td>Upper bound</td><td>Первая позиция, где элемент &gt; target</td></tr>
+<tr><td>Exact lookup</td><td>Поиск точного ключа (типично HashMap)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>2.9. Краткое резюме</h3>
+<ul>
+<li>Линейный поиск универсален и прост, но растёт как <code>O(n)</code>; он уместен на малых данных и без сортировки.</li>
+<li>Бинарный поиск даёт <code>O(log n)</code>, но требует полностью отсортированных данных в согласованном порядке.</li>
+<li>В Java используйте <code>Arrays.binarySearch</code> / <code>Collections.binarySearch</code> и понимайте отрицательный insertion point.</li>
+<li>Lower/upper bound расширяют binary search до диапазонных задач и подсчёта равных элементов.</li>
+<li>HashMap быстрее для exact match, но не заменяет упорядоченный поиск и диапазоны.</li>
+<li>На Senior-уровне: overflow mid, согласованность Comparator, unbounded search, практические константы vs Big O.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Divide and Conquer Algorithms</strong> — стратегия «разделяй и властвуй», рекурсивное разбиение задач и связь с Merge Sort / бинарным поиском.
+      </div>

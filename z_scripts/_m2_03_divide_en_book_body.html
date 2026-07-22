@@ -1,0 +1,193 @@
+      <h1>Module 2: Algorithms &amp; Data Structure</h1>
+      <h2>Divide and Conquer Algorithms<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Алгоритмы «разделяй и властвуй»</span></h2>
+
+<h3>3.1. What Divide and Conquer is</h3>
+<p>In the two previous lessons you already used the idea, even if it was not named out loud. Merge Sort cuts an array in half, sorts the parts, and merges them. Binary search discards half of the range. Both approaches live on one strategy — <strong>Divide and Conquer</strong>.</p>
+<p>The strategy has three steps:</p>
+<ol>
+<li><strong>Divide</strong> — split a large problem into smaller subproblems <em>of the same type</em>;</li>
+<li><strong>Conquer</strong> — solve the subproblems (usually recursively with the same algorithm);</li>
+<li><strong>Combine</strong> — assemble the answers of the parts into the answer of the original problem.</li>
+</ol>
+<p>Why do this? Often — to get better asymptotics than naive brute force: the problem shrinks at each step, while the cost of combining stays acceptable. But understand this early: <strong>not every</strong> divide-and-conquer is automatically faster than a plain loop. Speed depends on how many subproblems you create and how expensive Combine is.</p>
+<p><strong>Important:</strong> D&amp;C is not “magic recursion”. It is a way to <em>structure</em> a solution. Below we will cover both speeding-up examples (exponentiation, Merge Sort) and an example that stays <code>O(n)</code> (array maximum) — so you can see the difference.</p>
+<hr />
+
+<h3>3.2. A thinking template before coding</h3>
+<p>When you see a problem, it helps to walk through a checklist:</p>
+<ul>
+<li>Can the input be split into independent (or almost independent) parts?</li>
+<li>Is each part solved by <em>the same</em> algorithm?</li>
+<li>How do you build the full answer from the parts?</li>
+<li>Where is the base case — when you must not (or need not) divide further?</li>
+</ul>
+<p>In pseudocode the template looks like this:</p>
+<pre><code>solve(problem):
+  if problem is small:
+      return direct_answer(problem)   // base case
+  parts = split(problem)              // divide
+  results = [solve(p) for p in parts] // conquer
+  return combine(results)             // combine
+</code></pre>
+<p>If any of the four questions has no answer — D&amp;C is probably not the best tool. Sometimes subproblems overlap heavily (then dynamic programming is closer). Sometimes Combine is so expensive that it “eats” the whole gain from splitting.</p>
+<hr />
+
+<h3>3.3. Merge Sort as classic D&amp;C</h3>
+<p>Recall Merge Sort already in the three-step terms — it is the best “textbook inside a textbook” for D&amp;C:</p>
+<ul>
+<li><strong>Divide:</strong> <code>mid = n / 2</code>, left and right halves;</li>
+<li><strong>Conquer:</strong> recursively <code>mergeSort(left)</code> and <code>mergeSort(right)</code>;</li>
+<li><strong>Combine:</strong> <code>merge</code> two sorted arrays in <code>O(n)</code>.</li>
+</ul>
+<p>Picture the recursion tree for 8 elements. At the top level one merge of 8 elements. Below — two merges of 4. Further below — four merges of 2. On <em>each level</em> the total work is about <code>O(n)</code>, and there are about <code>log₂ n</code> levels. Hence:</p>
+<pre><code>T(n) = 2 · T(n/2) + O(n)   →   T(n) = O(n log n)
+</code></pre>
+<p>It is Combine that costs <code>O(n)</code> per level, and the tree depth is <code>O(log n)</code>. If merge were free, the complexity would be different. So always ask: “how much does Combine cost?”</p>
+<p>One more important property: Merge Sort always splits in half, so the worst case equals the average — <code>O(n log n)</code>. That predictability is missing from naive Quick Sort with a bad pivot.</p>
+<hr />
+
+<h3>3.4. Binary search is also D&amp;C — but Combine is almost empty</h3>
+<p>Binary search also splits the problem, but its “arithmetic” is different:</p>
+<ul>
+<li><strong>Divide:</strong> look at the middle of the range;</li>
+<li><strong>Conquer:</strong> continue only in <em>one</em> half;</li>
+<li><strong>Combine:</strong> almost nothing — the answer is either found at mid, or comes from the recursive/iterative continuation.</li>
+</ul>
+<p>Recurrence:</p>
+<pre><code>T(n) = T(n/2) + O(1)   →   T(n) = O(log n)
+</code></pre>
+<p>Compare with Merge Sort: there you have <strong>two</strong> subproblems of size <code>n/2</code> and an expensive Combine. Here you have <strong>one</strong> subproblem of size <code>n/2</code> and a cheap step. That is why the complexities differ. Same D&amp;C template — different numbers in the formula.</p>
+<hr />
+
+<h3>3.5. Example: array maximum via D&amp;C</h3>
+<p>You can find the maximum with an ordinary loop in <code>O(n)</code>. Through divide and conquer you get the same complexity — but the template is very clear.</p>
+<p>Idea: split the array in half, find the maximum on the left and on the right, then take the larger of the two.</p>
+<pre><code class="language-java">public static int maxDC(int[] a, int low, int high) {
+    if (low == high) {
+        return a[low]; // base case: one element
+    }
+    int mid = low + (high - low) / 2;
+    int leftMax = maxDC(a, low, mid);       // conquer left
+    int rightMax = maxDC(a, mid + 1, high); // conquer right
+    return Math.max(leftMax, rightMax);     // combine
+}
+</code></pre>
+<p>Walkthrough on <code>[5, 1, 4, 2]</code>:</p>
+<ol>
+<li>split into <code>[5, 1]</code> and <code>[4, 2]</code>;</li>
+<li>left maximum is 5, right is 4;</li>
+<li>Combine: <code>max(5, 4) = 5</code>.</li>
+</ol>
+<p>Recurrence:</p>
+<pre><code>T(n) = 2 · T(n/2) + O(1)   →   T(n) = O(n)
+</code></pre>
+<p>Why not <code>O(n log n)</code>? Because Combine costs a constant, not <code>O(n)</code>. You still “touch” every element at least once — you cannot go faster than linear if every value must be considered.</p>
+<p><strong>Important:</strong> this example deliberately shows that recursion alone does not speed a problem up. Without understanding the cost of Divide/Conquer/Combine it is easy to draw a “pretty tree” and get Big O wrong.</p>
+<hr />
+
+<h3>3.6. Example: exponentiation in O(log n)</h3>
+<p>Naive <code>x^n</code> does about <code>n</code> multiplications: <code>x * x * … * x</code>. Divide and conquer uses the idea “first compute half the exponent”.</p>
+<p>Example for <code>x^10</code>:</p>
+<ol>
+<li>compute <code>x^5</code>;</li>
+<li>square the result — get <code>x^10</code>.</li>
+</ol>
+<p>For an odd exponent one more multiplication by <code>x</code> is added. The exponent size is roughly halved each time — hence <code>O(log n)</code> multiplications.</p>
+<pre><code class="language-java">public static long pow(long x, int n) {
+    if (n == 0) {
+        return 1; // base case
+    }
+    long half = pow(x, n / 2); // conquer: one subproblem
+    long result = half * half; // combine
+    if (n % 2 == 1) {
+        result *= x;
+    }
+    return result;
+}
+</code></pre>
+<p>Recurrence:</p>
+<pre><code>T(n) = T(n/2) + O(1)   →   T(n) = O(log n)
+</code></pre>
+<p>Here there is <strong>one</strong> subproblem, so the recursion tree is a chain of length <code>O(log n)</code>, not a full binary tree like Merge Sort. That is a classic D&amp;C win: the same task, but far fewer multiplications.</p>
+<p><strong>Important:</strong> watch for <code>long</code> overflow on large exponents and for negative exponents (they need separate logic). Teaching examples usually take <code>n ≥ 0</code>.</p>
+<hr />
+
+<h3>3.7. Master Theorem — an overview without overload</h3>
+<p>Many D&amp;C algorithms are described by a recurrence:</p>
+<pre><code>T(n) = a · T(n/b) + f(n)
+</code></pre>
+<p>where:</p>
+<ul>
+<li><code>a</code> — how many subproblems;</li>
+<li><code>n/b</code> — the size of each subproblem;</li>
+<li><code>f(n)</code> — the cost of work outside recursion (usually Divide + Combine).</li>
+</ul>
+<p>At this stage of the course it is enough to be able to <strong>write</strong> such a formula and match it with known examples:</p>
+<table>
+<thead>
+<tr><th>Example</th><th>Recurrence</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>Binary Search</td><td><code>T(n)=T(n/2)+O(1)</code></td><td><code>O(log n)</code></td></tr>
+<tr><td>pow</td><td><code>T(n)=T(n/2)+O(1)</code></td><td><code>O(log n)</code></td></tr>
+<tr><td>max via D&amp;C</td><td><code>T(n)=2T(n/2)+O(1)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>Merge Sort</td><td><code>T(n)=2T(n/2)+O(n)</code></td><td><code>O(n log n)</code></td></tr>
+</tbody>
+</table>
+<p>The full Master Theorem with all cases comparing <code>f(n)</code> and <code>n^(log_b a)</code> is a separate mathematical topic. Right now the skill that matters is seeing <code>a</code>, <code>b</code>, and the Combine cost in code — not guessing complexity “by eye”.</p>
+<hr />
+
+<h3>3.8. When D&amp;C fits, and when it does not</h3>
+<table>
+<thead>
+<tr><th>Fits</th><th>Usually not the best choice</th></tr>
+</thead>
+<tbody>
+<tr><td>The problem splits naturally into halves / parts</td><td>Subproblems overlap heavily (prefer DP / memoization)</td></tr>
+<tr><td>Combine is cheap or acceptable</td><td>Combine is too expensive and “eats” the gain</td></tr>
+<tr><td>Parallelism is needed (subproblems are independent)</td><td>Recursion overhead outweighs benefit on small n</td></tr>
+<tr><td>There is a clear base case</td><td>The split is unbalanced and poorly controlled</td></tr>
+</tbody>
+</table>
+<p><strong>Link to dynamic programming.</strong> If the same subproblems are solved many times, “pure” D&amp;C without a cache can become exponential. The classic example is naive Fibonacci: the recursion tree blows up because <code>fib(n-2)</code> is recomputed again and again. Then you need memoization or bottom-up DP — a neighboring paradigm, not “just another D&amp;C”.</p>
+<hr />
+
+<h3>3.9. Advanced level: Middle / Senior</h3>
+<p><strong>1. Split balance.</strong> Quick Sort also looks like D&amp;C, but quality depends on the pivot. An unbalanced split gives <code>O(n²)</code>. Merge Sort always splits in half — hence a stable <code>O(n log n)</code>. Senior level: explain why the “same template” gives different guarantees.</p>
+<p><strong>2. Combine cost and memory.</strong> In Merge Sort, Combine needs about <code>O(n)</code> extra memory. Sometimes in-place algorithms are chosen at the cost of worse constants or more complex code. In production, Big O alone is not enough — cache locality and allocations matter too.</p>
+<p><strong>3. Parallel D&amp;C.</strong> Independent subproblems fit Fork/Join well: left and right halves can run on different cores, then combine. But on small <code>n</code> the cost of launching tasks often exceeds the gain — so real implementations have a cutoff below which they run sequentially.</p>
+<p><strong>4. Recursion depth in Java.</strong> Deep recursion risks <code>StackOverflowError</code>. Sometimes D&amp;C is rewritten iteratively or depth-limited. For binary search the iterative form is usually preferable.</p>
+<p><strong>5. Do not confuse “recursion” and “D&amp;C”.</strong> Any D&amp;C is often written recursively, but not every recursion is divide and conquer. Recursively walking a directory tree is a structure traversal, not necessarily the strategy “split the problem into smaller copies of itself and glue the answer”.</p>
+<hr />
+
+<h3>3.10. Key terms</h3>
+<table>
+<thead>
+<tr><th>Term</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Divide</td><td>Splitting a problem into subproblems</td></tr>
+<tr><td>Conquer</td><td>Solving the subproblems (often recursively)</td></tr>
+<tr><td>Combine</td><td>Building the answer from the parts’ answers</td></tr>
+<tr><td>Base case</td><td>The case where recursion stops</td></tr>
+<tr><td>Recurrence</td><td>A formula like <code>T(n) = …</code> for complexity</td></tr>
+<tr><td>Master Theorem</td><td>A tool for estimating many D&amp;C recurrences</td></tr>
+<tr><td>Balanced split</td><td>A split into parts of comparable size</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>3.11. Short summary</h3>
+<ul>
+<li>Divide and Conquer is the strategy “split → solve → combine”, not recursion for its own sake.</li>
+<li>Merge Sort is the classic: two halves + Combine <code>O(n)</code> → <code>O(n log n)</code>.</li>
+<li>Binary Search and <code>pow</code> — one subproblem of size <code>n/2</code> → usually <code>O(log n)</code>.</li>
+<li>Maximum via D&amp;C shows: two halves + cheap Combine still give <code>O(n)</code>.</li>
+<li>Learn to write a recurrence and look at Combine cost — that is the main skill of the topic.</li>
+<li>D&amp;C fits natural splitting and acceptable combining; overlapping subproblems more often need DP.</li>
+<li>At Senior level: split balance, memory, parallelism, stack depth, and the difference between D&amp;C and “just recursion”.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Next topic:</em> <strong>Linear Data Structures</strong> — arrays, lists, stack, queue, and when to choose which structure.
+      </div>

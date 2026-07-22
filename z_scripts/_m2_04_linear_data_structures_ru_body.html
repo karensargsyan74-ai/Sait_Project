@@ -1,0 +1,190 @@
+<h1>Модуль 2: Algorithms &amp; Data Structure</h1>
+      <h2>Линейные структуры данных<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Linear Data Structures</span></h2>
+
+<h3>4.1. Что такое линейные структуры</h3>
+<p>Прежде чем сравнивать <code>ArrayList</code> и <code>LinkedList</code>, зафиксируем базовую идею. <strong>Линейная структура данных</strong> хранит элементы в последовательности: у каждого (кроме концов) есть предыдущий и следующий. Порядок задаётся расположением в «линии», а не иерархией «родитель — дети», как у деревьев.</p>
+<p>Основные представители, которые вы будете использовать почти в каждом Java-проекте:</p>
+<ul>
+<li><strong>массив</strong> (<code>array</code>) — фиксированный contiguous-блок в памяти;</li>
+<li><strong>динамический массив / список</strong> (<code>ArrayList</code>) — массив, который умеет расти;</li>
+<li><strong>связный список</strong> (<code>LinkedList</code>) — узлы со ссылками друг на друга;</li>
+<li><strong>стек</strong> (LIFO), <strong>очередь</strong> (FIFO), <strong>дек</strong> (двусторонняя очередь) — дисциплины доступа поверх линейного хранения.</li>
+</ul>
+<p>Выбор структуры = выбор <strong>контракта операций</strong>: где доступ <code>O(1)</code>, где вставка <code>O(n)</code>, сколько памяти, нужна ли середина. Дальше разберём каждую структуру «как в учебнике»: идея → пример → сложности → типичные ошибки.</p>
+<hr />
+
+<h3>4.2. Массив (Array)</h3>
+<p>Элементы одного типа лежат <strong>подряд</strong> в памяти. Поэтому доступ по индексу — простое смещение: адрес начала + индекс × размер элемента. Отсюда <code>O(1)</code> для <code>get</code>/<code>set</code>.</p>
+<pre><code class="language-java">int[] a = new int[5];
+a[0] = 10;
+int x = a[0];          // O(1)
+int n = a.length;      // поле, не метод
+</code></pre>
+<table>
+<thead><tr><th>Операция</th><th>Сложность</th><th>Комментарий</th></tr></thead>
+<tbody>
+<tr><td>get / set по индексу</td><td><code>O(1)</code></td><td>смещение в памяти</td></tr>
+<tr><td>поиск значения</td><td><code>O(n)</code></td><td>без доп. индекса</td></tr>
+<tr><td>вставка / удаление в середине</td><td><code>O(n)</code></td><td>сдвиг элементов</td></tr>
+<tr><td>в конец (есть место)</td><td><code>O(1)</code></td><td>если capacity позволяет</td></tr>
+</tbody>
+</table>
+<p><strong>Плюсы:</strong> кэш-дружелюбность (соседние элементы рядом в RAM), компактность, предсказуемый доступ.<br>
+<strong>Минусы:</strong> у «сырого» массива фиксированный размер; вставка/удаление в середине требует сдвига остальных элементов — отсюда <code>O(n)</code>.</p>
+<p><strong>Важно:</strong> массив — фундамент. Почти все «быстрые» структуры в Java (<code>ArrayList</code>, <code>ArrayDeque</code>, хеш-таблицы) внутри опираются на массивы.</p>
+<hr />
+
+<h3>4.3. Динамический массив — <code>ArrayList</code></h3>
+<p><code>ArrayList</code> — это массив, который умеет расти. Внутри хранятся обычный массив и поле <code>size</code>. Когда места не хватает, JVM выделяет больший массив (в JDK обычно коэффициент роста около 1.5) и копирует элементы. Одна такая операция дорогая (<code>O(n)</code>), но случается редко — поэтому <code>add</code> в конец считается <strong>амортизированно</strong> <code>O(1)</code>.</p>
+<pre><code class="language-java">List&lt;String&gt; list = new ArrayList&lt;&gt;();
+list.add("A");                 // amortized O(1)
+list.add(0, "Z");              // O(n) — сдвиг
+list.get(0);                   // O(1)
+list.remove(list.size() - 1);  // O(1) с конца
+list.remove(0);                // O(n)
+</code></pre>
+<ul>
+<li><code>get/set</code> — <code>O(1)</code>;</li>
+<li><code>add</code> в конец — амортизированно <code>O(1)</code>;</li>
+<li><code>add/remove</code> в середине — <code>O(n)</code>;</li>
+<li>поиск <code>contains</code> / <code>indexOf</code> — <code>O(n)</code>.</li>
+</ul>
+<p><strong>Практическое правило:</strong> если много случайного доступа и рост в конец — <code>ArrayList</code>. Если часто вставляете в голову/середину — смотрите на связный список или другую структуру (часто всё равно <code>ArrayList</code> быстрее из‑за кэша).</p>
+<hr />
+
+<h3>4.4. Связный список — <code>LinkedList</code></h3>
+<p>В связном списке элементы — это <strong>узлы</strong>: значение плюс ссылки на соседей. В Java <code>LinkedList</code> — <strong>двусвязный</strong> список (есть ссылки и вперёд, и назад). Поэтому вставка/удаление на концах дешёвые: достаточно поправить несколько ссылок, без сдвига всего массива.</p>
+<p>Но доступ по индексу дорогой: чтобы дойти до 100-го элемента, нужно пройти 100 ссылок. Нет «формулы адреса», как у массива.</p>
+<pre><code class="language-java">LinkedList&lt;Integer&gt; ll = new LinkedList&lt;&gt;();
+ll.addFirst(1);   // O(1)
+ll.addLast(2);    // O(1)
+ll.removeFirst(); // O(1)
+int v = ll.get(5); // O(n) — нужно дойти до узла
+</code></pre>
+<table>
+<thead><tr><th>Операция</th><th>LinkedList</th><th>ArrayList</th></tr></thead>
+<tbody>
+<tr><td>доступ по индексу</td><td><code>O(n)</code></td><td><code>O(1)</code></td></tr>
+<tr><td>вставка в начало</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>вставка в конец</td><td><code>O(1)</code></td><td>аморт. <code>O(1)</code></td></tr>
+<tr><td>вставка «посредине», если уже есть итератор/узел</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+<tr><td>память на элемент</td><td>выше (ссылки + объекты узлов)</td><td>ниже</td></tr>
+</tbody>
+</table>
+<p><strong>Ловушка:</strong> <code>list.add(i, x)</code> у <code>LinkedList</code> всё равно <code>O(n)</code>, потому что сначала нужно найти i-й узел. Выигрыш появляется, когда узел уже известен (итератор). На практике из‑за кэша процессора <code>ArrayList</code> часто быстрее <code>LinkedList</code> даже там, где теория «любит» список — подробнее в Senior-блоке.</p>
+<hr />
+
+<h3>4.5. Стек (Stack) — LIFO</h3>
+<p><strong>Стек</strong> — дисциплина доступа <strong>Last In, First Out</strong>: последний добавленный элемент извлекается первым. Представьте стопку тарелок: сверху кладёте, сверху и снимаете.</p>
+<p>Базовые операции: <code>push</code> (положить), <code>pop</code> (снять), <code>peek</code>/<code>top</code> (посмотреть верх без удаления). Все они должны работать за <code>O(1)</code>.</p>
+<p>Пример: кладём <code>10</code>, затем <code>20</code>. <code>pop()</code> вернёт <code>20</code> — именно последний вошедший.</p>
+<pre><code class="language-java">Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+stack.push(10);
+stack.push(20);
+int top = stack.pop(); // 20
+</code></pre>
+<p>Где применяют:</p>
+<ul>
+<li>отмена действий (undo);</li>
+<li>проверка скобок / парсинг;</li>
+<li>DFS (явный стек);</li>
+<li>вычисление выражений;</li>
+<li>стек вызовов (call stack) на уровне runtime.</li>
+</ul>
+<p>В современном Java предпочитайте <code>ArrayDeque</code> как стек, а не устаревший класс <code>Stack</code> (он синхронизированный и наследует <code>Vector</code> — лишняя цена и странный API для нового кода).</p>
+<hr />
+
+<h3>4.6. Очередь (Queue) — FIFO</h3>
+<p><strong>Очередь</strong> — дисциплина <strong>First In, First Out</strong>: кто раньше вошёл — раньше выходит. Как очередь в кассу: вошли сзади (<code>offer</code>/<code>add</code>), вышли спереди (<code>poll</code>/<code>remove</code>). Есть и <code>peek</code> — посмотреть голову без удаления.</p>
+<pre><code class="language-java">Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+q.offer("A");
+q.offer("B");
+String first = q.poll(); // "A"
+</code></pre>
+<p>Где применяют:</p>
+<ul>
+<li>BFS;</li>
+<li>очереди задач / сообщений;</li>
+<li>буферизация потоков данных;</li>
+<li>планирование (упрощённые модели).</li>
+</ul>
+<p><code>offer</code>/<code>poll</code> предпочтительнее <code>add</code>/<code>remove</code> в очередях ограниченной ёмкости: при переполнении/пустоте возвращают <code>false</code>/<code>null</code>, а не бросают исключение.</p>
+<hr />
+
+<h3>4.7. Дек (Deque) — очередь с двух концов</h3>
+<p><code>Deque</code> позволяет вставлять и удалять с обеих сторон за <code>O(1)</code> (у <code>ArrayDeque</code> / двусвязного списка).</p>
+<pre><code class="language-java">Deque&lt;Integer&gt; d = new ArrayDeque&lt;&gt;();
+d.addFirst(1);
+d.addLast(2);
+d.removeFirst();
+d.removeLast();
+</code></pre>
+<p>На практике <code>ArrayDeque</code> — универсальная реализация и для стека, и для очереди: без лишней синхронизации, на массиве-кольце.</p>
+<hr />
+
+<h3>4.8. Сводная таблица выбора</h3>
+<table>
+<thead><tr><th>Нужно</th><th>Структура</th><th>Java</th></tr></thead>
+<tbody>
+<tr><td>Быстрый доступ по индексу</td><td>динамический массив</td><td><code>ArrayList</code></td></tr>
+<tr><td>Частые add/remove с концов</td><td>дек / связный список</td><td><code>ArrayDeque</code>, реже <code>LinkedList</code></td></tr>
+<tr><td>LIFO</td><td>стек</td><td><code>ArrayDeque</code></td></tr>
+<tr><td>FIFO</td><td>очередь</td><td><code>ArrayDeque</code></td></tr>
+<tr><td>Фиксированный размер, примитивы</td><td>массив</td><td><code>int[]</code> и т.п.</td></tr>
+<tr><td>Очередь с приоритетом</td><td>не «чистая» линейная</td><td><code>PriorityQueue</code> (куча)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>4.9. Углублённый уровень: для Middle/Senior разработчиков</h3>
+<p><strong>1. Амортизация роста ArrayList</strong></p>
+<p>Отдельный <code>add</code> иногда <code>O(n)</code> (copy), но серия из n вставок в конец — <code>O(n)</code> суммарно → <code>O(1)</code> амортизированно. Senior должен уметь объяснить geometric growth и почему коэффициент 1.5/2 важен для суммарной стоимости.</p>
+<p><strong>2. Почему LinkedList часто проигрывает ArrayList</strong></p>
+<p>Теория: вставка в середину «дешевле». Практика: плохая локальность кэша, много аллокаций узлов, <code>get(i)</code> дорогой. Для большинства бизнес-сценариев <code>ArrayList</code> быстрее. <code>LinkedList</code> имеет смысл при частых операциях на концах <em>и</em> когда профиль реально это подтверждает.</p>
+<p><strong>3. Fail-fast итераторы</strong></p>
+<pre><code class="language-java">for (String s : list) {
+    list.remove(s); // ConcurrentModificationException (часто)
+}
+</code></pre>
+<p>Итераторы коллекций JDK обычно fail-fast: структурная модификация во время обхода → <code>ConcurrentModificationException</code>. Удалять через <code>Iterator.remove()</code> или <code>removeIf</code>.</p>
+<p><strong>4. <code>ArrayDeque</code> vs <code>LinkedList</code> как Queue</strong></p>
+<p><code>ArrayDeque</code>: кольцевой буфер, меньше объектов, лучше кэш. <code>LinkedList</code>: реализует и <code>List</code>, и <code>Deque</code>, но тяжелее. Для очереди/стека — почти всегда <code>ArrayDeque</code>.</p>
+<p><strong>5. Сложность «на бумаге» vs константы</strong></p>
+<p><code>O(1)</code> у списка — это константа со ссылками и аллокациями; <code>O(n)</code> сдвиг массива на малых n может быть быстрее из‑за SIMD/кэша. Профилируйте, не выбирайте структуру только по Big O.</p>
+<p><strong>6. Контракты интерфейсов</strong></p>
+<ul>
+<li><code>List</code> — индексный доступ, упорядоченность, дубликаты;</li>
+<li><code>Queue</code>/<code>Deque</code> — дисциплина концов, не путать с произвольным индексом;</li>
+<li>не используйте <code>Stack</code> в новом коде; не полагайтесь на <code>Vector</code> без причины (legacy sync).</li>
+</ul>
+<p><strong>7. Память и GC</strong></p>
+<p>Связный список держит много мелких объектов → давление на GC. Массив/<code>ArrayList</code> компактнее. На высоконагруженных сервисах это часто важнее «красивой» теории вставки.</p>
+<hr />
+
+<h3>4.10. Основные термины</h3>
+<table>
+<thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+<tbody>
+<tr><td>Contiguous</td><td>Элементы подряд в памяти (массив)</td></tr>
+<tr><td>Amortized O(1)</td><td>Средняя стоимость серии операций</td></tr>
+<tr><td>LIFO / FIFO</td><td>Дисциплины стека / очереди</td></tr>
+<tr><td>Node</td><td>Узел связного списка со ссылками</td></tr>
+<tr><td>Deque</td><td>Двусторонняя очередь</td></tr>
+<tr><td>Fail-fast</td><td>Итератор падает при конкурентной модификации</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>4.11. Краткое резюме</h3>
+<ul>
+<li>Линейные структуры = последовательность элементов.</li>
+<li>Массив / <code>ArrayList</code> — быстрый индекс, дорогая середина.</li>
+<li><code>LinkedList</code> — дешёвые концы при известном узле, дорогой индекс.</li>
+<li>Стек = LIFO, очередь = FIFO; в Java берите <code>ArrayDeque</code>.</li>
+<li>Выбор структуры = контракт операций + память + кэш, не только Big O.</li>
+<li>Senior: амортизация, fail-fast, почему ArrayList часто быстрее LinkedList, legacy <code>Stack</code>/<code>Vector</code>.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Non-Linear Data Structures</strong> — деревья, графы и структуры, где связи уже не «в одну линию».
+      </div>

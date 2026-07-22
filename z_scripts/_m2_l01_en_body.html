@@ -1,0 +1,317 @@
+      <h1>Module 2: Algorithms &amp; Data Structure</h1>
+      <h2>Sorting Algorithms<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Алгоритмы сортировки</span></h2>
+
+<h3>1.1. What sorting is and why it matters</h3>
+<p>Before diving into specific algorithms, it helps to define the problem clearly. <strong>Sorting</strong> is rearranging the elements of a collection (array, list) into a required order: ascending, descending, or according to a custom comparison rule (a comparator).</p>
+<p>At first glance sorting may look like a purely academic topic, but in practice it appears constantly. Ordered data is needed for:</p>
+<ul>
+<li><strong>fast search</strong> — binary search works only on an ordered sequence;</li>
+<li><strong>convenient display</strong> — products by price, logs by time, rankings by score;</li>
+<li><strong>preparing data for other algorithms</strong> — merging lists, grouping, deduplication, finding nearest values.</li>
+</ul>
+<p>It is important to separate two levels that beginners often mix up:</p>
+<ul>
+<li><strong>a sorting algorithm</strong> — the logic of <em>how</em> we order elements (bubble, merge, quick…);</li>
+<li><strong>a library API</strong> — for example <code>Arrays.sort()</code> or <code>List.sort()</code> in Java. There the algorithm is already chosen by the JDK authors, and in everyday code it is almost always better to call the API than to invent your own sort.</li>
+</ul>
+<p>So why study the algorithms by hand? To understand complexity, stability, memory trade-offs, and to explain behavior in interviews or code review — and to choose deliberately when a standard sort is not enough (huge data, top-K, external sorting).</p>
+<hr />
+
+<h3>1.2. How to evaluate a sorting algorithm</h3>
+<p>Before comparing bubble and quick, fix the criteria. Without them any claim that “this algorithm is better” is empty.</p>
+<table>
+<thead>
+<tr><th>Criterion</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Time complexity</strong></td><td>How many operations in best / average / worst case (Big O)</td></tr>
+<tr><td><strong>Memory</strong></td><td>Whether extra memory beyond the input is needed (in-place or not)</td></tr>
+<tr><td><strong>Stability</strong></td><td>Whether the relative order of equal elements is preserved</td></tr>
+<tr><td><strong>Adaptivity</strong></td><td>Whether the algorithm speeds up on nearly sorted input</td></tr>
+</tbody>
+</table>
+<p><strong>Stability example.</strong> Records <code>(name, age)</code>: first <code>Anna, 20</code>, then <code>Bob, 20</code>. If we sort <em>only by age</em>, a stable algorithm keeps Anna before Bob — ages are equal, so the original order of equal keys remains. An unstable algorithm may swap them even though they are equal by age.</p>
+<p><strong>Important:</strong> stability matters when you sort by several keys in sequence (age, then name) or when equal elements carry meaningful order that must not be lost.</p>
+<hr />
+
+<h3>1.3. Bubble Sort</h3>
+<p>Bubble Sort is very visual: we repeatedly scan the array and swap adjacent elements that are out of order. “Heavier” elements gradually “bubble” toward the end — hence the name.</p>
+<p>One pass on <code>[5, 1, 4, 2]</code> (ascending):</p>
+<ol>
+<li>Compare <code>5</code> and <code>1</code> → swap → <code>[1, 5, 4, 2]</code></li>
+<li>Compare <code>5</code> and <code>4</code> → swap → <code>[1, 4, 5, 2]</code></li>
+<li>Compare <code>5</code> and <code>2</code> → swap → <code>[1, 4, 2, 5]</code></li>
+</ol>
+<p>After the first full pass the largest element (<code>5</code>) is at the end. The next pass can ignore the last position. We continue until the array is ordered.</p>
+<p>Practical optimization: if a whole pass makes no swaps, the array is already sorted and we can stop early. In the code below that is the <code>swapped</code> flag.</p>
+<pre><code class="language-java">public static void bubbleSort(int[] a) {
+    int n = a.length;
+    for (int i = 0; i &lt; n - 1; i++) {
+        boolean swapped = false;
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                int tmp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = tmp;
+                swapped = true;
+            }
+        }
+        if (!swapped) break; // nothing left to fix
+    }
+}
+</code></pre>
+<p>Properties:</p>
+<ul>
+<li>complexity: <code>O(n²)</code> average and worst; with <code>swapped</code> — <code>O(n)</code> best (already sorted);</li>
+<li>memory: <code>O(1)</code> (in-place);</li>
+<li>stable — equal elements do not jump over each other when only adjacent swaps are used.</li>
+</ul>
+<p><strong>Important:</strong> real projects almost never use Bubble Sort. Its value is educational: it makes comparisons and swaps easy to see. In production use a library sort.</p>
+<hr />
+
+<h3>1.4. Selection Sort</h3>
+<p>Selection Sort works differently: on each step we <strong>select</strong> the minimum from the unsorted suffix and place it at the current index.</p>
+<p>For <code>[5, 1, 4, 2]</code>:</p>
+<ol>
+<li>find the minimum in the whole array → <code>1</code>, swap with the first → <code>[1, 5, 4, 2]</code>;</li>
+<li>find the minimum in the tail <code>[5, 4, 2]</code> → <code>2</code>, place it second → <code>[1, 2, 4, 5]</code>;</li>
+<li>finish the remaining comparisons on the tail.</li>
+</ol>
+<pre><code class="language-java">public static void selectionSort(int[] a) {
+    int n = a.length;
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (a[j] &lt; a[minIdx]) {
+                minIdx = j;
+            }
+        }
+        int tmp = a[i];
+        a[i] = a[minIdx];
+        a[minIdx] = tmp;
+    }
+}
+</code></pre>
+<p>Properties:</p>
+<ul>
+<li>complexity: <strong>always</strong> <code>O(n²)</code> — the number of comparisons barely depends on input order;</li>
+<li>memory: <code>O(1)</code>;</li>
+<li>usually <strong>unstable</strong>: a long-distance swap may break the order of equal elements.</li>
+</ul>
+<p>The algorithm does few swaps (<code>O(n)</code>), but still many comparisons. In practice it is rarely better than Insertion Sort and almost never needed instead of <code>Arrays.sort</code>.</p>
+<hr />
+
+<h3>1.5. Insertion Sort</h3>
+<p>Insertion Sort is easy to picture as sorting cards in your hand: the left part is already ordered; you take the next card and <strong>insert</strong> it in the right place, shifting larger elements to the right.</p>
+<p>Example for <code>[5, 1, 4, 2]</code>:</p>
+<ol>
+<li>take <code>1</code>, shift <code>5</code> → <code>[1, 5, 4, 2]</code>;</li>
+<li>take <code>4</code>, shift <code>5</code> → <code>[1, 4, 5, 2]</code>;</li>
+<li>take <code>2</code>, shift <code>5</code> and <code>4</code> → <code>[1, 2, 4, 5]</code>.</li>
+</ol>
+<pre><code class="language-java">public static void insertionSort(int[] a) {
+    for (int i = 1; i &lt; a.length; i++) {
+        int key = a[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; a[j] &gt; key) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}
+</code></pre>
+<p>Properties:</p>
+<ul>
+<li>complexity: <code>O(n²)</code> average/worst; <code>O(n)</code> on nearly sorted data — the algorithm is <strong>adaptive</strong>;</li>
+<li>memory: <code>O(1)</code>;</li>
+<li>stable (if you shift only strictly greater elements, as above: <code>a[j] &gt; key</code>, not <code>&gt;=</code>).</li>
+</ul>
+<p><strong>Important:</strong> that is why Insertion Sort often lives “inside” stronger algorithms. TimSort in the JDK finishes short runs with insertion sort — on small <code>n</code>, simple algorithms with small constants beat “theoretically better” ones.</p>
+<hr />
+
+<h3>1.6. Merge Sort</h3>
+<p>Merge Sort is a classic <strong>divide and conquer</strong> strategy. Instead of repeatedly comparing neighbors, we:</p>
+<ol>
+<li><strong>Divide</strong> — split the array in half;</li>
+<li><strong>Conquer</strong> — recursively sort the left and right halves;</li>
+<li><strong>Combine</strong> — <em>merge</em> two already sorted halves into one ordered array.</li>
+</ol>
+<p>The key operation is <code>merge</code>. Imagine two sorted lists: <code>[1, 5]</code> and <code>[2, 4]</code>. Look at the current heads and always take the smaller one:</p>
+<ul>
+<li><code>1 &lt; 2</code> → take 1;</li>
+<li><code>5 &gt; 2</code> → take 2;</li>
+<li><code>5 &gt; 4</code> → take 4;</li>
+<li>5 remains → result <code>[1, 2, 4, 5]</code>.</li>
+</ul>
+<pre><code class="language-java">public static void mergeSort(int[] a) {
+    if (a.length &lt; 2) return;
+    int mid = a.length / 2;
+    int[] left = Arrays.copyOfRange(a, 0, mid);
+    int[] right = Arrays.copyOfRange(a, mid, a.length);
+    mergeSort(left);
+    mergeSort(right);
+    merge(a, left, right);
+}
+
+private static void merge(int[] a, int[] left, int[] right) {
+    int i = 0, j = 0, k = 0;
+    while (i &lt; left.length &amp;&amp; j &lt; right.length) {
+        if (left[i] &lt;= right[j]) a[k++] = left[i++];
+        else a[k++] = right[j++];
+    }
+    while (i &lt; left.length) a[k++] = left[i++];
+    while (j &lt; right.length) a[k++] = right[j++];
+}
+</code></pre>
+<p>Properties:</p>
+<ul>
+<li>complexity: always <code>O(n log n)</code> — predictable even in the worst case;</li>
+<li>memory: usually <code>O(n)</code> for auxiliary arrays;</li>
+<li>stable (if on equality you take from the left half first — the <code>&lt;=</code> condition above).</li>
+</ul>
+<p>Merge Sort is valued where time guarantees and stability matter: large data, external sorting (when the array does not fit in RAM), stable sorting of objects.</p>
+<hr />
+
+<h3>1.7. Quick Sort</h3>
+<p>Quick Sort also uses divide and conquer, but combining is almost free. The idea:</p>
+<ol>
+<li>choose a pivot;</li>
+<li>rearrange so that smaller elements are on the left and larger on the right (<strong>partition</strong>);</li>
+<li>recursively sort the left and right parts.</li>
+</ol>
+<p>After partition the pivot is already in its final position — an important difference from Merge Sort.</p>
+<p>Below is the classic Lomuto scheme (pivot = rightmost element of the range):</p>
+<pre><code class="language-java">public static void quickSort(int[] a, int low, int high) {
+    if (low &gt;= high) return;
+    int p = partition(a, low, high);
+    quickSort(a, low, p - 1);
+    quickSort(a, p + 1, high);
+}
+
+private static int partition(int[] a, int low, int high) {
+    int pivot = a[high];
+    int i = low;
+    for (int j = low; j &lt; high; j++) {
+        if (a[j] &lt; pivot) {
+            int tmp = a[i];
+            a[i] = a[j];
+            a[j] = tmp;
+            i++;
+        }
+    }
+    int tmp = a[i];
+    a[i] = a[high];
+    a[high] = tmp;
+    return i;
+}
+</code></pre>
+<p>Properties:</p>
+<ul>
+<li>average <code>O(n log n)</code> — often very fast in practice thanks to cache locality;</li>
+<li>worst <code>O(n²)</code> — e.g. already sorted input and a bad pivot (always the edge element);</li>
+<li>memory: usually <code>O(log n)</code> for the recursion stack (data sorted in-place);</li>
+<li>classic implementations are usually <strong>unstable</strong>.</li>
+</ul>
+<p><strong>Important:</strong> you should be able to explain Quick Sort’s worst case. If every split is maximally unbalanced (one part empty, the other size <code>n-1</code>), you get both <code>O(n²)</code> time and recursion depth <code>O(n)</code> — risk of <code>StackOverflowError</code>. Mitigations: random pivot, median-of-three, dual-pivot, depth limits with a fallback algorithm (introsort).</p>
+<hr />
+
+<h3>1.8. Comparing the algorithms</h3>
+<p>A summary table is a handy cheat sheet, but remember: constants, CPU cache, and data shape also affect real time.</p>
+<table>
+<thead>
+<tr><th>Algorithm</th><th>Average</th><th>Worst</th><th>Memory</th><th>Stable</th></tr>
+</thead>
+<tbody>
+<tr><td>Bubble Sort</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>yes</td></tr>
+<tr><td>Selection Sort</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>usually no</td></tr>
+<tr><td>Insertion Sort</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>yes</td></tr>
+<tr><td>Merge Sort</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n)</code></td><td>yes</td></tr>
+<tr><td>Quick Sort</td><td><code>O(n log n)</code></td><td><code>O(n²)</code></td><td><code>O(log n)</code></td><td>usually no</td></tr>
+</tbody>
+</table>
+<p><strong>Practical rule:</strong></p>
+<ul>
+<li>for learning — understand all five and be able to write basic versions;</li>
+<li>for production — almost always use a library sort (<code>Arrays.sort</code> / <code>List.sort</code>), not a hand-rolled one.</li>
+</ul>
+<hr />
+
+<h3>1.9. Sorting in Java: <code>Arrays.sort</code> and <code>List.sort</code></h3>
+<p>In everyday Java you almost always call a ready-made API:</p>
+<pre><code class="language-java">int[] nums = {5, 1, 4, 2};
+Arrays.sort(nums); // [1, 2, 4, 5]
+
+List&lt;String&gt; names = new ArrayList&lt;&gt;(List.of("Bob", "Anna", "Carl"));
+names.sort(String::compareToIgnoreCase);
+
+// custom comparator: by string length
+names.sort(Comparator.comparingInt(String::length));
+</code></pre>
+<p>Key JDK points to remember:</p>
+<ul>
+<li>for <strong>primitives</strong> (<code>int[]</code>, <code>long[]</code>…) a highly optimized algorithm is used (in modern JDKs — Dual-Pivot QuickSort variants);</li>
+<li>for <strong>objects</strong> — usually <strong>TimSort</strong> (Merge Sort + Insertion Sort hybrid), and it is <strong>stable</strong>;</li>
+<li>so <code>Arrays.sort(Object[])</code> / sorting object lists preserves equal-element order, while a naive textbook QuickSort does not.</li>
+</ul>
+<p><strong>Important:</strong> if you need stability (multi-key sorting, business order of equal records), rely on object sorting in the JDK or write one comparator with <code>thenComparing</code>, not a chain of unstable sorts.</p>
+<hr />
+
+<h3>1.10. Advanced level: Middle/Senior</h3>
+<p>This section covers nuances that usually appear in interviews and real systems.</p>
+<p><strong>1. Why naive QuickSort is dangerous in the worst case</strong></p>
+<p>If the pivot is always an edge element and the input is already sorted, the split is maximally unbalanced. Recursion then costs <code>O(n²)</code> with stack depth <code>O(n)</code>. Production implementations use random pivot, median-of-three, dual-pivot, and/or depth limits with a heap-sort fallback (introsort).</p>
+<p><strong>2. TimSort — why objects in the JDK use it</strong></p>
+<p>Real data is often partly ordered: it contains runs. TimSort finds those runs, merges them, and finishes short pieces with insertion sort. That yields stability, good adaptivity, and an <code>O(n log n)</code> worst-case guarantee.</p>
+<p><strong>3. Stability and multi-key sorting</strong></p>
+<pre><code class="language-java">// Correct only if the second sort is stable
+people.sort(Comparator.comparingInt(Person::age));
+people.sort(Comparator.comparing(Person::name));
+
+// Safer — one comparator:
+people.sort(Comparator.comparing(Person::name)
+        .thenComparingInt(Person::age));
+</code></pre>
+<p><strong>4. Parallel sort</strong></p>
+<pre><code class="language-java">Arrays.parallelSort(largeArray);
+</code></pre>
+<p><code>Arrays.parallelSort</code> uses Fork/Join and helps on large arrays and multi-core CPUs. On small data parallel overhead can make it slower than plain <code>Arrays.sort</code>.</p>
+<p><strong>5. When you cannot just call <code>sort</code></strong></p>
+<ul>
+<li>online order (streaming data) — heap / <code>PriorityQueue</code>;</li>
+<li>data does not fit in RAM — external merge sort;</li>
+<li>only top-K is needed — often a heap is enough, not a full sort.</li>
+</ul>
+<hr />
+
+<h3>1.11. Key terms</h3>
+<table>
+<thead>
+<tr><th>Term</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>In-place</td><td>Uses constant or logarithmic extra memory</td></tr>
+<tr><td>Stability</td><td>Preserves relative order of equal elements</td></tr>
+<tr><td>Pivot</td><td>The reference element in Quick Sort</td></tr>
+<tr><td>Partition</td><td>Splitting the array around the pivot</td></tr>
+<tr><td>Divide and Conquer</td><td>“Split → solve → combine”</td></tr>
+<tr><td>TimSort</td><td>Hybrid stable algorithm for objects in the JDK</td></tr>
+<tr><td>Big O</td><td>Asymptotic growth of the number of operations</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>1.12. Short summary</h3>
+<ul>
+<li>Sorting orders data and underpins search, display, and many other algorithms.</li>
+<li>Evaluate algorithms by time, memory, stability, and adaptivity — not only by average Big O.</li>
+<li>Bubble / Selection / Insertion are <code>O(n²)</code> and useful for understanding; Insertion shines on small and nearly sorted arrays.</li>
+<li>Merge Sort gives stable <code>O(n log n)</code> with extra <code>O(n)</code> memory.</li>
+<li>Quick Sort averages <code>O(n log n)</code>, but you must explain and mitigate the <code>O(n²)</code> worst case.</li>
+<li>In Java use <code>Arrays.sort</code> / <code>List.sort</code> in practice; object sorting relies on TimSort stability.</li>
+<li>At Senior level: dual-pivot / TimSort, multi-key stability, <code>parallelSort</code>, top-K, and external sorting.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Next topic:</em> <strong>Searching Algorithms</strong> — linear and binary search, when to use which, and how this connects to sorted data.
+      </div>
