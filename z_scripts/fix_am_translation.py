@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
+from pathlib import Path
 import re
 
-path = r"Tasks/001 Java programming language/AM/01_introduction_to_programming_tasks_AM.html"
+ROOT = Path(__file__).resolve().parent.parent
+path = ROOT / "Tasks" / "001 Java programming language" / "AM" / "01_introduction_to_programming_tasks_AM.html"
 
 with open(path, "r", encoding="utf-8") as f:
     content = f.read()

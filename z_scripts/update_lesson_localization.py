@@ -1,7 +1,8 @@
 from pathlib import Path
 import re
 
-root = Path(r"c:\Users\Karen\OneDrive\Рабочий стол\Լյով\ATMK DASYNTAC_JAVA\Sait_Project\lessons\001 Java programming language")
+ROOT = Path(__file__).resolve().parent.parent
+root = ROOT / "lessons" / "001 Java programming language"
 files = sorted([p for p in root.rglob('*.html') if p.parent.name in {'RU', 'EN', 'AM'}])
 
 new_script = '''<script>

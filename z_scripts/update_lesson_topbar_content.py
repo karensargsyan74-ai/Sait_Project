@@ -1,7 +1,8 @@
 from pathlib import Path
 import re
 
-root = Path(__file__).resolve().parent / "lessons" / "001 Java programming language"
+ROOT = Path(__file__).resolve().parent.parent
+root = ROOT / "lessons" / "001 Java programming language"
 
 labels = {
     "RU": {

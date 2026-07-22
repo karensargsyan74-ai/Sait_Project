@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-path = r"Tasks/001 Java programming language/AM/01_introduction_to_programming_tasks_AM.html"
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+path = ROOT / "Tasks" / "001 Java programming language" / "AM" / "01_introduction_to_programming_tasks_AM.html"
 
 # Complete corrected Armenian content for tasks section (from line 271)
 body = r'''      <div class="task task-theory">
