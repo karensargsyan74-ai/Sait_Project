@@ -1,0 +1,261 @@
+      <h1>Module 2: Algorithms &amp; Data Structure (tasks)</h1>
+      <h2>Hash-Based Structures<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Хеш-структуры</span></h2>
+
+      <h3>Questions</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 1</div>
+            <p class="task-text">Describe the path of a key in a hash table: from key to value. What is a bucket, and why do we need a hash function? Why is “average <code>O(1)</code>” not a guarantee for every operation?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Show answer</button>
+        <div id="ans1" class="answer" role="region" aria-label="Answer to question 1">
+          <strong>Answer:</strong> Key → <code>hash(k)</code> → index in the bucket array → search/insert in the bucket → value. A bucket is an array slot that may hold several keys. The hash spreads keys across indexes. Average <code>O(1)</code> assumes good distribution and a moderate load factor; a bad hash or overloaded buckets raises cost (long chains).
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 2</div>
+            <p class="task-text">What is a collision? How does a modern JDK <code>HashMap</code> handle long chains in a bucket? Why is capacity = 4 with many keys mapping to one index bad for <code>get</code>?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Show answer</button>
+        <div id="ans2" class="answer" role="region" aria-label="Answer to question 2">
+          <strong>Answer:</strong> A collision — different keys get the same bucket index (normal). In the JDK — node chains; a long chain (with sufficient capacity) may <strong>treeify</strong> into a tree so it does not degrade to <code>O(n)</code>. Small capacity + one index → everything in one bucket → <code>get</code> scans the chain linearly.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 3</div>
+            <p class="task-text">What is the load factor? What is the default for <code>HashMap</code>? Why set an initial capacity when you roughly know how many keys you will store?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Show answer</button>
+        <div id="ans3" class="answer" role="region" aria-label="Answer to question 3">
+          <strong>Answer:</strong> Load factor — fill threshold (size / capacity); when exceeded, the table grows (resize). Default ≈ <code>0.75</code>: a memory vs collision trade-off. A known capacity up front cuts expensive resizes during warm-up.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 4</div>
+            <p class="task-text">State the <code>equals</code>/<code>hashCode</code> contract. What happens if two objects equal by <code>equals</code> have different <code>hashCode</code> values? Why is a mutable key after <code>put</code> a trap?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Show answer</button>
+        <div id="ans4" class="answer" role="region" aria-label="Answer to question 4">
+          <strong>Answer:</strong> If <code>a.equals(b)</code>, then <code>a.hashCode() == b.hashCode()</code> is required; the same hash does not imply equality. Different hashes for “equal” keys → different buckets → the map treats them as different (“put but can’t find”). Change a hash-relevant field after <code>put</code> → lookup goes to a new bucket while the entry sits in the old one.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 5</div>
+            <p class="task-text">When choose <code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, <code>HashSet</code>? How is <code>HashSet</code> related to <code>HashMap</code> internally?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Show answer</button>
+        <div id="ans5" class="answer" role="region" aria-label="Answer to question 5">
+          <strong>Answer:</strong>
+          <ul>
+            <li><strong>HashMap</strong> — fast exact lookup, order not needed;</li>
+            <li><strong>LinkedHashMap</strong> — insertion order on iteration;</li>
+            <li><strong>TreeMap</strong> — sorted order / key ranges;</li>
+            <li><strong>HashSet</strong> — set of unique elements.</li>
+          </ul>
+          <p style="margin-top:10px;"><code>HashSet</code> is essentially a <code>HashMap</code> where the element is the key and the value is a dummy; the same <code>equals</code>/<code>hashCode</code> rules apply.</p>
+        </div>
+      </div>
+
+      <h3>Practice — write the code</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 1</div>
+            <p class="task-text">Write <code>Map&lt;String, Integer&gt; wordCount(String[] words)</code> — frequency of each word. Use <code>HashMap</code> and <code>merge</code> or <code>getOrDefault</code>. Example: <code>{"a","b","a"}</code> → <code>a→2, b→1</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Show answer</button>
+        <div id="ans6" class="answer" role="region" aria-label="Answer to task 1">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static Map&lt;String, Integer&gt; wordCount(String[] words) {
+    Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();
+    for (String w : words) {
+        m.merge(w, 1, Integer::sum);
+    }
+    return m;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 2</div>
+            <p class="task-text">Write <code>boolean hasUniqueChars(String s)</code> — are all characters in the string unique? Use <code>HashSet&lt;Character&gt;</code>. Empty string → <code>true</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Show answer</button>
+        <div id="ans7" class="answer" role="region" aria-label="Answer to task 2">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static boolean hasUniqueChars(String s) {
+    Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
+    for (char c : s.toCharArray()) {
+        if (!seen.add(c)) return false;
+    }
+    return true;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 3</div>
+            <p class="task-text">Given the class:</p>
+<pre><code class="language-java">class UserId {
+    final int id;
+    UserId(int id) { this.id = id; }
+}</code></pre>
+            <p class="task-text">Override <code>equals</code> and <code>hashCode</code> so two <code>UserId</code>s with the same <code>id</code> are one key in a <code>HashMap</code>. Only field: <code>id</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Show answer</button>
+        <div id="ans8" class="answer" role="region" aria-label="Answer to task 3">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">class UserId {
+    final int id;
+    UserId(int id) { this.id = id; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof UserId)) return false;
+        return id == ((UserId) o).id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 4</div>
+            <p class="task-text">Write <code>List&lt;String&gt; firstUniqueOrder(String[] items)</code>: return elements in order of <em>first</em> appearance, without duplicates. Hint: <code>LinkedHashSet</code> or <code>LinkedHashMap</code>.</p>
+            <p class="task-text">Example: <code>{"b","a","b","c","a"}</code> → <code>["b","a","c"]</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Show answer</button>
+        <div id="ans9" class="answer" role="region" aria-label="Answer to task 4">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static List&lt;String&gt; firstUniqueOrder(String[] items) {
+    return new ArrayList&lt;&gt;(new LinkedHashSet&lt;&gt;(Arrays.asList(items)));
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Invent an algorithm and write the code</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 5</div>
+            <p class="task-text"><strong>Problem:</strong> given two int arrays. Return <code>true</code> if they contain the <strong>same multiset of values</strong> (same frequencies), otherwise <code>false</code>. Order does not matter. Use a frequency hash map (no sorting — practice with maps).</p>
+            <p class="task-text">Example: <code>{1,2,2,3}</code> and <code>{3,2,1,2}</code> → <code>true</code>; <code>{1,2}</code> and <code>{1,1,2}</code> → <code>false</code>.</p>
+            <p class="task-text">Write <code>boolean sameMultiset(int[] a, int[] b)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Show answer</button>
+        <div id="ans10" class="answer" role="region" aria-label="Answer to task 5">
+          <p><strong>Idea:</strong> count frequencies of one array, subtract the other’s; all counters must end at zero (and lengths equal).</p>
+<pre><code class="language-java">static boolean sameMultiset(int[] a, int[] b) {
+    if (a.length != b.length) return false;
+    Map&lt;Integer, Integer&gt; freq = new HashMap&lt;&gt;();
+    for (int x : a) freq.merge(x, 1, Integer::sum);
+    for (int x : b) {
+        Integer c = freq.get(x);
+        if (c == null) return false;
+        if (c == 1) freq.remove(x);
+        else freq.put(x, c - 1);
+    }
+    return freq.isEmpty();
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 6</div>
+            <p class="task-text"><strong>Problem:</strong> given an int array and a <code>target</code> sum. Find the <strong>indexes of two different</strong> elements that sum to <code>target</code> (exactly one pair is guaranteed). Need average <code>O(n)</code>: one pass with a <code>HashMap</code> “value → index”.</p>
+            <p class="task-text">Example: <code>{2, 7, 11, 15}</code>, <code>target = 9</code> → <code>{0, 1}</code>.</p>
+            <p class="task-text">Write <code>int[] twoSum(int[] nums, int target)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Show answer</button>
+        <div id="ans11" class="answer" role="region" aria-label="Answer to task 6">
+          <p><strong>Idea:</strong> for current <code>x</code>, check whether <code>target - x</code> was seen; if yes — return the index pair; else remember <code>x</code>.</p>
+<pre><code class="language-java">static int[] twoSum(int[] nums, int target) {
+    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        int need = target - nums[i];
+        if (seen.containsKey(need)) {
+            return new int[]{seen.get(need), i};
+        }
+        seen.put(nums[i], i);
+    }
+    throw new IllegalArgumentException("no pair");
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 7</div>
+            <p class="task-text"><strong>Problem:</strong> given an array of strings. Group <strong>anagrams</strong>: words made of the same letters (order ignored) go in one group. Return the list of groups (order of groups/words does not matter for the idea).</p>
+            <p class="task-text">Example: <code>{"eat","tea","tan","ate","nat","bat"}</code> → groups like <code>{eat,tea,ate}</code>, <code>{tan,nat}</code>, <code>{bat}</code>.</p>
+            <p class="task-text">Write <code>List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] words)</code>. Map key — e.g. the sorted letter string.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Show answer</button>
+        <div id="ans12" class="answer" role="region" aria-label="Answer to task 7">
+          <p><strong>Idea:</strong> canonical anagram key = letters sorted; all words with the same key share one group in a <code>HashMap</code>.</p>
+<pre><code class="language-java">static List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] words) {
+    Map&lt;String, List&lt;String&gt;&gt; groups = new HashMap&lt;&gt;();
+    for (String w : words) {
+        char[] cs = w.toCharArray();
+        Arrays.sort(cs);
+        String key = new String(cs);
+        groups.computeIfAbsent(key, k -&gt; new ArrayList&lt;&gt;()).add(w);
+    }
+    return new ArrayList&lt;&gt;(groups.values());
+}</code></pre>
+        </div>
+      </div>

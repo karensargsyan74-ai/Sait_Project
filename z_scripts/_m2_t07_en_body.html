@@ -1,0 +1,247 @@
+      <h1>Module 2: Algorithms &amp; Data Structure (tasks)</h1>
+      <h2>Data structure in Java<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Структуры данных в Java</span></h2>
+
+      <h3>Questions</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 1</div>
+            <p class="task-text">Why declare a variable with an interface type (<code>List</code>, <code>Map</code>) and create a concrete implementation? Give a correct declaration example for a list and for a map.</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Show answer</button>
+        <div id="ans1" class="answer" role="region" aria-label="Answer to question 1">
+          <strong>Answer:</strong> Code depends on the operations <em>contract</em>, not a concrete class — easier to swap implementations (tests, performance) without rewriting the API. Example: <code>List&lt;String&gt; names = new ArrayList&lt;&gt;();</code>, <code>Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();</code>.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 2</div>
+            <p class="task-text">Name the four main Collections Framework “families” from the lesson (<code>List</code>, <code>Set</code>, <code>Queue</code>/<code>Deque</code>, <code>Map</code>) and for each give one typical implementation and the core contract idea. Why is <code>Map</code> not a subclass of <code>Collection</code>?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Show answer</button>
+        <div id="ans2" class="answer" role="region" aria-label="Answer to question 2">
+          <strong>Answer:</strong>
+          <ul>
+            <li><strong>List</strong> — order + index (<code>ArrayList</code>);</li>
+            <li><strong>Set</strong> — uniqueness (<code>HashSet</code>);</li>
+            <li><strong>Queue/Deque</strong> — FIFO/LIFO (<code>ArrayDeque</code>);</li>
+            <li><strong>Map</strong> — key → value (<code>HashMap</code>).</li>
+          </ul>
+          <p style="margin-top:10px;"><code>Map</code> stores pairs, not “plain elements”, so it sits outside the <code>Collection</code> hierarchy.</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 3</div>
+            <p class="task-text">Build a “30-second decision tree”: when <code>HashMap</code> vs <code>LinkedHashMap</code> vs <code>TreeMap</code>; when <code>ArrayList</code>; when <code>ArrayDeque</code>; when <code>PriorityQueue</code>.</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Show answer</button>
+        <div id="ans3" class="answer" role="region" aria-label="Answer to question 3">
+          <strong>Answer:</strong> Need key–value pairs → Map: sorted keys → <code>TreeMap</code>; insertion order → <code>LinkedHashMap</code>; otherwise → <code>HashMap</code>. Sequence with index → <code>ArrayList</code>. Stack/queue → <code>ArrayDeque</code>. Always min/max priority → <code>PriorityQueue</code>.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 4</div>
+            <p class="task-text">Why is <code>Arrays.asList(...)</code> a trap for beginners? How does <code>List.of</code> differ from a normal <code>ArrayList</code>? What is a fail-fast iterator?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Show answer</button>
+        <div id="ans4" class="answer" role="region" aria-label="Answer to question 4">
+          <strong>Answer:</strong> <code>Arrays.asList</code> — fixed-size list over an array: <code>add</code>/<code>remove</code> throw (use <code>new ArrayList&lt;&gt;(...)</code>). <code>List.of</code> — unmodifiable factory (often no <code>null</code>). Fail-fast: changing the collection structure during for-each “beside” the iterator → <code>ConcurrentModificationException</code>.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 5</div>
+            <p class="task-text">How do <code>Collections.sort</code> / <code>list.sort</code> and <code>Collections.binarySearch</code> connect the Collections Framework to the algorithms from modules 1–3? What is the required precondition for binary search on a list?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Show answer</button>
+        <div id="ans5" class="answer" role="region" aria-label="Answer to question 5">
+          <strong>Answer:</strong> Structures hold data; <code>Collections</code>/<code>Arrays</code> provide ready sorting and search on top (like the sorting/searching lessons). <code>binarySearch</code> needs a <strong>sorted</strong> list — otherwise the result is meaningless, with no compile error.
+        </div>
+      </div>
+
+      <h3>Practice — write the code</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 1</div>
+            <p class="task-text">Write <code>List&lt;String&gt; sortedCopy(List&lt;String&gt; src)</code>: return a <em>new</em> list with the same elements in natural order, without mutating the original. Use <code>ArrayList</code> + <code>sort</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Show answer</button>
+        <div id="ans6" class="answer" role="region" aria-label="Answer to task 1">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static List&lt;String&gt; sortedCopy(List&lt;String&gt; src) {
+    List&lt;String&gt; copy = new ArrayList&lt;&gt;(src);
+    copy.sort(null); // natural order
+    return copy;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 2</div>
+            <p class="task-text">Write <code>Set&lt;Integer&gt; intersection(Set&lt;Integer&gt; a, Set&lt;Integer&gt; b)</code> — a new set of common elements, without changing <code>a</code> or <code>b</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Show answer</button>
+        <div id="ans7" class="answer" role="region" aria-label="Answer to task 2">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static Set&lt;Integer&gt; intersection(Set&lt;Integer&gt; a, Set&lt;Integer&gt; b) {
+    Set&lt;Integer&gt; r = new HashSet&lt;&gt;(a);
+    r.retainAll(b);
+    return r;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 3</div>
+            <p class="task-text">Using only <code>Deque&lt;Integer&gt;</code> on <code>ArrayDeque</code>, write <code>void push(Deque&lt;Integer&gt; st, int x)</code> and <code>int pop(Deque&lt;Integer&gt; st)</code> as a stack (LIFO). Do not use the <code>Stack</code> class.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Show answer</button>
+        <div id="ans8" class="answer" role="region" aria-label="Answer to task 3">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static void push(Deque&lt;Integer&gt; st, int x) {
+    st.push(x); // or addFirst / addLast — stay consistent
+}
+
+static int pop(Deque&lt;Integer&gt; st) {
+    return st.pop();
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 4</div>
+            <p class="task-text">Given a sorted <code>List&lt;Integer&gt;</code>. Write <code>int indexOfSorted(List&lt;Integer&gt; list, int key)</code> via <code>Collections.binarySearch</code>: if found — return the index; if not — return <code>-1</code> (not the raw negative insertion point).</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Show answer</button>
+        <div id="ans9" class="answer" role="region" aria-label="Answer to task 4">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static int indexOfSorted(List&lt;Integer&gt; list, int key) {
+    int i = Collections.binarySearch(list, key);
+    return i &gt;= 0 ? i : -1;
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Invent an algorithm and write the code</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 5</div>
+            <p class="task-text"><strong>Problem:</strong> implement a simple “insertion-order cache”: a class with <code>void put(String k, String v)</code>, <code>String get(String k)</code>, <code>List&lt;String&gt; keysInOrder()</code>. Inside — <code>LinkedHashMap</code> (insertion order on iteration).</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Show answer</button>
+        <div id="ans10" class="answer" role="region" aria-label="Answer to task 5">
+          <p><strong>Idea:</strong> <code>LinkedHashMap</code> combines fast lookup with a predictable key order when iterating.</p>
+<pre><code class="language-java">class InsertOrderCache {
+    private final Map&lt;String, String&gt; map = new LinkedHashMap&lt;&gt;();
+
+    void put(String k, String v) { map.put(k, v); }
+
+    String get(String k) { return map.get(k); }
+
+    List&lt;String&gt; keysInOrder() {
+        return new ArrayList&lt;&gt;(map.keySet());
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 6</div>
+            <p class="task-text"><strong>Problem:</strong> given a <code>List&lt;String&gt;</code> (duplicates allowed; ignore <code>null</code>). Return elements that appear <strong>more than once</strong>, in order of the <em>first</em> time each was seen as a duplicate. Use a mix of structures (e.g. <code>HashSet</code> + <code>LinkedHashSet</code>).</p>
+            <p class="task-text">Example: <code>["a","b","a","c","b","a"]</code> → <code>["a","b"]</code>.</p>
+            <p class="task-text">Write <code>List&lt;String&gt; duplicatesInOrder(List&lt;String&gt; list)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Show answer</button>
+        <div id="ans11" class="answer" role="region" aria-label="Answer to task 6">
+          <p><strong>Idea:</strong> <code>seen</code> — already encountered; <code>dups</code> — LinkedHashSet for unique duplicates in order of first reappearance.</p>
+<pre><code class="language-java">static List&lt;String&gt; duplicatesInOrder(List&lt;String&gt; list) {
+    Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+    Set&lt;String&gt; dups = new LinkedHashSet&lt;&gt;();
+    for (String s : list) {
+        if (!seen.add(s)) dups.add(s);
+    }
+    return new ArrayList&lt;&gt;(dups);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 7</div>
+            <p class="task-text"><strong>Problem:</strong> model a priority task queue: the <em>smaller</em> the priority number, the sooner it runs. Class with <code>void offer(String task, int priority)</code> and <code>String poll()</code> (return the task or <code>null</code> if empty). Inside — <code>PriorityQueue</code> with a priority comparator.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Show answer</button>
+        <div id="ans12" class="answer" role="region" aria-label="Answer to task 7">
+          <p><strong>Idea:</strong> store (task, priority) pairs; heap head = minimum priority.</p>
+<pre><code class="language-java">class PriorityTasks {
+    private static class Item {
+        final String task;
+        final int priority;
+        Item(String task, int priority) {
+            this.task = task;
+            this.priority = priority;
+        }
+    }
+
+    private final PriorityQueue&lt;Item&gt; pq =
+        new PriorityQueue&lt;&gt;(Comparator.comparingInt(i -&gt; i.priority));
+
+    void offer(String task, int priority) {
+        pq.offer(new Item(task, priority));
+    }
+
+    String poll() {
+        Item it = pq.poll();
+        return it == null ? null : it.task;
+    }
+}</code></pre>
+        </div>
+      </div>

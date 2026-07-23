@@ -1,0 +1,294 @@
+      <h1>Module 2: Algorithms &amp; Data Structure (tasks)</h1>
+      <h2>Linear Data Structures<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Линейные структуры данных</span></h2>
+
+      <h3>Questions</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 1</div>
+            <p class="task-text">What does a “linear” data structure mean? List the main kinds from the lesson (array, dynamic array, linked list, stack, queue, deque) and for each give one typical operation or access discipline.</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Show answer</button>
+        <div id="ans1" class="answer" role="region" aria-label="Answer to question 1">
+          <strong>Answer:</strong> Elements form a sequence: each (except the ends) has a previous and next by position/link.
+          <ul>
+            <li><strong>Array</strong> — index access <code>O(1)</code>;</li>
+            <li><strong>ArrayList</strong> — grow at the end (amortized <code>O(1)</code>);</li>
+            <li><strong>LinkedList</strong> — insert/remove at ends when the node is known;</li>
+            <li><strong>Stack</strong> — LIFO (<code>push</code>/<code>pop</code>);</li>
+            <li><strong>Queue</strong> — FIFO (<code>offer</code>/<code>poll</code>);</li>
+            <li><strong>Deque</strong> — operations at both ends.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 2</div>
+            <p class="task-text">Why is <code>add</code> at the end of an <code>ArrayList</code> considered amortized <code>O(1)</code> even though a resize can cost <code>O(n)</code>? How does capacity differ from size?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Show answer</button>
+        <div id="ans2" class="answer" role="region" aria-label="Answer to question 2">
+          <strong>Answer:</strong> Inside there is a plain array. When it is full, a larger array is allocated and elements are copied (<code>O(n)</code>), but that is rare. Over a series of <code>n</code> adds the total copy cost stays linear → average per operation is <code>O(1)</code>. <strong>size</strong> — how many elements are actually used; <strong>capacity</strong> — length of the internal array (room for future <code>add</code>s).
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 3</div>
+            <p class="task-text">Why is index access <code>get(i)</code> on a <code>LinkedList</code> <code>O(n)</code>? Why is <code>add(i, x)</code> usually <code>O(n)</code> as well, even though “insert via a link” is cheap?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Show answer</button>
+        <div id="ans3" class="answer" role="region" aria-label="Answer to question 3">
+          <strong>Answer:</strong> There is no address formula: reaching the i-th node means walking links. Inserting after an <em>already known</em> node is <code>O(1)</code>, but <code>add(i, x)</code> must find that node first → search dominates and yields <code>O(n)</code>. The win appears when you work through an iterator and already hold the position.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 4</div>
+            <p class="task-text">Explain LIFO vs FIFO. Give one everyday and one programming example for a stack and for a queue. Which structure does modern Java prefer instead of the legacy <code>Stack</code> class?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Show answer</button>
+        <div id="ans4" class="answer" role="region" aria-label="Answer to question 4">
+          <strong>Answer:</strong>
+          <ul>
+            <li><strong>LIFO (stack):</strong> a pile of plates; bracket matching / DFS / call stack.</li>
+            <li><strong>FIFO (queue):</strong> a checkout line; task queue / BFS / message buffer.</li>
+          </ul>
+          <p style="margin-top:10px;">Prefer <code>ArrayDeque</code> over <code>Stack</code> (as a stack via <code>push</code>/<code>pop</code> or <code>addLast</code>/<code>removeLast</code>).</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 5</div>
+            <p class="task-text">When is <code>ArrayList</code> a good choice, and when a raw array or <code>ArrayDeque</code>? Why is <code>ArrayList</code> often faster than <code>LinkedList</code> in practice even where Big O “favors” the list?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Show answer</button>
+        <div id="ans5" class="answer" role="region" aria-label="Answer to question 5">
+          <strong>Answer:</strong>
+          <ul>
+            <li><strong>ArrayList</strong> — frequent index access, growth at the end;</li>
+            <li><strong>raw array</strong> — fixed size, primitives without boxing;</li>
+            <li><strong>ArrayDeque</strong> — stack / queue / deque in single-threaded code.</li>
+          </ul>
+          <p style="margin-top:10px;"><code>LinkedList</code> jumps around the heap (cache misses) and allocates many small nodes (GC pressure). A contiguous array is CPU-cache friendly — so <code>ArrayList</code> often wins on real data.</p>
+        </div>
+      </div>
+
+      <h3>Practice — write the code</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 1</div>
+            <p class="task-text">Implement an integer stack on an array: <code>void push(int x)</code>, <code>int pop()</code>, <code>int peek()</code>, <code>boolean isEmpty()</code>. When the internal array is full, grow capacity (e.g. ×2). Check: push 1,2,3 → peek → 3; pop → 3; pop → 2.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Show answer</button>
+        <div id="ans6" class="answer" role="region" aria-label="Answer to task 1">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">class IntStack {
+    private int[] a = new int[4];
+    private int size = 0;
+
+    void push(int x) {
+        if (size == a.length) {
+            int[] b = new int[a.length * 2];
+            System.arraycopy(a, 0, b, 0, size);
+            a = b;
+        }
+        a[size++] = x;
+    }
+
+    int pop() {
+        if (size == 0) throw new IllegalStateException("empty");
+        return a[--size];
+    }
+
+    int peek() {
+        if (size == 0) throw new IllegalStateException("empty");
+        return a[size - 1];
+    }
+
+    boolean isEmpty() { return size == 0; }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 2</div>
+            <p class="task-text">Using <code>Queue&lt;String&gt;</code> backed by <code>ArrayDeque</code>, model service: enqueue <code>"A"</code>, <code>"B"</code>, <code>"C"</code>. While not empty — <code>poll</code> and print. What order do you get and why?</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Show answer</button>
+        <div id="ans7" class="answer" role="region" aria-label="Answer to task 2">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+q.offer("A");
+q.offer("B");
+q.offer("C");
+while (!q.isEmpty()) {
+    System.out.println(q.poll());
+}
+// A, then B, then C — FIFO</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 3</div>
+            <p class="task-text">Write <code>void reverse(Deque&lt;Integer&gt; stack)</code> that reverses a stack <em>in place</em> using only one extra queue (<code>Queue</code>) or a second stack (your choice). Show the queue variant.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Show answer</button>
+        <div id="ans8" class="answer" role="region" aria-label="Answer to task 3">
+          <strong>Sample solution</strong> (stack = <code>ArrayDeque</code>, top = <code>peekLast</code>/<code>pollLast</code>):
+<pre><code class="language-java">static void reverse(Deque&lt;Integer&gt; stack) {
+    Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    while (!stack.isEmpty()) q.offer(stack.pollLast());
+    while (!q.isEmpty()) stack.addLast(q.poll());
+}</code></pre>
+          <p style="margin-top:10px;">Idea: popping into a FIFO queue, then pushing back, reverses the order.</p>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 4</div>
+            <p class="task-text">Given an <code>ArrayList&lt;Integer&gt;</code>. Write <code>int removeAllValue(List&lt;Integer&gt; list, int x)</code> — remove all occurrences of <code>x</code> and return how many were removed. Do not create a new list: mutate the same one (iterator or careful compaction).</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Show answer</button>
+        <div id="ans9" class="answer" role="region" aria-label="Answer to task 4">
+          <strong>Sample solution</strong> (two pointers — no holes / extra mid-list shifts):
+<pre><code class="language-java">static int removeAllValue(List&lt;Integer&gt; list, int x) {
+    int w = 0;
+    for (int r = 0; r &lt; list.size(); r++) {
+        if (!list.get(r).equals(x)) {
+            list.set(w++, list.get(r));
+        }
+    }
+    int removed = list.size() - w;
+    while (list.size() &gt; w) list.remove(list.size() - 1);
+    return removed;
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Invent an algorithm and write the code</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 5</div>
+            <p class="task-text"><strong>Problem:</strong> check whether brackets in a string of only <code>()[]{}</code> are balanced. Empty string is valid. Use a stack.</p>
+            <p class="task-text">Examples: <code>"([]){}"</code> → <code>true</code>; <code>"([)]"</code> → <code>false</code>; <code>"((("</code> → <code>false</code>.</p>
+            <p class="task-text">Write <code>boolean isBalanced(String s)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Show answer</button>
+        <div id="ans10" class="answer" role="region" aria-label="Answer to task 5">
+          <p><strong>Idea:</strong> opening → push; closing → pop and match the pair; stack must be empty at the end.</p>
+<pre><code class="language-java">static boolean isBalanced(String s) {
+    Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();
+    for (char c : s.toCharArray()) {
+        if (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } else {
+            if (st.isEmpty()) return false;
+            char o = st.pop();
+            if (c == ')' &amp;&amp; o != '(') return false;
+            if (c == ']' &amp;&amp; o != '[') return false;
+            if (c == '}' &amp;&amp; o != '{') return false;
+        }
+    }
+    return st.isEmpty();
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 6</div>
+            <p class="task-text"><strong>Problem:</strong> “browser history” — visit a URL and go back. Implement a class with <code>void visit(String url)</code>, <code>String back()</code>, <code>String current()</code>. On <code>visit</code>, push the current page onto a back-stack; <code>back</code> returns the previous page if any. One back-stack + a current field is enough.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Show answer</button>
+        <div id="ans11" class="answer" role="region" aria-label="Answer to task 6">
+          <p><strong>Idea:</strong> stack LIFO naturally models “last page before the current one”.</p>
+<pre><code class="language-java">class BrowserHistory {
+    private final Deque&lt;String&gt; back = new ArrayDeque&lt;&gt;();
+    private String current;
+
+    void visit(String url) {
+        if (current != null) back.push(current);
+        current = url;
+    }
+
+    String back() {
+        if (back.isEmpty()) return current;
+        current = back.pop();
+        return current;
+    }
+
+    String current() { return current; }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 7</div>
+            <p class="task-text"><strong>Problem:</strong> given an int array <code>temps</code> of daily temperatures. For each day, find how many days until it becomes <em>strictly warmer</em>; if none — <code>0</code>. Better than naive <code>O(n²)</code>: use a stack of indices (classic “next greater”).</p>
+            <p class="task-text">Example: <code>{73, 74, 75, 71, 69, 72, 76, 73}</code> → <code>{1, 1, 4, 2, 1, 1, 0, 0}</code>.</p>
+            <p class="task-text">Write <code>int[] dailyTemperatures(int[] temps)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Show answer</button>
+        <div id="ans12" class="answer" role="region" aria-label="Answer to task 7">
+          <p><strong>Idea:</strong> monotonically decreasing stack of indices: while current temp is higher than the top — close that wait and store the day gap.</p>
+<pre><code class="language-java">static int[] dailyTemperatures(int[] temps) {
+    int n = temps.length;
+    int[] ans = new int[n];
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;(); // indices
+    for (int i = 0; i &lt; n; i++) {
+        while (!st.isEmpty() &amp;&amp; temps[i] &gt; temps[st.peek()]) {
+            int j = st.pop();
+            ans[j] = i - j;
+        }
+        st.push(i);
+    }
+    return ans;
+}</code></pre>
+        </div>
+      </div>

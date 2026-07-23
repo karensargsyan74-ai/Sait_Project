@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Առաջադրանքներ — Գծային կառուցվածքներ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+    --green-50:#ecfdf5;
+    --green-700:#047857;
+    --green-line:#a7f3d0;
+    --orange-50:#fff7ed;
+    --orange-700:#c2410c;
+    --violet-50:#f5f3ff;
+    --violet-700:#6d28d9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 12px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 20px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  .task{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    background:#fff;
+  }
+
+  .task-theory{border-left:4px solid var(--blue-500);}
+  .task-practice{border-left:4px solid var(--orange-700);}
+  .task-algo{border-left:4px solid var(--violet-700);}
+
+  .task-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:10px;
+  }
+
+  .task-num{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+
+  .task-badge{
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .badge-theory{background:var(--blue-100);color:var(--blue-700);}
+  .badge-practice{background:var(--orange-50);color:var(--orange-700);}
+  .badge-algo{background:var(--violet-50);color:var(--violet-700);}
+
+  .task-text{
+    font-size:16px;
+    margin:0 0 14px;
+  }
+
+  .task-text ul,.task-text ol{
+    margin:8px 0 0;
+    padding-left:20px;
+  }
+  .task-text li{margin-bottom:6px;}
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:16px 18px;
+    border-radius:10px;
+    overflow-x:auto;
+    margin:10px 0 0;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    line-height:1.6;
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:inherit;
+  }
+
+  .answer-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--blue-700);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:9px 16px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .answer-toggle:hover{background:var(--blue-900);}
+  .answer-toggle.is-open{background:var(--ink-soft);}
+
+  .answer{
+    display:none;
+    margin-top:14px;
+    padding:16px 18px;
+    background:var(--green-50);
+    border:1px solid var(--green-line);
+    border-radius:10px;
+    font-size:15px;
+    color:var(--green-700);
+  }
+  .answer.visible{display:block;}
+  .answer strong{color:var(--green-700);}
+  .answer p{margin:0 0 10px;}
+  .answer ul{margin:8px 0 0;padding-left:20px;}
+  .answer li{margin-bottom:6px;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .task-header{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=AM" aria-label="Գլխավոր էջ">
+      <div class="icon">J</div>
+      <div>
+        <div>Java Դաս</div>
+        <div style="font-size:13px;opacity:.9">Ուսուցողական կայք</div>
+      </div>
+    </a>
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=AM">Դասեր և առաջադրանքներ</a>
+      <a class="menu-item soon" href="#" title="Շուտով">Թեստեր</a>
+    </div>
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button" data-lang="RU">RU</button>
+      <button type="button" class="lang-button active" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure (առաջադրանքներ)</h1>
+      <h2>«Գծային տվյալների կառուցվածքներ»<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Linear Data Structures</span></h2>
+
+      <h3>Հարցեր</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 1</div>
+            <p class="task-text">Ինչ է նշանակում «գծային» տվյալների կառուցվածք։ Թվարկեք դասի հիմնական տեսակները (զանգված, դինամիկ զանգված, կապակցված ցուցակ, ստեկ, հերթ, դեկ) և յուրաքանչյուրի համար նշեք մեկ բնորոշ գործողություն կամ մուտքի կարգապահություն։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Ցույց տալ պատասխանը</button>
+        <div id="ans1" class="answer" role="region" aria-label="Պատասխան հարց 1">
+          <strong>Պատասխան.</strong> Տարրերը կազմում են հաջորդականություն. յուրաքանչյուրը (բացի ծայրերից) ունի նախորդ և հաջորդ՝ ըստ դիրքի/հղման։
+          <ul>
+            <li><strong>Զանգված</strong> —— ինդեքսով մուտք <code>O(1)</code>;</li>
+            <li><strong>ArrayList</strong> —— աճ վերջում (ամորտիզացված <code>O(1)</code>);</li>
+            <li><strong>LinkedList</strong> —— տեղադրում/հեռացում ծայրերում, երբ հանգույցը հայտնի է;</li>
+            <li><strong>Ստեկ</strong> —— LIFO (<code>push</code>/<code>pop</code>);</li>
+            <li><strong>Հերթ</strong> —— FIFO (<code>offer</code>/<code>poll</code>);</li>
+            <li><strong>Դեկ</strong> —— գործողություններ երկու ծայրերից։</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 2</div>
+            <p class="task-text">Ինչու՞ է <code>ArrayList</code>-ի վերջում <code>add</code>-ը համարվում ամորտիզացված <code>O(1)</code>, թեև երբեմն resize-ը արժե <code>O(n)</code>։ Ինչո՞վ է capacity-ն տարբերվում size-ից։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Ցույց տալ պատասխանը</button>
+        <div id="ans2" class="answer" role="region" aria-label="Պատասխան հարց 2">
+          <strong>Պատասխան.</strong> Ներսում սովորական զանգված է։ Երբ տեղ չկա, հատկացվում է ավելի մեծ զանգված և տարրերը պատճենվում են (<code>O(n)</code>), բայց դա հազվադեպ է։ <code>n</code> ավելացումների շարքում պատճենումների ընդհանուր արժեքը գծային է մնում → միջինը մեկ գործողության վրա <code>O(1)</code> է։ <strong>size</strong> —— իրականում զբաղեցրած տարրերի քանակը. <strong>capacity</strong> —— ներքին զանգվածի երկարությունը (պաշար ապագա <code>add</code>-երի համար)։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 3</div>
+            <p class="task-text">Ինչու՞ է <code>LinkedList</code>-ում ինդեքսով մուտքը <code>get(i)</code>՝ <code>O(n)</code>։ Ինչու՞ է <code>add(i, x)</code>-ը սովորաբար նույնպես <code>O(n)</code>, թեև «հղումով տեղադրումը» էժան է։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Ցույց տալ պատասխանը</button>
+        <div id="ans3" class="answer" role="region" aria-label="Պատասխան հարց 3">
+          <strong>Պատասխան.</strong> Հասցեի բանաձև չկա. i-րդ հանգույցին հասնելու համար պետք է անցնել հղումներով։ Տեղադրումը <em>արդեն հայտնի</em> հանգույցից հետո <code>O(1)</code> է, բայց <code>add(i, x)</code>-ը նախ գտնում է այդ հանգույցը → որոնումը գերակշռում է և տալիս է <code>O(n)</code>։ Շահումը երևում է իտերատորով աշխատելիս, երբ դիրքն արդեն կա։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 4</div>
+            <p class="task-text">Բացատրեք LIFO-ի և FIFO-ի տարբերությունը։ Բերեք մեկ կենցաղային և մեկ ծրագրային օրինակ ստեկի և հերթի համար։ Ժամանակակից Java-ում ո՞ր կառուցվածքն են նախընտրում հնացած <code>Stack</code> դասի փոխարեն։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Ցույց տալ պատասխանը</button>
+        <div id="ans4" class="answer" role="region" aria-label="Պատասխան հարց 4">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><strong>LIFO (ստեկ).</strong> ափսեների կույտ. փակագծերի ստուգում / DFS / call stack։</li>
+            <li><strong>FIFO (հերթ).</strong> հերթ դրամարկղի մոտ. առաջադրանքների հերթ / BFS / հաղորդագրությունների բուֆեր։</li>
+          </ul>
+          <p style="margin-top:10px;"><code>Stack</code>-ի փոխարեն՝ <code>ArrayDeque</code> (որպես ստեկ՝ <code>push</code>/<code>pop</code> կամ <code>addLast</code>/<code>removeLast</code>)։</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 5</div>
+            <p class="task-text">Երբ է խելամիտ ընտրել <code>ArrayList</code>, և երբ՝ հում զանգված կամ <code>ArrayDeque</code>։ Ինչու՞ է գործնականում <code>ArrayList</code>-ը հաճախ ավելի արագ, քան <code>LinkedList</code>-ը, նույնիսկ այնտեղ, որտեղ Big O-ն «ցուցակի կողմն» է։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Ցույց տալ պատասխանը</button>
+        <div id="ans5" class="answer" role="region" aria-label="Պատասխան հարց 5">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><strong>ArrayList</strong> —— հաճախակի ինդեքսով մուտք, աճ վերջում;</li>
+            <li><strong>հում զանգված</strong> —— ֆիքսված չափ, պրիմիտիվներ առանց boxing-ի;</li>
+            <li><strong>ArrayDeque</strong> —— ստեկ / հերթ / դեկ մեկահոսքային կոդում։</li>
+          </ul>
+          <p style="margin-top:10px;"><code>LinkedList</code>-ը թռչկոտում է heap-ում (cache miss) և ստեղծում է շատ փոքր հանգույցներ (ճնշում GC-ի վրա)։ Contiguous զանգվածը բարեկամ է CPU cache-ի հետ —— ուստի <code>ArrayList</code>-ը հաճախ հաղթում է իրական տվյալների վրա։</p>
+        </div>
+      </div>
+
+      <h3>Պրակտիկա —— գրել կոդ</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 1</div>
+            <p class="task-text">Իրականացրեք ամբողջ թվերի ստեկ զանգվածի վրա. մեթոդներ՝ <code>void push(int x)</code>, <code>int pop()</code>, <code>int peek()</code>, <code>boolean isEmpty()</code>։ Ներքին զանգվածի լցվելիս մեծացրեք capacity-ն (օրինակ՝ 2 անգամ)։ Ստուգեք. push 1,2,3 → peek → 3; pop → 3; pop → 2։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Ցույց տալ պատասխանը</button>
+        <div id="ans6" class="answer" role="region" aria-label="Պատասխան առաջադրանք 1">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">class IntStack {
+    private int[] a = new int[4];
+    private int size = 0;
+
+    void push(int x) {
+        if (size == a.length) {
+            int[] b = new int[a.length * 2];
+            System.arraycopy(a, 0, b, 0, size);
+            a = b;
+        }
+        a[size++] = x;
+    }
+
+    int pop() {
+        if (size == 0) throw new IllegalStateException("empty");
+        return a[--size];
+    }
+
+    int peek() {
+        if (size == 0) throw new IllegalStateException("empty");
+        return a[size - 1];
+    }
+
+    boolean isEmpty() { return size == 0; }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 2</div>
+            <p class="task-text">Օգտագործելով <code>Queue&lt;String&gt;</code>՝ <code>ArrayDeque</code>-ի վրա, մոդելավորեք սպասարկում. հերթ մտնում են <code>"A"</code>, <code>"B"</code>, <code>"C"</code>։ Քանի դեռ հերթը դատարկ չէ՝ <code>poll</code> արեք և տպեք տարրը։ Ի՞նչ կարգով է ելքը և ինչու՞։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Ցույց տալ պատասխանը</button>
+        <div id="ans7" class="answer" role="region" aria-label="Պատասխան առաջադրանք 2">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">Queue&lt;String&gt; q = new ArrayDeque&lt;&gt;();
+q.offer("A");
+q.offer("B");
+q.offer("C");
+while (!q.isEmpty()) {
+    System.out.println(q.poll());
+}
+// A, ապա B, ապա C —— FIFO</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 3</div>
+            <p class="task-text">Գրեք <code>void reverse(Deque&lt;Integer&gt; stack)</code>, որը ստեկը շրջում է <em>տեղում</em>՝ օգտագործելով միայն մեկ լրացուցիչ հերթ (<code>Queue</code>) կամ երկրորդ ստեկ (ձեր ընտրությամբ)։ Ցույց տվեք հերթով տարբերակը։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Ցույց տալ պատասխանը</button>
+        <div id="ans8" class="answer" role="region" aria-label="Պատասխան առաջադրանք 3">
+          <strong>Լուծման օրինակ</strong> (ստեկ = <code>ArrayDeque</code>, գագաթ՝ <code>peekLast</code>/<code>pollLast</code>).
+<pre><code class="language-java">static void reverse(Deque&lt;Integer&gt; stack) {
+    Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    while (!stack.isEmpty()) q.offer(stack.pollLast());
+    while (!q.isEmpty()) stack.addLast(q.poll());
+}</code></pre>
+          <p style="margin-top:10px;">Գաղափար. գագաթից հանելով հերթ (FIFO), ապա վերադարձնելով ստեկ՝ փոխում ենք կարգը։</p>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 4</div>
+            <p class="task-text">Տրված է <code>ArrayList&lt;Integer&gt;</code>։ Գրեք <code>int removeAllValue(List&lt;Integer&gt; list, int x)</code> —— հեռացնել <code>x</code>-ի բոլոր հայտնությունները և վերադարձնել՝ քանիսն են հեռացվել։ Նոր ցուցակ մի ստեղծեք. աշխատեք նույնի վրա (իտերատոր կամ զգույշ սեղմում)։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Ցույց տալ պատասխանը</button>
+        <div id="ans9" class="answer" role="region" aria-label="Պատասխան առաջադրանք 4">
+          <strong>Լուծման օրինակ</strong> (երկու ցուցիչ —— առանց «անցքերի» և ավելորդ տեղաշարժերի).
+<pre><code class="language-java">static int removeAllValue(List&lt;Integer&gt; list, int x) {
+    int w = 0;
+    for (int r = 0; r &lt; list.size(); r++) {
+        if (!list.get(r).equals(x)) {
+            list.set(w++, list.get(r));
+        }
+    }
+    int removed = list.size() - w;
+    while (list.size() &gt; w) list.remove(list.size() - 1);
+    return removed;
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Հորինիր ալգորիթմ և գրիր կոդ</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 5</div>
+            <p class="task-text"><strong>Պայման.</strong> ստուգել՝ արդյոք ճիշտ են դասավորված փակագծերը միայն <code>()[]{}</code> պարունակող տողում։ Դատարկ տողը կոռեկտ է։ Օգտագործեք ստեկ։</p>
+            <p class="task-text">Օրինակներ՝ <code>"([]){}"</code> → <code>true</code>; <code>"([)]"</code> → <code>false</code>; <code>"((("</code> → <code>false</code>։</p>
+            <p class="task-text">Գրեք <code>boolean isBalanced(String s)</code>։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Ցույց տալ պատասխանը</button>
+        <div id="ans10" class="answer" role="region" aria-label="Պատասխան առաջադրանք 5">
+          <p><strong>Գաղափար.</strong> բացող → push. փակող → pop և զույգի համեմատություն. վերջում ստեկը պետք է դատարկ լինի։</p>
+<pre><code class="language-java">static boolean isBalanced(String s) {
+    Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();
+    for (char c : s.toCharArray()) {
+        if (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } else {
+            if (st.isEmpty()) return false;
+            char o = st.pop();
+            if (c == ')' &amp;&amp; o != '(') return false;
+            if (c == ']' &amp;&amp; o != '[') return false;
+            if (c == '}' &amp;&amp; o != '{') return false;
+        }
+    }
+    return st.isEmpty();
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 6</div>
+            <p class="task-text"><strong>Պայման.</strong> «բրաուզերի պատմություն» —— երկու գործողություն. անցում URL և «հետ»։ Իրականացրեք դաս՝ <code>void visit(String url)</code>, <code>String back()</code>, <code>String current()</code> մեթոդներով։ <code>visit</code>-ի ժամանակ ընթացիկ էջը գնում է «հետ» ստեկ. <code>back</code>-ը վերադարձնում է նախորդը (եթե կա)։ Բավական է մեկ հետ-ստեկ + current դաշտ։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Ցույց տալ պատասխանը</button>
+        <div id="ans11" class="answer" role="region" aria-label="Պատասխան առաջադրանք 6">
+          <p><strong>Գաղափար.</strong> ստեկի LIFO-ն բնականորեն մոդելավորում է «ընթացիկից առաջ վերջին այցելվածը»։</p>
+<pre><code class="language-java">class BrowserHistory {
+    private final Deque&lt;String&gt; back = new ArrayDeque&lt;&gt;();
+    private String current;
+
+    void visit(String url) {
+        if (current != null) back.push(current);
+        current = url;
+    }
+
+    String back() {
+        if (back.isEmpty()) return current;
+        current = back.pop();
+        return current;
+    }
+
+    String current() { return current; }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 7</div>
+            <p class="task-text"><strong>Պայման.</strong> տրված է ամբողջ թվերի զանգված <code>temps</code> —— օրական ջերմաստիճաններ։ Յուրաքանչյուր օրվա համար գտնել՝ քանի օրից կդառնա <em>խիստ ավելի տաք</em>. եթե չկա —— <code>0</code>։ Պետք է ավելի լավ, քան նաիվ <code>O(n²)</code>. օգտագործեք ինդեքսների ստեկ (դասական «next greater»)։</p>
+            <p class="task-text">Օրինակ՝ <code>{73, 74, 75, 71, 69, 72, 76, 73}</code> → <code>{1, 1, 4, 2, 1, 1, 0, 0}</code>։</p>
+            <p class="task-text">Գրեք <code>int[] dailyTemperatures(int[] temps)</code>։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Ցույց տալ պատասխանը</button>
+        <div id="ans12" class="answer" role="region" aria-label="Պատասխան առաջադրանք 7">
+          <p><strong>Գաղափար.</strong> մոնոտոն նվազող ինդեքսների ստեկ. քանի դեռ ընթացիկ ջերմաստիճանը բարձր է գագաթից —— փակում ենք սպասումը և գրում օրերի տարբերությունը։</p>
+<pre><code class="language-java">static int[] dailyTemperatures(int[] temps) {
+    int n = temps.length;
+    int[] ans = new int[n];
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;(); // ինդեքսներ
+    for (int i = 0; i &lt; n; i++) {
+        while (!st.isEmpty() &amp;&amp; temps[i] &gt; temps[st.peek()]) {
+            int j = st.pop();
+            ans[j] = i - j;
+        }
+        st.push(i);
+    }
+    return ans;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], showAnswer: 'Показать ответ', hideAnswer: 'Скрыть ответ', testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], showAnswer: 'Show answer', hideAnswer: 'Hide answer', testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], showAnswer: 'Ցույց տալ պատասխանը', hideAnswer: 'Թաքցնել պատասխանը', testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+    const logoLink = document.querySelector('.logo');
+    const menuHome = menuEls[0];
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+    });
+    if (logoLink) logoLink.href = `../../../index.html?lang=${currentLang}`;
+    if (menuHome) menuHome.href = `../../../index.html?lang=${currentLang}`;
+
+    document.querySelectorAll('.answer-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const answer = document.getElementById(targetId);
+        if (!answer) return;
+
+        const isOpen = answer.classList.toggle('visible');
+        btn.classList.toggle('is-open', isOpen);
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        btn.textContent = isOpen ? dict.hideAnswer : dict.showAnswer;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>

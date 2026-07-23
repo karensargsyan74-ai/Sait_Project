@@ -1,0 +1,277 @@
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure (առաջադրանքներ)</h1>
+      <h2>«Ոչ գծային տվյալների կառուցվածքներ»<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Non-Linear Data Structures</span></h2>
+
+      <h3>Հարցեր</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 1</div>
+            <p class="task-text">Ինչո՞վ են ոչ գծային կառուցվածքները տարբերվում գծայիններից։ Անվանեք դասի երկու մեծ ընտանիքները և բացատրեք, թե ինչու է ծառը համարվում գրաֆի մասնավոր դեպք, բայց գործնականում ուսումնասիրվում է առանձին։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Ցույց տալ պատասխանը</button>
+        <div id="ans1" class="answer" role="region" aria-label="Պատասխան հարց 1">
+          <strong>Պատասխան.</strong> Գծայինում յուրաքանչյուր տարր (բացի ծայրերից) ունի մեկ «նախորդ» և մեկ «հաջորդ»։ Ոչ գծայինում հնարավոր են ճյուղավորումներ. հանգույցը կարող է ունենալ մի քանի հարևան/երեխա։
+          <p style="margin-top:10px;">Ընտանիքներ՝ <strong>ծառեր</strong> և <strong>գրաֆներ</strong> (կույտը ձևով ծառ է, հաճախ պահվում է որպես զանգված)։ Ծառ = կապակցված անցիկլիկ գրաֆ (հաճախ արմատով)։ Առանձին ուսումնասիրելը հարմար է. ծառերի համար՝ անցումներ և BST, գրաֆների համար՝ BFS/DFS, ցիկլեր, ամենակարճ ուղիներ։</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 2</div>
+            <p class="task-text">Թվարկեք բինար ծառի չորս դասական անցումները (pre / in / post / level-order)։ Յուրաքանչյուրի համար նշեք «հանգույց / երեխաներ» կարգը և մեկ տիպիկ կիրառություն։ Ո՞ր անցումն է BST-ում տալիս տեսակավորված բանալիներ։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Ցույց տալ պատասխանը</button>
+        <div id="ans2" class="answer" role="region" aria-label="Պատասխան հարց 2">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><strong>Pre-order</strong> —— հանգույց → ձախ → աջ (կառուցվածքի պատճենում, նախածանց);</li>
+            <li><strong>In-order</strong> —— ձախ → հանգույց → աջ (<strong>BST-ում՝ տեսակավորված կարգ</strong>);</li>
+            <li><strong>Post-order</strong> —— ձախ → աջ → հանգույց (ներքևից վեր հեռացում, ենթածառերի հաշվարկ);</li>
+            <li><strong>Level-order (BFS)</strong> —— ըստ մակարդակների, հերթ (շերտ առ շերտ)։</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 3</div>
+            <p class="task-text">Ինչու՞ են BST-ում որոնումն ու տեղադրումը <code>O(h)</code>, և ոչ միշտ <code>O(log n)</code>։ Ի՞նչ է լինում վատթարացած ծառի հետ (ինչպես շղթա)։ Java-ում ո՞ր կառուցվածքն են վերցնում, երբ պետք է կարգավորված բառարան <code>O(log n)</code> երաշխիքով։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Ցույց տալ պատասխանը</button>
+        <div id="ans3" class="answer" role="region" aria-label="Պատասխան հարց 3">
+          <strong>Պատասխան.</strong> Յուրաքանչյուր քայլում մերժվում է մեկ ենթածառ, բայց ուղու խորությունը = բարձրություն <code>h</code>։ Հավասարակշռված դեպքում <code>h ≈ log n</code>. եթե բանալիները տեղադրենք աճման կարգով առանց հավասարակշռման, ծառը դառնում է շղթա և <code>h = n</code> → գործողությունները <code>O(n)</code>։ Java-ում՝ <code>TreeMap</code> / <code>TreeSet</code> (կարմիր-սև ծառ) —— <code>O(log n)</code> երաշխիք։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 4</div>
+            <p class="task-text">Ինչո՞վ է կույտը (heap) տարբերվում BST-ից ըստ նշանակության։ Ինչպե՞ս են min-heap-ը և max-heap-ը պահում «առաջնահերթությունը»։ Java-ում ո՞ր դասն է կույտի լռելյայն ընտրությունը, և ինչպե՞ս ստանալ max-heap։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Ցույց տալ պատասխանը</button>
+        <div id="ans4" class="answer" role="region" aria-label="Պատասխան հարց 4">
+          <strong>Պատասխան.</strong> Կույտը արագ պատասխանում է «ո՞րն է հիմա նվազագույն/առավելագույն առաջնահերթությունը» (<code>peek</code>/<code>poll</code> ~ <code>O(log n)</code> հանելիս), բայց <em>չի</em> տալիս կամայական բանալու արագ որոնում ինչպես BST-ը։ Min-heap. ծնող ≤ երեխաներ. max-heap. ծնող ≥ երեխաներ։ Java-ում՝ <code>PriorityQueue</code> (լռելյայն min-heap). max-heap-ի համար՝ <code>Comparator.reverseOrder()</code> կամ սեփական կոմպարատոր։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 5</div>
+            <p class="task-text">Երբ ընտրել հարևանության ցուցակներ, և երբ՝ մատրիցա։ Ինչո՞վ են BFS-ը և DFS-ը տարբերվում տվյալների կառուցվածքով և տիպիկ խնդրով։ Ինչու՞ է ընդհանուր գրաֆում ցիկլերով պարտադիր <code>visited</code>/<code>seen</code> բազմությունը։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Ցույց տալ պատասխանը</button>
+        <div id="ans5" class="answer" role="region" aria-label="Պատասխան հարց 5">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><strong>Ցուցակներ</strong> —— նոսր գրաֆ, անցում հարևաններով. <strong>մատրիցա</strong> —— խիտ գրաֆ կամ հաճախակի «կա՞ եզր» ստուգումներ։</li>
+            <li><strong>BFS</strong> —— հերթ, ամենակարճ ուղի միավոր կշիռներով. <strong>DFS</strong> —— ստեկ/ռեկուրսիա, «խորանալ», տոպոսորտ/կոմպոնենտներ։</li>
+            <li>Առանց <code>visited</code>-ի ցիկլում անցումը կպտտվի։ Մաքուր ծառում ցիկլեր չկան —— այնտեղ visited-ը երբեմն բաց են թողնում։</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Պրակտիկա —— գրել կոդ</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 1</div>
+            <p class="task-text">Տրված է բինար ծառի հանգույցի դասը.</p>
+<pre><code class="language-java">class TreeNode {
+    int val;
+    TreeNode left, right;
+    TreeNode(int v) { val = v; }
+}</code></pre>
+            <p class="task-text">Գրեք <code>void inorder(TreeNode root, List&lt;Integer&gt; out)</code> —— in-order անցում, բանալիները ավելացնել <code>out</code>-ում։ BST ծառի համար՝ արմատ <code>8</code>, երեխաներ <code>3</code> և <code>10</code>, իսկ <code>3</code>-ի երեխաներ՝ <code>1</code> և <code>6</code>, սպասեք <code>[1, 3, 6, 8, 10]</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Ցույց տալ պատասխանը</button>
+        <div id="ans6" class="answer" role="region" aria-label="Պատասխան առաջադրանք 1">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static void inorder(TreeNode root, List&lt;Integer&gt; out) {
+    if (root == null) return;
+    inorder(root.left, out);
+    out.add(root.val);
+    inorder(root.right, out);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 2</div>
+            <p class="task-text">Գրեք <code>TreeNode searchBST(TreeNode root, int x)</code> —— որոնում BST-ում. վերադարձնել <code>x</code> բանալիով հանգույցը կամ <code>null</code>։ Բարդությունը պետք է լինի <code>O(h)</code>, առանց ամբողջ ծառը շրջելու։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Ցույց տալ պատասխանը</button>
+        <div id="ans7" class="answer" role="region" aria-label="Պատասխան առաջադրանք 2">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static TreeNode searchBST(TreeNode root, int x) {
+    TreeNode cur = root;
+    while (cur != null) {
+        if (x == cur.val) return cur;
+        cur = (x &lt; cur.val) ? cur.left : cur.right;
+    }
+    return null;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 3</div>
+            <p class="task-text">Գրեք <code>List&lt;Integer&gt; levelOrder(TreeNode root)</code> —— level-order (BFS) հանգույցների արժեքները ձախից աջ։ Օգտագործեք հերթ (<code>ArrayDeque</code>)։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Ցույց տալ պատասխանը</button>
+        <div id="ans8" class="answer" role="region" aria-label="Պատասխան առաջադրանք 3">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static List&lt;Integer&gt; levelOrder(TreeNode root) {
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    if (root == null) return res;
+    Queue&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;();
+    q.offer(root);
+    while (!q.isEmpty()) {
+        TreeNode n = q.poll();
+        res.add(n.val);
+        if (n.left != null) q.offer(n.left);
+        if (n.right != null) q.offer(n.right);
+    }
+    return res;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 4</div>
+            <p class="task-text">Օգտագործելով <code>PriorityQueue&lt;Integer&gt;</code>, գրեք <code>int[] topKSmallest(int[] a, int k)</code>. վերադարձնել զանգվածի <code>k</code> ամենափոքր տարրերը <em>աճման</em> կարգով։ Կարելի է կույտ ստեղծել բոլոր տարրերից և <code>poll</code> անել <code>k</code> անգամ (ուսումնական <code>n</code>-ի համար բավարար է)։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Ցույց տալ պատասխանը</button>
+        <div id="ans9" class="answer" role="region" aria-label="Պատասխան առաջադրանք 4">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static int[] topKSmallest(int[] a, int k) {
+    PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+    for (int x : a) pq.offer(x);
+    int[] ans = new int[k];
+    for (int i = 0; i &lt; k; i++) ans[i] = pq.poll();
+    return ans;
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Հորինիր ալգորիթմ և գրիր կոդ</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 5</div>
+            <p class="task-text"><strong>Պայման.</strong> ստուգել՝ արդյոք բինար ծառը <strong>կոռեկտ BST</strong> է. յուրաքանչյուր հանգույցի համար ձախի բոլոր բանալիները խիստ փոքր են, աջինը՝ խիստ մեծ (առանց կրկնօրինակների)։ Գրեք <code>boolean isValidBST(TreeNode root)</code>։</p>
+            <p class="task-text">Հուշում. իջնելիս փոխանցեք թույլատրելի միջակայք <code>(low, high)</code>, կամ հավաքեք in-order և ստուգեք խիստ աճ։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Ցույց տալ պատասխանը</button>
+        <div id="ans10" class="answer" role="region" aria-label="Պատասխան առաջադրանք 5">
+          <p><strong>Գաղափար.</strong> յուրաքանչյուր հանգույցի բանալին պետք է խիստ լինի ծնողի միջակայքում. ձախ երեխայի համար նեղացնում ենք <code>high</code>-ը, աջի համար՝ <code>low</code>-ը։</p>
+<pre><code class="language-java">static boolean isValidBST(TreeNode root) {
+    return valid(root, null, null);
+}
+
+static boolean valid(TreeNode n, Integer low, Integer high) {
+    if (n == null) return true;
+    if (low != null &amp;&amp; n.val &lt;= low) return false;
+    if (high != null &amp;&amp; n.val &gt;= high) return false;
+    return valid(n.left, low, n.val) &amp;&amp; valid(n.right, n.val, high);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 6</div>
+            <p class="task-text"><strong>Պայման.</strong> գրաֆը տրված է հարևանության ցուցակներով <code>List&lt;List&lt;Integer&gt;&gt; g</code> (ոչ ուղղորդված, գագաթներ <code>0..n-1</code>)։ Գտեք ամենակարճ ուղու երկարությունը (եզրերի թիվը) <code>start</code>-ից մինչև <code>target</code>։ Եթե անհասանելի է —— վերադարձրեք <code>-1</code>։ Օգտագործեք BFS։</p>
+            <p class="task-text">Գրեք <code>int shortestPath(List&lt;List&lt;Integer&gt;&gt; g, int start, int target)</code>։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Ցույց տալ պատասխանը</button>
+        <div id="ans11" class="answer" role="region" aria-label="Պատասխան առաջադրանք 6">
+          <p><strong>Գաղափար.</strong> BFS-ը տալիս է նվազագույն եզրերի թիվը անկշիռ գրաֆում. հեռավորությունը պահեք զանգվածում կամ գագաթի հետ հերթում։</p>
+<pre><code class="language-java">static int shortestPath(List&lt;List&lt;Integer&gt;&gt; g, int start, int target) {
+    if (start == target) return 0;
+    int n = g.size();
+    boolean[] seen = new boolean[n];
+    Queue&lt;int[]&gt; q = new ArrayDeque&lt;&gt;(); // {vertex, dist}
+    q.offer(new int[]{start, 0});
+    seen[start] = true;
+    while (!q.isEmpty()) {
+        int[] cur = q.poll();
+        for (int v : g.get(cur[0])) {
+            if (seen[v]) continue;
+            if (v == target) return cur[1] + 1;
+            seen[v] = true;
+            q.offer(new int[]{v, cur[1] + 1});
+        }
+    }
+    return -1;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 7</div>
+            <p class="task-text"><strong>Պայման.</strong> ոչ ուղղորդված գրաֆ հարևանության ցուցակներով։ Ստուգեք՝ արդյոք կա <strong>ցիկլ</strong>։ Գրեք <code>boolean hasCycle(List&lt;List&lt;Integer&gt;&gt; g)</code>։</p>
+            <p class="task-text">Գաղափար. DFS/BFS՝ նշելով «որտեղից եկանք». հարևան, որը ծնող չէ և արդեն visited է —— ցիկլ է։ Գրաֆը կարող է անկապ լինել. սկսեք անցում յուրաքանչյուր չայցելված գագաթից։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Ցույց տալ պատասխանը</button>
+        <div id="ans12" class="answer" role="region" aria-label="Պատասխան առաջադրանք 7">
+          <p><strong>Գաղափար.</strong> անցման ժամանակ «հետ դեպի ծնող» եզրը ցիկլ մի համարեք. visited-ի ցանկացած այլ կրկնակի մուտք՝ ցիկլ է։</p>
+<pre><code class="language-java">static boolean hasCycle(List&lt;List&lt;Integer&gt;&gt; g) {
+    int n = g.size();
+    boolean[] seen = new boolean[n];
+    for (int i = 0; i &lt; n; i++) {
+        if (!seen[i] &amp;&amp; dfsCycle(g, i, -1, seen)) return true;
+    }
+    return false;
+}
+
+static boolean dfsCycle(List&lt;List&lt;Integer&gt;&gt; g, int u, int parent, boolean[] seen) {
+    seen[u] = true;
+    for (int v : g.get(u)) {
+        if (v == parent) continue;
+        if (seen[v]) return true;
+        if (dfsCycle(g, v, u, seen)) return true;
+    }
+    return false;
+}</code></pre>
+        </div>
+      </div>

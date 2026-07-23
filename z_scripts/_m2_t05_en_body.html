@@ -1,0 +1,277 @@
+      <h1>Module 2: Algorithms &amp; Data Structure (tasks)</h1>
+      <h2>Non-Linear Data Structures<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Нелинейные структуры данных</span></h2>
+
+      <h3>Questions</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 1</div>
+            <p class="task-text">How do non-linear structures differ from linear ones? Name the two big families from the lesson and explain why a tree is a special case of a graph, yet is usually studied separately.</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Show answer</button>
+        <div id="ans1" class="answer" role="region" aria-label="Answer to question 1">
+          <strong>Answer:</strong> In linear structures each element (except the ends) has one “previous” and one “next”. Non-linear ones allow branching: a node may have several neighbors/children.
+          <p style="margin-top:10px;">Families: <strong>trees</strong> and <strong>graphs</strong> (a heap is a tree by shape, often an array by storage). A tree = connected acyclic graph (often rooted). Studying them apart is handy: trees → traversals and BST; graphs → BFS/DFS, cycles, shortest paths.</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 2</div>
+            <p class="task-text">List the four classic binary-tree traversals (pre / in / post / level-order). For each, give the “node / children” order and one typical use. Which traversal yields sorted keys on a BST?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Show answer</button>
+        <div id="ans2" class="answer" role="region" aria-label="Answer to question 2">
+          <strong>Answer:</strong>
+          <ul>
+            <li><strong>Pre-order</strong> — node → left → right (copy structure, prefix);</li>
+            <li><strong>In-order</strong> — left → node → right (<strong>on a BST — sorted order</strong>);</li>
+            <li><strong>Post-order</strong> — left → right → node (delete bottom-up, evaluate subtrees);</li>
+            <li><strong>Level-order (BFS)</strong> — by levels, queue (layer by layer).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 3</div>
+            <p class="task-text">Why do BST search and insert cost <code>O(h)</code>, not always <code>O(log n)</code>? What happens with a degenerate tree (a chain)? Which Java structure do you use for an ordered map with an <code>O(log n)</code> guarantee?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Show answer</button>
+        <div id="ans3" class="answer" role="region" aria-label="Answer to question 3">
+          <strong>Answer:</strong> Each step discards one subtree, but path length equals height <code>h</code>. Balanced: <code>h ≈ log n</code>; inserting keys in sorted order without balancing makes a chain, <code>h = n</code> → <code>O(n)</code> operations. In Java: <code>TreeMap</code> / <code>TreeSet</code> (red-black tree) — <code>O(log n)</code> guarantee.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 4</div>
+            <p class="task-text">How does a heap differ from a BST in purpose? How do min-heap and max-heap store “priority”? Which Java class is the default heap, and how do you get a max-heap?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Show answer</button>
+        <div id="ans4" class="answer" role="region" aria-label="Answer to question 4">
+          <strong>Answer:</strong> A heap quickly answers “what is the current min/max priority?” (<code>peek</code>/<code>poll</code> ~ <code>O(log n)</code> extract), but does <em>not</em> give fast arbitrary-key lookup like a BST. Min-heap: parent ≤ children; max-heap: parent ≥ children. Java: <code>PriorityQueue</code> (min-heap by default); for max-heap use <code>Comparator.reverseOrder()</code> or a custom comparator.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 5</div>
+            <p class="task-text">When choose adjacency lists vs a matrix? How do BFS and DFS differ in data structure and typical task? Why is a <code>visited</code>/<code>seen</code> set mandatory on a general graph with cycles?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Show answer</button>
+        <div id="ans5" class="answer" role="region" aria-label="Answer to question 5">
+          <strong>Answer:</strong>
+          <ul>
+            <li><strong>Lists</strong> — sparse graph, walk neighbors; <strong>matrix</strong> — dense graph or frequent “is there an edge?” checks.</li>
+            <li><strong>BFS</strong> — queue, shortest path with unit weights; <strong>DFS</strong> — stack/recursion, go deep, toposort/components.</li>
+            <li>Without <code>visited</code>, a cycle loops forever. A pure tree has no cycles — visited is sometimes omitted there.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Practice — write the code</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 1</div>
+            <p class="task-text">Given a binary-tree node class:</p>
+<pre><code class="language-java">class TreeNode {
+    int val;
+    TreeNode left, right;
+    TreeNode(int v) { val = v; }
+}</code></pre>
+            <p class="task-text">Write <code>void inorder(TreeNode root, List&lt;Integer&gt; out)</code> — in-order traversal, append keys to <code>out</code>. For the BST with root <code>8</code>, children <code>3</code> and <code>10</code>, and <code>3</code>’s children <code>1</code> and <code>6</code>, expect <code>[1, 3, 6, 8, 10]</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Show answer</button>
+        <div id="ans6" class="answer" role="region" aria-label="Answer to task 1">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static void inorder(TreeNode root, List&lt;Integer&gt; out) {
+    if (root == null) return;
+    inorder(root.left, out);
+    out.add(root.val);
+    inorder(root.right, out);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 2</div>
+            <p class="task-text">Write <code>TreeNode searchBST(TreeNode root, int x)</code> — BST search: return the node with key <code>x</code> or <code>null</code>. Complexity must be <code>O(h)</code>, without walking the whole tree.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Show answer</button>
+        <div id="ans7" class="answer" role="region" aria-label="Answer to task 2">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static TreeNode searchBST(TreeNode root, int x) {
+    TreeNode cur = root;
+    while (cur != null) {
+        if (x == cur.val) return cur;
+        cur = (x &lt; cur.val) ? cur.left : cur.right;
+    }
+    return null;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 3</div>
+            <p class="task-text">Write <code>List&lt;Integer&gt; levelOrder(TreeNode root)</code> — level-order (BFS) node values left to right. Use a queue (<code>ArrayDeque</code>).</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Show answer</button>
+        <div id="ans8" class="answer" role="region" aria-label="Answer to task 3">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static List&lt;Integer&gt; levelOrder(TreeNode root) {
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    if (root == null) return res;
+    Queue&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;();
+    q.offer(root);
+    while (!q.isEmpty()) {
+        TreeNode n = q.poll();
+        res.add(n.val);
+        if (n.left != null) q.offer(n.left);
+        if (n.right != null) q.offer(n.right);
+    }
+    return res;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 4</div>
+            <p class="task-text">Using <code>PriorityQueue&lt;Integer&gt;</code>, write <code>int[] topKSmallest(int[] a, int k)</code>: return the <code>k</code> smallest elements in <em>ascending</em> order. You may heapify all elements and <code>poll</code> <code>k</code> times (enough for a teaching-size <code>n</code>).</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Show answer</button>
+        <div id="ans9" class="answer" role="region" aria-label="Answer to task 4">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static int[] topKSmallest(int[] a, int k) {
+    PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();
+    for (int x : a) pq.offer(x);
+    int[] ans = new int[k];
+    for (int i = 0; i &lt; k; i++) ans[i] = pq.poll();
+    return ans;
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Invent an algorithm and write the code</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 5</div>
+            <p class="task-text"><strong>Problem:</strong> check whether a binary tree is a <strong>valid BST</strong>: for every node, all keys on the left are strictly smaller, on the right strictly larger (no duplicates). Write <code>boolean isValidBST(TreeNode root)</code>.</p>
+            <p class="task-text">Hint: pass an allowed interval <code>(low, high)</code> while descending, or collect in-order and check strict increase.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Show answer</button>
+        <div id="ans10" class="answer" role="region" aria-label="Answer to task 5">
+          <p><strong>Idea:</strong> each node’s key must lie strictly inside the parent’s range; for the left child tighten <code>high</code>, for the right — <code>low</code>.</p>
+<pre><code class="language-java">static boolean isValidBST(TreeNode root) {
+    return valid(root, null, null);
+}
+
+static boolean valid(TreeNode n, Integer low, Integer high) {
+    if (n == null) return true;
+    if (low != null &amp;&amp; n.val &lt;= low) return false;
+    if (high != null &amp;&amp; n.val &gt;= high) return false;
+    return valid(n.left, low, n.val) &amp;&amp; valid(n.right, n.val, high);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 6</div>
+            <p class="task-text"><strong>Problem:</strong> graph given as adjacency lists <code>List&lt;List&lt;Integer&gt;&gt; g</code> (undirected, vertices <code>0..n-1</code>). Find the length of the shortest path (edge count) from <code>start</code> to <code>target</code>. If unreachable — return <code>-1</code>. Use BFS.</p>
+            <p class="task-text">Write <code>int shortestPath(List&lt;List&lt;Integer&gt;&gt; g, int start, int target)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Show answer</button>
+        <div id="ans11" class="answer" role="region" aria-label="Answer to task 6">
+          <p><strong>Idea:</strong> BFS gives the minimum edge count in an unweighted graph; store distance in an array or with the vertex in the queue.</p>
+<pre><code class="language-java">static int shortestPath(List&lt;List&lt;Integer&gt;&gt; g, int start, int target) {
+    if (start == target) return 0;
+    int n = g.size();
+    boolean[] seen = new boolean[n];
+    Queue&lt;int[]&gt; q = new ArrayDeque&lt;&gt;(); // {vertex, dist}
+    q.offer(new int[]{start, 0});
+    seen[start] = true;
+    while (!q.isEmpty()) {
+        int[] cur = q.poll();
+        for (int v : g.get(cur[0])) {
+            if (seen[v]) continue;
+            if (v == target) return cur[1] + 1;
+            seen[v] = true;
+            q.offer(new int[]{v, cur[1] + 1});
+        }
+    }
+    return -1;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 7</div>
+            <p class="task-text"><strong>Problem:</strong> undirected graph as adjacency lists. Check whether it contains a <strong>cycle</strong>. Write <code>boolean hasCycle(List&lt;List&lt;Integer&gt;&gt; g)</code>.</p>
+            <p class="task-text">Idea: DFS/BFS remembering “where we came from” — a neighbor that is not the parent and already visited means a cycle. The graph may be disconnected: start a walk from every unvisited vertex.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Show answer</button>
+        <div id="ans12" class="answer" role="region" aria-label="Answer to task 7">
+          <p><strong>Idea:</strong> do not treat the edge “back to parent” as a cycle; any other revisit of a visited vertex is a cycle.</p>
+<pre><code class="language-java">static boolean hasCycle(List&lt;List&lt;Integer&gt;&gt; g) {
+    int n = g.size();
+    boolean[] seen = new boolean[n];
+    for (int i = 0; i &lt; n; i++) {
+        if (!seen[i] &amp;&amp; dfsCycle(g, i, -1, seen)) return true;
+    }
+    return false;
+}
+
+static boolean dfsCycle(List&lt;List&lt;Integer&gt;&gt; g, int u, int parent, boolean[] seen) {
+    seen[u] = true;
+    for (int v : g.get(u)) {
+        if (v == parent) continue;
+        if (seen[v]) return true;
+        if (dfsCycle(g, v, u, seen)) return true;
+    }
+    return false;
+}</code></pre>
+        </div>
+      </div>

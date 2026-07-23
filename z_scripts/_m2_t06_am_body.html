@@ -1,0 +1,261 @@
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure (առաջադրանքներ)</h1>
+      <h2>«Հեշ-կառուցվածքներ»<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Hash-Based Structures</span></h2>
+
+      <h3>Հարցեր</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 1</div>
+            <p class="task-text">Նկարագրեք բանալու ուղին հեշ-աղյուսակում. բանալուց մինչև արժեք։ Ի՞նչ է զամբյուղը (bucket), և ինչու՞ է պետք հեշ-ֆունկցիա։ Ինչու՞ «միջին <code>O(1)</code>»-ը յուրաքանչյուր գործողության երաշխիք չէ։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Ցույց տալ պատասխանը</button>
+        <div id="ans1" class="answer" role="region" aria-label="Պատասխան հարց 1">
+          <strong>Պատասխան.</strong> Բանալի → <code>hash(k)</code> → ինդեքս զամբյուղների զանգվածում → որոնում/տեղադրում զամբյուղում → արժեք։ Զամբյուղը զանգվածի բջիջ է, որտեղ կարող են ընկնել մի քանի բանալի։ Հեշը բանալիները բաշխում է ինդեքսներով։ Միջին <code>O(1)</code>-ը ենթադրում է լավ բաշխում և չափավոր load factor. վատ հեշի կամ լցված զամբյուղների դեպքում արժեքը աճում է (երկար շղթաներ)։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 2</div>
+            <p class="task-text">Ի՞նչ է կոլիզիան։ Ժամանակակից JDK <code>HashMap</code>-ը ինչպե՞ս է մշակում զամբյուղի երկար շղթաները։ Ինչու՞ է capacity = 4 և մեկ ինդեքսով շատ բանալիներ վատ <code>get</code>-ի համար։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Ցույց տալ պատասխանը</button>
+        <div id="ans2" class="answer" role="region" aria-label="Պատասխան հարց 2">
+          <strong>Պատասխան.</strong> Կոլիզիա —— տարբեր բանալիներ ստացել են նույն զամբյուղի ինդեքսը (սա նորմալ է)։ JDK-ում՝ հանգույցների շղթաներ. երկար շղթայի դեպքում (բավարար capacity-ով) զամբյուղը կարող է <strong>treeify</strong> լինել —— դառնալ ծառ, որպեսզի չվատթարանա մինչև <code>O(n)</code>։ Փոքր capacity + մեկ ինդեքս → ամեն ինչ մեկ զամբյուղում → <code>get</code>-ը գծային անցնում է շղթան։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 3</div>
+            <p class="task-text">Ի՞նչ է load factor-ը։ Որքա՞ն է այն լռելյայն <code>HashMap</code>-ում։ Ինչու՞ նախապես նշել initial capacity, եթե մոտավորապես հայտնի է բանալիների թիվը։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Ցույց տալ պատասխանը</button>
+        <div id="ans3" class="answer" role="region" aria-label="Պատասխան հարց 3">
+          <strong>Պատասխան.</strong> Load factor —— լցվածության շեմ (size / capacity). գերազանցելիս աղյուսակը աճում է (resize)։ Լռելյայն ≈ <code>0.75</code>. հիշողության և կոլիզիաների միջև կոմպրոմիս։ Նախապես տրված capacity-ն նվազեցնում է թանկ resize-երի թիվը տաքացման ժամանակ։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 4</div>
+            <p class="task-text">Ձևակերպեք <code>equals</code>/<code>hashCode</code> պայմանագիրը։ Ի՞նչ կլինի, եթե <code>equals</code>-ով «հավասար» երկու օբյեկտ ունեն տարբեր <code>hashCode</code>։ Ինչու՞ է փոփոխվող բանալին <code>put</code>-ից հետո թակարդ։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Ցույց տալ պատասխանը</button>
+        <div id="ans4" class="answer" role="region" aria-label="Պատասխան հարց 4">
+          <strong>Պատասխան.</strong> Եթե <code>a.equals(b)</code>, ապա <code>a.hashCode() == b.hashCode()</code> պարտադիր է. նույն հեշը չի նշանակում հավասարություն։ «Հավասար» բանալիների տարբեր հեշ → տարբեր զամբյուղներ → map-ը դրանք համարում է տարբեր («դրեցի —— չեմ գտնում»)։ Հեշին մասնակցող դաշտը փոխել <code>put</code>-ից հետո → որոնումն գնում է նոր զամբյուղ, իսկ գրառումը մնում է հնում։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 5</div>
+            <p class="task-text">Երբ ընտրել <code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, <code>HashSet</code>։ Ինչպե՞ս է <code>HashSet</code>-ը կապված <code>HashMap</code>-ի հետ ներսում։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Ցույց տալ պատասխանը</button>
+        <div id="ans5" class="answer" role="region" aria-label="Պատասխան հարց 5">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><strong>HashMap</strong> —— արագ exact lookup, կարգը պետք չէ;</li>
+            <li><strong>LinkedHashMap</strong> —— անցման ժամանակ տեղադրման կարգ;</li>
+            <li><strong>TreeMap</strong> —— տեսակավորված կարգ / բանալիների միջակայքեր;</li>
+            <li><strong>HashSet</strong> —— եզակի տարրերի բազմություն։</li>
+          </ul>
+          <p style="margin-top:10px;"><code>HashSet</code>-ը ներսում ըստ էության <code>HashMap</code> է, որտեղ տարրը = բանալի, արժեքը = կեղծ. նույն <code>equals</code>/<code>hashCode</code> կանոնները։</p>
+        </div>
+      </div>
+
+      <h3>Պրակտիկա —— գրել կոդ</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 1</div>
+            <p class="task-text">Գրեք <code>Map&lt;String, Integer&gt; wordCount(String[] words)</code> —— յուրաքանչյուր բառի հաճախականությունը։ Օգտագործեք <code>HashMap</code> և <code>merge</code> կամ <code>getOrDefault</code>։ Օրինակ՝ <code>{"a","b","a"}</code> → <code>a→2, b→1</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Ցույց տալ պատասխանը</button>
+        <div id="ans6" class="answer" role="region" aria-label="Պատասխան առաջադրանք 1">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static Map&lt;String, Integer&gt; wordCount(String[] words) {
+    Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();
+    for (String w : words) {
+        m.merge(w, 1, Integer::sum);
+    }
+    return m;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 2</div>
+            <p class="task-text">Գրեք <code>boolean hasUniqueChars(String s)</code> —— արդյոք տողի բոլոր նիշերը եզակի են։ Օգտագործեք <code>HashSet&lt;Character&gt;</code>։ Դատարկ տող՝ <code>true</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Ցույց տալ պատասխանը</button>
+        <div id="ans7" class="answer" role="region" aria-label="Պատասխան առաջադրանք 2">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static boolean hasUniqueChars(String s) {
+    Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
+    for (char c : s.toCharArray()) {
+        if (!seen.add(c)) return false;
+    }
+    return true;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 3</div>
+            <p class="task-text">Տրված է դասը.</p>
+<pre><code class="language-java">class UserId {
+    final int id;
+    UserId(int id) { this.id = id; }
+}</code></pre>
+            <p class="task-text">Վերասահմանեք <code>equals</code> և <code>hashCode</code> այնպես, որ նույն <code>id</code>-ով երկու <code>UserId</code> <code>HashMap</code>-ում համարվեն մեկ բանալի։ Միայն դաշտ՝ <code>id</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Ցույց տալ պատասխանը</button>
+        <div id="ans8" class="answer" role="region" aria-label="Պատասխան առաջադրանք 3">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">class UserId {
+    final int id;
+    UserId(int id) { this.id = id; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof UserId)) return false;
+        return id == ((UserId) o).id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 4</div>
+            <p class="task-text">Գրեք <code>List&lt;String&gt; firstUniqueOrder(String[] items)</code>. վերադարձնել տարրերը <em>առաջին</em> հայտնության կարգով՝ առանց կրկնօրինակների։ Հուշում՝ <code>LinkedHashSet</code> կամ <code>LinkedHashMap</code>։</p>
+            <p class="task-text">Օրինակ՝ <code>{"b","a","b","c","a"}</code> → <code>["b","a","c"]</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Ցույց տալ պատասխանը</button>
+        <div id="ans9" class="answer" role="region" aria-label="Պատասխան առաջադրանք 4">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static List&lt;String&gt; firstUniqueOrder(String[] items) {
+    return new ArrayList&lt;&gt;(new LinkedHashSet&lt;&gt;(Arrays.asList(items)));
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Հորինիր ալգորիթմ և գրիր կոդ</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 5</div>
+            <p class="task-text"><strong>Պայման.</strong> տրված են երկու ամբողջ թվերի զանգված։ Վերադարձրեք <code>true</code>, եթե դրանք պարունակում են <strong>նույն արժեքների բազմությունը նույն հաճախականություններով</strong> (զանգվածների անագրամներ), այլապես <code>false</code>։ Կարգը կարևոր չէ։ Օգտագործեք հաճախությունների հեշ-աղյուսակ (ոչ տեսակավորում —— map-ի մարզանք)։</p>
+            <p class="task-text">Օրինակ՝ <code>{1,2,2,3}</code> և <code>{3,2,1,2}</code> → <code>true</code>; <code>{1,2}</code> և <code>{1,1,2}</code> → <code>false</code>։</p>
+            <p class="task-text">Գրեք <code>boolean sameMultiset(int[] a, int[] b)</code>։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Ցույց տալ պատասխանը</button>
+        <div id="ans10" class="answer" role="region" aria-label="Պատասխան առաջադրանք 5">
+          <p><strong>Գաղափար.</strong> հաշվել մեկ զանգվածի հաճախությունները, հանել երկրորդի հաճախությունները. բոլոր հաշվիչները պետք է դառնան զրո (և երկարությունները հավասար)։</p>
+<pre><code class="language-java">static boolean sameMultiset(int[] a, int[] b) {
+    if (a.length != b.length) return false;
+    Map&lt;Integer, Integer&gt; freq = new HashMap&lt;&gt;();
+    for (int x : a) freq.merge(x, 1, Integer::sum);
+    for (int x : b) {
+        Integer c = freq.get(x);
+        if (c == null) return false;
+        if (c == 1) freq.remove(x);
+        else freq.put(x, c - 1);
+    }
+    return freq.isEmpty();
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 6</div>
+            <p class="task-text"><strong>Պայման.</strong> տրված է ամբողջ թվերի զանգված և թիրախային գումար <code>target</code>։ Գտեք <strong>երկու տարբեր</strong> տարրերի ինդեքսները, որոնց գումարը հավասար է <code>target</code>-ին (երաշխավորված է ճիշտ մեկ զույգ)։ Պետք է միջին <code>O(n)</code>. մեկ անցում <code>HashMap</code>-ով «արժեք → ինդեքս»։</p>
+            <p class="task-text">Օրինակ՝ <code>{2, 7, 11, 15}</code>, <code>target = 9</code> → <code>{0, 1}</code>։</p>
+            <p class="task-text">Գրեք <code>int[] twoSum(int[] nums, int target)</code>։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Ցույց տալ պատասխանը</button>
+        <div id="ans11" class="answer" role="region" aria-label="Պատասխան առաջադրանք 6">
+          <p><strong>Գաղափար.</strong> ընթացիկ <code>x</code>-ի համար ստուգել՝ արդյոք արդեն հանդիպել է <code>target - x</code>. եթե այո —— վերադարձնել ինդեքսների զույգը. այլապես հիշել <code>x</code>-ը։</p>
+<pre><code class="language-java">static int[] twoSum(int[] nums, int target) {
+    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; nums.length; i++) {
+        int need = target - nums[i];
+        if (seen.containsKey(need)) {
+            return new int[]{seen.get(need), i};
+        }
+        seen.put(nums[i], i);
+    }
+    throw new IllegalArgumentException("no pair");
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 7</div>
+            <p class="task-text"><strong>Պայման.</strong> տրված է տողերի զանգված։ Խմբավորեք <strong>անագրամները</strong>. նույն տառերից բաղկացած բառերը (կարգը անտեսելով) ընկնում են մեկ խումբ։ Վերադարձրեք խմբերի ցուցակ (խմբերի և բառերի կարգը գաղափարի համար կարևոր չէ)։</p>
+            <p class="task-text">Օրինակ՝ <code>{"eat","tea","tan","ate","nat","bat"}</code> → խմբեր ինչպես <code>{eat,tea,ate}</code>, <code>{tan,nat}</code>, <code>{bat}</code>։</p>
+            <p class="task-text">Գրեք <code>List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] words)</code>։ Map-ի բանալին —— օրինակ տեսակավորված տառերի տող։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Ցույց տալ պատասխանը</button>
+        <div id="ans12" class="answer" role="region" aria-label="Պատասխան առաջադրանք 7">
+          <p><strong>Գաղափար.</strong> անագրամի կանոնական բանալին = տեսակավորված տառեր. նույն բանալիով բոլոր բառերը՝ մեկ խումբ <code>HashMap</code>-ում։</p>
+<pre><code class="language-java">static List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] words) {
+    Map&lt;String, List&lt;String&gt;&gt; groups = new HashMap&lt;&gt;();
+    for (String w : words) {
+        char[] cs = w.toCharArray();
+        Arrays.sort(cs);
+        String key = new String(cs);
+        groups.computeIfAbsent(key, k -&gt; new ArrayList&lt;&gt;()).add(w);
+    }
+    return new ArrayList&lt;&gt;(groups.values());
+}</code></pre>
+        </div>
+      </div>

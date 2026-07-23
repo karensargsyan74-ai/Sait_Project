@@ -1,0 +1,240 @@
+      <h1>Module 2: Algorithms &amp; Data Structure (tasks)</h1>
+      <h2>Divide and Conquer Algorithms<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Разделяй и властвуй</span></h2>
+
+      <h3>Questions</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 1</div>
+            <p class="task-text">Name the three steps of the Divide and Conquer strategy and briefly explain each. Give one example where Combine is “heavy” and one where it is almost empty.</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Show answer</button>
+        <div id="ans1" class="answer" role="region" aria-label="Answer to question 1">
+          <strong>Answer:</strong>
+          <ul>
+            <li><strong>Divide</strong> — split the problem into subproblems of the same type;</li>
+            <li><strong>Conquer</strong> — solve the subproblems (usually recursively);</li>
+            <li><strong>Combine</strong> — assemble the parts’ answers into the original answer.</li>
+          </ul>
+          <p style="margin-top:10px;"><strong>Heavy Combine:</strong> Merge Sort (merge costs <code>O(n)</code>). <strong>Almost empty:</strong> binary search (pick one half; Combine is nearly nothing).</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 2</div>
+            <p class="task-text">Why is Merge Sort <code>O(n log n)</code>? Explain via the recursion tree: what happens on each level and how many levels there are.</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Show answer</button>
+        <div id="ans2" class="answer" role="region" aria-label="Answer to question 2">
+          <strong>Answer:</strong> On each level of the tree, the total merge work across all pieces is about <code>O(n)</code>. Tree depth is about <code>log₂ n</code> (halving each time). Total: <code>O(n) · O(log n) = O(n log n)</code>. Recurrence: <code>T(n) = 2·T(n/2) + O(n)</code>.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 3</div>
+            <p class="task-text">Why is finding the array maximum via D&amp;C (max left, max right, take the larger) still <code>O(n)</code>, and not “magically faster” than a linear loop?</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Show answer</button>
+        <div id="ans3" class="answer" role="region" aria-label="Answer to question 3">
+          <strong>Answer:</strong> Every element must still be “seen” at least once — otherwise the maximum can be missed. Combine is cheap (<code>O(1)</code>), but the work summed over the tree gives <code>T(n) = 2·T(n/2) + O(1) → O(n)</code>. D&amp;C structures the solution here but does not improve asymptotics versus a plain loop.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 4</div>
+            <p class="task-text">How does the divide-and-conquer idea speed up exponentiation <code>aⁿ</code> from a naive <code>O(n)</code> multiplications to about <code>O(log n)</code>? Briefly describe the recursive step.</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Show answer</button>
+        <div id="ans4" class="answer" role="region" aria-label="Answer to question 4">
+          <strong>Answer:</strong> Use <code>aⁿ = (aⁿᐟ²)²</code> for even <code>n</code>; for odd <code>n</code> use <code>a · aⁿ⁻¹</code>. Each step roughly halves the exponent → about <code>log n</code> multiplications instead of <code>n</code>.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Question 5</div>
+            <p class="task-text">When is D&amp;C appropriate, and when is a simple loop better? Give one “for” and one “against” criterion from the lesson.</p>
+          </div>
+          <span class="task-badge badge-theory">Question</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Show answer</button>
+        <div id="ans5" class="answer" role="region" aria-label="Answer to question 5">
+          <strong>Answer:</strong>
+          <ul>
+            <li><strong>For:</strong> the problem splits naturally into independent (or nearly) parts of the same type, and Combine does not “eat” the whole gain (Merge Sort, fast exponentiation).</li>
+            <li><strong>Against:</strong> subproblems overlap heavily (then DP is closer), Combine is too expensive, or a plain scan is already optimal (array maximum).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Practice — write the code</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 1</div>
+            <p class="task-text">Write a recursive method <code>int maxDC(int[] a, int left, int right)</code> that finds the maximum on range <code>[left, right]</code> with D&amp;C: base — one element; else mid, max left, max right, return the larger.</p>
+            <p class="task-text">Test on <code>{3, 9, 2, 7, 1}</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Show answer</button>
+        <div id="ans6" class="answer" role="region" aria-label="Answer to task 1">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static int maxDC(int[] a, int left, int right) {
+    if (left == right) return a[left];
+    int mid = left + (right - left) / 2;
+    int leftMax = maxDC(a, left, mid);
+    int rightMax = maxDC(a, mid + 1, right);
+    return Math.max(leftMax, rightMax);
+}
+// maxDC(a, 0, a.length - 1) → 9</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 2</div>
+            <p class="task-text">Write <code>long power(long a, int n)</code> — exponentiation in about <code>O(log n)</code> multiplications (recursive or iterative). Assume <code>n ≥ 0</code>, <code>power(a, 0) = 1</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Show answer</button>
+        <div id="ans7" class="answer" role="region" aria-label="Answer to task 2">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static long power(long a, int n) {
+    if (n == 0) return 1;
+    long half = power(a, n / 2);
+    long sq = half * half;
+    return (n % 2 == 0) ? sq : sq * a;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 3</div>
+            <p class="task-text">Write <code>int sumDC(int[] a, int left, int right)</code> — sum of a range via D&amp;C (like maximum: left sum + right sum).</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Show answer</button>
+        <div id="ans8" class="answer" role="region" aria-label="Answer to task 3">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static int sumDC(int[] a, int left, int right) {
+    if (left == right) return a[left];
+    int mid = left + (right - left) / 2;
+    return sumDC(a, left, mid) + sumDC(a, mid + 1, right);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 4</div>
+            <p class="task-text">Implement a <strong>recursive</strong> binary search <code>int binarySearchDC(int[] a, int left, int right, int x)</code> and mark in comments where Divide / Conquer / Combine are. The array is already sorted.</p>
+          </div>
+          <span class="task-badge badge-practice">Practice</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Show answer</button>
+        <div id="ans9" class="answer" role="region" aria-label="Answer to task 4">
+          <strong>Sample solution:</strong>
+<pre><code class="language-java">static int binarySearchDC(int[] a, int left, int right, int x) {
+    if (left &gt; right) return -1; // base
+    int mid = left + (right - left) / 2; // Divide: midpoint
+    if (a[mid] == x) return mid;
+    // Conquer: one half; Combine almost empty
+    if (a[mid] &lt; x) return binarySearchDC(a, mid + 1, right, x);
+    return binarySearchDC(a, left, mid - 1, x);
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Invent an algorithm and write the code</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 5</div>
+            <p class="task-text"><strong>Problem:</strong> find <strong>both the minimum and the maximum</strong> of an array in one D&amp;C-style pass. Do not call separate “only min” and “only max” full scans — one recursion should return a pair.</p>
+            <p class="task-text">Write e.g. <code>int[] minMaxDC(int[] a, int left, int right)</code> returning <code>{min, max}</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Show answer</button>
+        <div id="ans10" class="answer" role="region" aria-label="Answer to task 5">
+          <p><strong>Idea:</strong> ranges of 1–2 elements are base cases; else recurse on halves; Combine compares the two mins and two maxes.</p>
+<pre><code class="language-java">static int[] minMaxDC(int[] a, int left, int right) {
+    if (left == right) return new int[]{a[left], a[left]};
+    if (right == left + 1) {
+        return new int[]{Math.min(a[left], a[right]), Math.max(a[left], a[right])};
+    }
+    int mid = left + (right - left) / 2;
+    int[] L = minMaxDC(a, left, mid);
+    int[] R = minMaxDC(a, mid + 1, right);
+    return new int[]{Math.min(L[0], R[0]), Math.max(L[1], R[1])};
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 6</div>
+            <p class="task-text"><strong>Problem:</strong> check whether an array is a <strong>palindrome</strong> (symmetric) using a D&amp;C idea: compare the ends, recursively check the middle. Do not build a new array — work with indexes.</p>
+            <p class="task-text">Example: <code>{1, 2, 3, 2, 1}</code> → <code>true</code>; <code>{1, 2, 3}</code> → <code>false</code>.</p>
+            <p class="task-text">Write <code>boolean isPalindromeDC(int[] a, int left, int right)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Show answer</button>
+        <div id="ans11" class="answer" role="region" aria-label="Answer to task 6">
+          <p><strong>Idea:</strong> base — empty/one element; else if <code>a[left] != a[right]</code> → false, else recurse on <code>(left+1, right-1)</code>.</p>
+<pre><code class="language-java">static boolean isPalindromeDC(int[] a, int left, int right) {
+    if (left &gt;= right) return true;
+    if (a[left] != a[right]) return false;
+    return isPalindromeDC(a, left + 1, right - 1);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Task 7</div>
+            <p class="task-text"><strong>Problem:</strong> given an integer array. Return the <strong>count of elements strictly greater</strong> than a threshold <code>t</code> via D&amp;C (not a single for-loop — recursive range splitting).</p>
+            <p class="task-text">Example: <code>{5, 1, 8, 3, 9}</code>, <code>t = 4</code> → <code>3</code> (namely 5, 8, 9).</p>
+            <p class="task-text">Write <code>int countGreaterDC(int[] a, int left, int right, int t)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Algorithm</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Show answer</button>
+        <div id="ans12" class="answer" role="region" aria-label="Answer to task 7">
+          <p><strong>Idea:</strong> on one element return 0/1; else sum the counts of the left and right halves. Asymptotics are still <code>O(n)</code>, but it trains the D&amp;C template.</p>
+<pre><code class="language-java">static int countGreaterDC(int[] a, int left, int right, int t) {
+    if (left == right) return a[left] &gt; t ? 1 : 0;
+    int mid = left + (right - left) / 2;
+    return countGreaterDC(a, left, mid, t)
+         + countGreaterDC(a, mid + 1, right, t);
+}</code></pre>
+        </div>
+      </div>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Առաջադրանքներ — Optional Specifiers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+    --green-50:#ecfdf5;
+    --green-700:#047857;
+    --green-line:#a7f3d0;
+    --orange-50:#fff7ed;
+    --orange-700:#c2410c;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 12px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 20px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  .subtitle{
+    font-size:16px;
+    color:var(--ink-soft);
+    margin:-16px 0 28px;
+  }
+
+  .intro-note{
+    background:var(--blue-50);
+    border:1px solid var(--blue-100);
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:15px;
+    color:var(--blue-900);
+    margin-bottom:32px;
+  }
+
+  .task{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    background:#fff;
+  }
+
+  .task-theory{border-left:4px solid var(--blue-500);}
+  .task-practice{border-left:4px solid var(--orange-700);}
+
+  .task-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:10px;
+  }
+
+  .task-num{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+
+  .task-badge{
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .badge-theory{background:var(--blue-100);color:var(--blue-700);}
+  .badge-practice{background:var(--orange-50);color:var(--orange-700);}
+
+  .task-text{
+    font-size:16px;
+    margin:0 0 14px;
+  }
+
+  .task-text ul,.task-text ol{
+    margin:8px 0 0;
+    padding-left:20px;
+  }
+  .task-text li{margin-bottom:6px;}
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:16px 18px;
+    border-radius:10px;
+    overflow-x:auto;
+    margin:10px 0 0;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    line-height:1.6;
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:inherit;
+  }
+
+  .answer-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--blue-700);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:9px 16px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .answer-toggle:hover{background:var(--blue-900);}
+  .answer-toggle.is-open{background:var(--ink-soft);}
+
+  .answer{
+    display:none;
+    margin-top:14px;
+    padding:16px 18px;
+    background:var(--green-50);
+    border:1px solid var(--green-line);
+    border-radius:10px;
+    font-size:15px;
+    color:var(--green-700);
+  }
+  .answer.visible{display:block;}
+  .answer strong{color:var(--green-700);}
+
+  .lesson-link{
+    display:inline-block;
+    margin-top:8px;
+    font-size:14px;
+    color:var(--blue-700);
+    text-decoration:none;
+    font-weight:500;
+  }
+  .lesson-link:hover{text-decoration:underline;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+  .lang-button.soon{opacity:.55;cursor:default;pointer-events:none}
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .task-header{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item" href="#">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Մոդուլ 1: Java Programming Language (Առաջադրանքներ)</h1>
+      <h2>Java-ի լրացուցիչ մոդիֆիկատորները<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Optional Specifiers</span></h2>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 1</div>
+            <p class="task-text">Ինչո՞վ են այս թեմայի մոդիֆիկատորները տարբերվում մուտքի մոդիֆիկատորներից։ Թվարկեք դասից առնվազն հինգ «մուտքի հետ չկապված» սպեցիֆիկատոր։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Ցույց տալ պատասխանը</button>
+        <div id="ans1" class="answer" role="region" aria-label="Պատասխան 1-ին հարցին">
+          <strong>Պատասխան.</strong> Մուտքի մոդիֆիկատորները (<code>public</code>/<code>private</code>/<code>protected</code>) պատասխանում են «ո՞վ է տեսնում անդամը» հարցին։ Մնացածները փոխում են <em>վարքագիծը</em>. <code>final</code>, <code>static</code>, <code>abstract</code>, <code>synchronized</code>, <code>transient</code>, <code>volatile</code>, <code>native</code>, <code>strictfp</code>։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 2</div>
+            <p class="task-text">Ի՞նչ է նշանակում <code>final</code>-ը փոփոխականի, մեթոդի և դասի համար։ Բացատրեք նրբությունը. ինչու՞ <code>final List&lt;String&gt; list = new ArrayList&lt;&gt;();</code>-ը դեռ թույլ է տալիս <code>list.add("x")</code>, բայց արգելում է <code>list = new ArrayList&lt;&gt;()</code>-ը։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Ցույց տալ պատասխանը</button>
+        <div id="ans2" class="answer" role="region" aria-label="Պատասխան 2-րդ հարցին">
+          <strong>Պատասխան.</strong> Փոփոխական — վերագրել մեկ անգամ. մեթոդ — չի կարելի override անել. դաս — չի կարելի extends անել։ Հղման համար <code>final</code>-ը արգելում է <strong>հղումը վերանշանակել</strong>, բայց չի արգելում փոխել <strong>օբյեկտի վիճակը</strong> (<code>add</code>-ը փոխում է ցուցակը, ոչ թե ինքը հղումը)։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 3</div>
+            <p class="task-text">Ինչու՞ չի կարելի համատեղել <code>abstract</code>-ը <code>final</code>-ի, <code>static</code>-ի և <code>private</code>-ի հետ։ Կարճ՝ յուրաքանչյուր հակասության իմաստը։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Ցույց տալ պատասխանը</button>
+        <div id="ans3" class="answer" role="region" aria-label="Պատասխան 3-րդ հարցին">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><code>abstract</code> + <code>final</code> — abstract-ը պահանջում է ժառանգում/override, final-ը դա արգելում է.</li>
+            <li><code>abstract</code> + <code>static</code> — static-ը չի մասնակցում պոլիմորֆ override-ին.</li>
+            <li><code>abstract</code> + <code>private</code> — private-ը ժառանգներին տեսանելի չէ, override-ը անհնար է։</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 4</div>
+            <p class="task-text">Ինչո՞վ է <code>synchronized</code>-ը տարբերվում <code>volatile</code>-ից։ Ինչու՞ <code>volatile int counter; counter++</code>-ը բազմաթելային միջավայրում դեռ անվտանգ չէ։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Ցույց տալ պատասխանը</button>
+        <div id="ans4" class="answer" role="region" aria-label="Պատասխան 4-րդ հարցին">
+          <strong>Պատասխան.</strong> <code>synchronized</code>-ը տալիս է փոխադարձ բացառում (մեկ թել բլոկում) — կոդի հատվածի ատոմայնության մասին է։ <code>volatile</code>-ը թելերի միջև ընթերցման/գրառման <strong>տեսանելիության</strong> մասին է, ոչ թե բաղադրյալ գործողությունների ատոմայնության։ <code>counter++</code> = read + add + write. <code>volatile</code>-ը այդ քայլերը չի միավորում → հնարավոր է race condition։ Պետք են <code>synchronized</code> կամ <code>AtomicInteger</code>։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 5</div>
+            <p class="task-text">Ինչի՞ համար է <code>transient</code>-ը։ Բերեք մեկ տիպիկ օրինակ դաշտի, որը տրամաբանական է նշել <code>transient</code>։ Ինչո՞վ է <code>native</code>-ը տարբերվում սովորական մեթոդից։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Ցույց տալ պատասխանը</button>
+        <div id="ans5" class="answer" role="region" aria-label="Պատասխան 5-րդ հարցին">
+          <strong>Պատասխան.</strong> <code>transient</code> — դաշտը չի գրվում սերիալիզացիայի ժամանակ (գաղտնաբառ, քեշ, սոկետ, <code>Connection</code>)։ <code>native</code> — մեթոդի մարմինը Java չէ, այլ արտաքին գրադարանում՝ JNI-ով (սովորաբար C/C++)։
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 1</div>
+            <p class="task-text">Գրեք <code>Config</code> դաս՝ <code>public static final int MAX_CONNECTIONS = 10;</code> դաշտով և <code>static void printMax()</code> մեթոդով, որը տպում է այդ արժեքը։ <code>main</code>-ում կանչեք <code>printMax</code>-ը առանց օբյեկտ ստեղծելու։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Ցույց տալ պատասխանը</button>
+        <div id="ans6" class="answer" role="region" aria-label="Պատասխան 1-ին առաջադրանքին">
+          <strong>Օրինակ լուծում.</strong>
+<pre><code class="language-java">class Config {
+    public static final int MAX_CONNECTIONS = 10;
+
+    static void printMax() {
+        System.out.println(MAX_CONNECTIONS);
+    }
+
+    public static void main(String[] args) {
+        Config.printMax();
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 2</div>
+            <p class="task-text">Տրված է կոդը։ Ի՞նչն է կոմպիլյացվում, և ի՞նչը՝ ոչ։ Ուղղեք սխալները նվազագույն փոփոխություններով՝ պահելով գաղափարը «հղումը անփոփոխ է, ցուցակի պարունակությունը կարելի է փոխել»։</p>
+<pre><code class="language-java">final List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("Ann");
+names = new ArrayList&lt;&gt;();
+names.add("Bob");</code></pre>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Ցույց տալ պատասխանը</button>
+        <div id="ans7" class="answer" role="region" aria-label="Պատասխան 2-րդ առաջադրանքին">
+          <strong>Պատասխան.</strong> <code>names.add(...)</code> — OK. <code>names = new ArrayList&lt;&gt;()</code> — կոմպիլյացիայի սխալ։ Ուղղված հատված.
+<pre><code class="language-java">final List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("Ann");
+names.add("Bob");</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 3</div>
+            <p class="task-text">Գրեք <code>abstract class Animal</code>՝ <code>abstract void speak()</code>-ով, և կոնկրետ <code>Dog</code> դաս, որը իրականացնում է <code>speak</code>-ը (տպում է <code>"woof"</code>)։ <code>main</code>-ում ստեղծեք <code>Animal a = new Dog();</code> և կանչեք <code>speak</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Ցույց տալ պատասխանը</button>
+        <div id="ans8" class="answer" role="region" aria-label="Պատասխան 3-րդ առաջադրանքին">
+          <strong>Օրինակ լուծում.</strong>
+<pre><code class="language-java">abstract class Animal {
+    abstract void speak();
+}
+
+class Dog extends Animal {
+    @Override
+    void speak() {
+        System.out.println("woof");
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.speak();
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 4</div>
+            <p class="task-text">Գրեք <code>Counter</code> դաս՝ <code>private int count</code> դաշտով և <code>public synchronized void increment()</code> մեթոդով, որը անում է <code>count++</code>։ Ավելացրեք <code>int get()</code>։ (Թելեր ստեղծել պարտադիր չէ — բավական է ճիշտ ստորագրությունը։)</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Ցույց տալ պատասխանը</button>
+        <div id="ans9" class="answer" role="region" aria-label="Պատասխան 4-րդ առաջադրանքին">
+          <strong>Օրինակ լուծում.</strong>
+<pre><code class="language-java">class Counter {
+    private int count;
+
+    public synchronized void increment() {
+        count++;
+    }
+
+    public int get() {
+        return count;
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 5</div>
+            <p class="task-text">Գրեք <code>UserSession</code> դաս, որը իրականացնում է <code>Serializable</code>, դաշտերով <code>String login</code> և <code>transient String password</code>։ Մեկնաբանության մեջ բացատրեք, ինչու է գաղտնաբառը <code>transient</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Ցույց տալ պատասխանը</button>
+        <div id="ans10" class="answer" role="region" aria-label="Պատասխան 5-րդ առաջադրանքին">
+          <strong>Օրինակ լուծում.</strong>
+<pre><code class="language-java">import java.io.Serializable;
+
+class UserSession implements Serializable {
+    String login;
+    // չպահել սերիալիզացիայի ժամանակ — գաղտնիք / snapshot-ում պետք չէ
+    transient String password;
+
+    UserSession(String login, String password) {
+        this.login = login;
+        this.password = password;
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 6</div>
+            <p class="task-text">Գրեք <code>Worker</code> դաս՝ <code>private volatile boolean running = true</code> դաշտով, <code>void stop()</code> մեթոդով (<code>running = false</code>) և <code>void runLoop()</code> մեթոդով՝ <code>while (running) { /* work */ }</code> ցիկլով։ Կարճ մեկնաբանությամբ՝ ինչու է այստեղ <code>volatile</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Ցույց տալ պատասխանը</button>
+        <div id="ans11" class="answer" role="region" aria-label="Պատասխան 6-րդ առաջադրանքին">
+          <strong>Օրինակ լուծում.</strong>
+<pre><code class="language-java">class Worker {
+    // volatile. այլ թելը կտեսնի stop()-ը՝ առանց քեշում «կպչելու»
+    private volatile boolean running = true;
+
+    void stop() {
+        running = false;
+    }
+
+    void runLoop() {
+        while (running) {
+            // work...
+        }
+    }
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], showAnswer: 'Показать ответ', hideAnswer: 'Скрыть ответ', testsSoon: 'Скоро', langSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], showAnswer: 'Show answer', hideAnswer: 'Hide answer', testsSoon: 'Coming soon', langSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], showAnswer: 'Ցույց տալ պատասխանը', hideAnswer: 'Թաքցնել պատասխանը', testsSoon: 'Շուտով', langSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+    const logoLink = document.querySelector('.logo');
+    const menuHome = menuEls[0];
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+    });
+    if (logoLink) logoLink.href = `../../../index.html?lang=${currentLang}`;
+    if (menuHome) menuHome.href = `../../../index.html?lang=${currentLang}`;
+
+    document.querySelectorAll('.answer-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const answer = document.getElementById(targetId);
+        if (!answer) return;
+
+        const isOpen = answer.classList.toggle('visible');
+        btn.classList.toggle('is-open', isOpen);
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        btn.textContent = isOpen ? dict.hideAnswer : dict.showAnswer;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>

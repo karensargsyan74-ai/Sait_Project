@@ -1,0 +1,240 @@
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure (առաջադրանքներ)</h1>
+      <h2>«Բաժանիր և տիրիր» ալգորիթմներ<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Divide and Conquer Algorithms</span></h2>
+
+      <h3>Հարցեր</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 1</div>
+            <p class="task-text">Անվանեք Divide and Conquer ռազմավարության երեք քայլերը և կարճ բացատրեք յուրաքանչյուրը։ Բերեք մեկ օրինակ, որտեղ Combine-ը «ծանր» է, և մեկը՝ որտեղ գրեթե դատարկ է։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Ցույց տալ պատասխանը</button>
+        <div id="ans1" class="answer" role="region" aria-label="Պատասխան հարց 1">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><strong>Divide</strong> —— խնդիրը բաժանել նույն տիպի ենթախնդիրների;</li>
+            <li><strong>Conquer</strong> —— լուծել ենթախնդիրները (սովորաբար ռեկուրսիվ);</li>
+            <li><strong>Combine</strong> —— մասերի պատասխանները հավաքել սկզբնական պատասխանի մեջ։</li>
+          </ul>
+          <p style="margin-top:10px;"><strong>Ծանր Combine.</strong> Merge Sort (միաձուլումը <code>O(n)</code> է)։ <strong>Գրեթե դատարկ.</strong> բինար որոնում (ընտրում ենք մեկ կես. Combine գրեթե չկա)։</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 2</div>
+            <p class="task-text">Ինչու՞ է Merge Sort-ը <code>O(n log n)</code>։ Բացատրեք ռեկուրսիայի ծառով. ինչ է լինում յուրաքանչյուր մակարդակում և քանի մակարդակ կա։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Ցույց տալ պատասխանը</button>
+        <div id="ans2" class="answer" role="region" aria-label="Պատասխան հարց 2">
+          <strong>Պատասխան.</strong> Ծառի յուրաքանչյուր մակարդակում բոլոր կտորների merge աշխատանքի գումարը ≈ <code>O(n)</code> է։ Ծառի խորությունը ≈ <code>log₂ n</code> (ամեն անգամ կիսում ենք)։ Ընդհանուր՝ <code>O(n) · O(log n) = O(n log n)</code>։ Ռեկուրենտություն՝ <code>T(n) = 2·T(n/2) + O(n)</code>։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 3</div>
+            <p class="task-text">Ինչու՞ է զանգվածի մաքսիմումը D&amp;C-ով գտնելը (մաքս ձախ, մաքս աջ, վերցնել մեծը) միևնույն է մնում <code>O(n)</code>, և ոչ թե «կախարդորեն ավելի արագ», քան գծային ցիկլը։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Ցույց տալ պատասխանը</button>
+        <div id="ans3" class="answer" role="region" aria-label="Պատասխան հարց 3">
+          <strong>Պատասխան.</strong> Յուրաքանչյուր տարր միևնույն է պետք է գոնե մեկ անգամ «տեսնել» —— այլապես մաքսիմումը կարելի է բաց թողնել։ Combine-ը էժան է (<code>O(1)</code>), բայց ծառով աշխատանքի գումարը տալիս է <code>T(n) = 2·T(n/2) + O(1) → O(n)</code>։ D&amp;C-ն այստեղ կառուցվածքավորում է լուծումը, բայց չի բարելավում ասիմպտոտիկան պարզ ցիկլի համեմատ։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 4</div>
+            <p class="task-text">Ինչպե՞ս է «բաժանիր և տիրիր» գաղափարը արագացնում <code>aⁿ</code> աստիճան բարձրացնելը նաիվ <code>O(n)</code> բազմապատկումներից մինչև մոտ <code>O(log n)</code>։ Կարճ նկարագրեք ռեկուրսիվ քայլը։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Ցույց տալ պատասխանը</button>
+        <div id="ans4" class="answer" role="region" aria-label="Պատասխան հարց 4">
+          <strong>Պատասխան.</strong> Հաշվում ենք <code>aⁿ = (aⁿᐟ²)²</code> (զույգ <code>n</code>-ի համար). կենտի համար՝ <code>a · aⁿ⁻¹</code>։ Յուրաքանչյուր քայլ մոտավորապես կիսում է ցուցիչը → մոտ <code>log n</code> բազմապատկում՝ <code>n</code>-ի փոխարեն։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 5</div>
+            <p class="task-text">Երբ է D&amp;C-ը տեղին, և երբ ավելի լավ է պարզ ցիկլը։ Բերեք մեկ «կողմ» և մեկ «դեմ» չափանիշ դասից։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Ցույց տալ պատասխանը</button>
+        <div id="ans5" class="answer" role="region" aria-label="Պատասխան հարց 5">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><strong>Կողմ.</strong> խնդիրը բնականորեն բաժանվում է նույն տիպի անկախ (կամ գրեթե) մասերի, և Combine-ը չի «ուտում» ամբողջ շահումը (Merge Sort, արագ աստիճան)։</li>
+            <li><strong>Դեմ.</strong> ենթախնդիրները ուժեղ համընկնում են (այդ դեպքում ավելի մոտ է DP), Combine-ը շատ թանկ է, կամ պարզ անցումն արդեն օպտիմալ է (զանգվածի մաքսիմում)։</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Պրակտիկա —— գրել կոդ</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 1</div>
+            <p class="task-text">Գրեք ռեկուրսիվ <code>int maxDC(int[] a, int left, int right)</code>, որը գտնում է մաքսիմումը <code>[left, right]</code> միջակայքում D&amp;C սխեմայով. բազա —— մեկ տարր. այլապես մեջտեղ, մաքս ձախ, մաքս աջ, վերադարձնել մեծը։</p>
+            <p class="task-text">Ստուգեք <code>{3, 9, 2, 7, 1}</code>-ով։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Ցույց տալ պատասխանը</button>
+        <div id="ans6" class="answer" role="region" aria-label="Պատասխան առաջադրանք 1">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static int maxDC(int[] a, int left, int right) {
+    if (left == right) return a[left];
+    int mid = left + (right - left) / 2;
+    int leftMax = maxDC(a, left, mid);
+    int rightMax = maxDC(a, mid + 1, right);
+    return Math.max(leftMax, rightMax);
+}
+// maxDC(a, 0, a.length - 1) → 9</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 2</div>
+            <p class="task-text">Գրեք <code>long power(long a, int n)</code> —— աստիճան բարձրացնել մոտ <code>O(log n)</code> բազմապատկումներով (ռեկուրսիվ կամ իտերատիվ)։ Համարեք <code>n ≥ 0</code>, <code>power(a, 0) = 1</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Ցույց տալ պատասխանը</button>
+        <div id="ans7" class="answer" role="region" aria-label="Պատասխան առաջադրանք 2">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static long power(long a, int n) {
+    if (n == 0) return 1;
+    long half = power(a, n / 2);
+    long sq = half * half;
+    return (n % 2 == 0) ? sq : sq * a;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 3</div>
+            <p class="task-text">Գրեք <code>int sumDC(int[] a, int left, int right)</code> —— միջակայքի գումարը D&amp;C-ով (ինչպես մաքսիմումը. ձախ գումար + աջ գումար)։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Ցույց տալ պատասխանը</button>
+        <div id="ans8" class="answer" role="region" aria-label="Պատասխան առաջադրանք 3">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static int sumDC(int[] a, int left, int right) {
+    if (left == right) return a[left];
+    int mid = left + (right - left) / 2;
+    return sumDC(a, left, mid) + sumDC(a, mid + 1, right);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 4</div>
+            <p class="task-text">Իրականացրեք <strong>ռեկուրսիվ</strong> բինար որոնում <code>int binarySearchDC(int[] a, int left, int right, int x)</code> և մեկնաբանություններում նշեք, թե որտեղ են Divide / Conquer / Combine։ Զանգվածն արդեն տեսակավորված է։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Ցույց տալ պատասխանը</button>
+        <div id="ans9" class="answer" role="region" aria-label="Պատասխան առաջադրանք 4">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static int binarySearchDC(int[] a, int left, int right, int x) {
+    if (left &gt; right) return -1; // base
+    int mid = left + (right - left) / 2; // Divide: մեջտեղ
+    if (a[mid] == x) return mid;
+    // Conquer: մեկ կես; Combine գրեթե դատարկ
+    if (a[mid] &lt; x) return binarySearchDC(a, mid + 1, right, x);
+    return binarySearchDC(a, left, mid - 1, x);
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Հորինիր ալգորիթմ և գրիր կոդ</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 5</div>
+            <p class="task-text"><strong>Պայման.</strong> գտնել զանգվածի <strong>և մինիմումը, և մաքսիմումը</strong> մեկ D&amp;C ոճի անցումով։ Մի կանչեք առանձին «միայն min» և «միայն max» երկու լրիվ անցումներով —— մեկ ռեկուրսիան պետք է վերադարձնի զույգ։</p>
+            <p class="task-text">Գրեք օրինակ՝ <code>int[] minMaxDC(int[] a, int left, int right)</code>, որտեղ արդյունքը <code>{min, max}</code> է։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Ցույց տալ պատասխանը</button>
+        <div id="ans10" class="answer" role="region" aria-label="Պատասխան առաջադրանք 5">
+          <p><strong>Գաղափար.</strong> 1–2 տարրով միջակայքը բազա է. այլապես ռեկուրսիա կեսերի վրա, Combine-ը համեմատում է երկու min և երկու max։</p>
+<pre><code class="language-java">static int[] minMaxDC(int[] a, int left, int right) {
+    if (left == right) return new int[]{a[left], a[left]};
+    if (right == left + 1) {
+        return new int[]{Math.min(a[left], a[right]), Math.max(a[left], a[right])};
+    }
+    int mid = left + (right - left) / 2;
+    int[] L = minMaxDC(a, left, mid);
+    int[] R = minMaxDC(a, mid + 1, right);
+    return new int[]{Math.min(L[0], R[0]), Math.max(L[1], R[1])};
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 6</div>
+            <p class="task-text"><strong>Պայման.</strong> ստուգել՝ զանգվածը <strong>պալինդրո՞մ</strong> է (սիմետրիկ), օգտագործելով D&amp;C գաղափար. համեմատել ծայրերը, ռեկուրսիվ ստուգել մեջտեղը։ Առանց նոր զանգված ստեղծելու —— աշխատեք ինդեքսներով։</p>
+            <p class="task-text">Օրինակ՝ <code>{1, 2, 3, 2, 1}</code> → <code>true</code>; <code>{1, 2, 3}</code> → <code>false</code>։</p>
+            <p class="task-text">Գրեք <code>boolean isPalindromeDC(int[] a, int left, int right)</code>։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Ցույց տալ պատասխանը</button>
+        <div id="ans11" class="answer" role="region" aria-label="Պատասխան առաջադրանք 6">
+          <p><strong>Գաղափար.</strong> բազա —— դատարկ/մեկ տարր. այլապես եթե <code>a[left] != a[right]</code> → false, այլապես ռեկուրսիա <code>(left+1, right-1)</code>-ի վրա։</p>
+<pre><code class="language-java">static boolean isPalindromeDC(int[] a, int left, int right) {
+    if (left &gt;= right) return true;
+    if (a[left] != a[right]) return false;
+    return isPalindromeDC(a, left + 1, right - 1);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 7</div>
+            <p class="task-text"><strong>Պայման.</strong> տրված է ամբողջ թվերի զանգված։ Պետք է վերադարձնել տրված <code>t</code> շեմից <strong>խիստ մեծ տարրերի քանակը</strong>՝ D&amp;C-ով (ոչ մեկ for ցիկլով —— միջակայքի ռեկուրսիվ բաժանում)։</p>
+            <p class="task-text">Օրինակ՝ <code>{5, 1, 8, 3, 9}</code>, <code>t = 4</code> → <code>3</code> (դրանք են 5, 8, 9)։</p>
+            <p class="task-text">Գրեք <code>int countGreaterDC(int[] a, int left, int right, int t)</code>։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Ցույց տալ պատասխանը</button>
+        <div id="ans12" class="answer" role="region" aria-label="Պատասխան առաջադրանք 7">
+          <p><strong>Գաղափար.</strong> մեկ տարրի վրա վերադարձնել 0/1. այլապես ձախ և աջ կեսերի հաշվիչների գումարը։ Ասիմպտոտիկան միևնույն է <code>O(n)</code> է, բայց սա մարզում է D&amp;C ձևանմուշը։</p>
+<pre><code class="language-java">static int countGreaterDC(int[] a, int left, int right, int t) {
+    if (left == right) return a[left] &gt; t ? 1 : 0;
+    int mid = left + (right - left) / 2;
+    return countGreaterDC(a, left, mid, t)
+         + countGreaterDC(a, mid + 1, right, t);
+}</code></pre>
+        </div>
+      </div>

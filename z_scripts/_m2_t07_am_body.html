@@ -1,0 +1,247 @@
+      <h1>Մոդուլ 2: Algorithms &amp; Data Structure (առաջադրանքներ)</h1>
+      <h2>«Տվյալների կառուցվածքներ Java-ում»<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Data structure in Java</span></h2>
+
+      <h3>Հարցեր</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 1</div>
+            <p class="task-text">Ինչու՞ Java-ում փոփոխականը հայտարարել ինտերֆեյսի տիպով (<code>List</code>, <code>Map</code>), իսկ ստեղծել կոնկրետ իրականացումով։ Բերեք ճիշտ օրինակ ցուցակի և բառարանի համար։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Ցույց տալ պատասխանը</button>
+        <div id="ans1" class="answer" role="region" aria-label="Պատասխան հարց 1">
+          <strong>Պատասխան.</strong> Կոդը կախված է գործողությունների <em>պայմանագրից</em>, ոչ թե կոնկրետ դասից —— ավելի հեշտ է փոխել իրականացումը (թեստեր, արտադրողականություն) առանց API-ն վերագրելու։ Օրինակ՝ <code>List&lt;String&gt; names = new ArrayList&lt;&gt;();</code>, <code>Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();</code>։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 2</div>
+            <p class="task-text">Անվանեք Collections Framework-ի չորս հիմնական «ընտանիքները» դասից (<code>List</code>, <code>Set</code>, <code>Queue</code>/<code>Deque</code>, <code>Map</code>) և յուրաքանչյուրի համար՝ մեկ տիպիկ իրականացում և պայմանագրի գլխավոր գաղափարը։ Ինչու՞ <code>Map</code>-ը <code>Collection</code>-ի ժառանգ չէ։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Ցույց տալ պատասխանը</button>
+        <div id="ans2" class="answer" role="region" aria-label="Պատասխան հարց 2">
+          <strong>Պատասխան.</strong>
+          <ul>
+            <li><strong>List</strong> —— կարգ + ինդեքս (<code>ArrayList</code>);</li>
+            <li><strong>Set</strong> —— եզակիություն (<code>HashSet</code>);</li>
+            <li><strong>Queue/Deque</strong> —— FIFO/LIFO (<code>ArrayDeque</code>);</li>
+            <li><strong>Map</strong> —— բանալի → արժեք (<code>HashMap</code>)։</li>
+          </ul>
+          <p style="margin-top:10px;"><code>Map</code>-ը պահում է զույգեր, ոչ թե «պարզապես տարրեր», ուստի կանգնած է <code>Collection</code> հիերարխիայից դուրս։</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 3</div>
+            <p class="task-text">Կազմեք «30 վայրկյանի որոշման ծառ». երբ <code>HashMap</code> vs <code>LinkedHashMap</code> vs <code>TreeMap</code>. երբ <code>ArrayList</code>. երբ <code>ArrayDeque</code>. երբ <code>PriorityQueue</code>։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Ցույց տալ պատասխանը</button>
+        <div id="ans3" class="answer" role="region" aria-label="Պատասխան հարց 3">
+          <strong>Պատասխան.</strong> Պետք են բանալի–արժեք զույգեր → Map. բանալիների կարգ → <code>TreeMap</code>. տեղադրման կարգ → <code>LinkedHashMap</code>. այլապես → <code>HashMap</code>։ Հաջորդականություն ինդեքսով → <code>ArrayList</code>։ Ստեկ/հերթ → <code>ArrayDeque</code>։ Միշտ նվազագույն/առավելագույն առաջնահերթություն → <code>PriorityQueue</code>։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 4</div>
+            <p class="task-text">Ինչո՞վ է վտանգավոր <code>Arrays.asList(...)</code>-ը սկսնակների համար։ Ինչո՞վ է <code>List.of</code>-ը տարբերվում սովորական <code>ArrayList</code>-ից։ Ի՞նչ է fail-fast իտերատորը։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Ցույց տալ պատասխանը</button>
+        <div id="ans4" class="answer" role="region" aria-label="Պատասխան հարց 4">
+          <strong>Պատասխան.</strong> <code>Arrays.asList</code> —— ֆիքսված չափի ցուցակ զանգվածի վրա. <code>add</code>/<code>remove</code>-ը կնետեն բացառություն (պետք է <code>new ArrayList&lt;&gt;(...)</code>)։ <code>List.of</code> —— անփոփոխ ֆաբրիկա (հաճախ առանց <code>null</code>)։ Fail-fast. կոլեկցիայի կառուցվածքի փոփոխություն for-each-ի ժամանակ «իտերատորից դուրս» → <code>ConcurrentModificationException</code>։
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Հարց 5</div>
+            <p class="task-text">Ինչպե՞ս են <code>Collections.sort</code> / <code>list.sort</code> և <code>Collections.binarySearch</code>-ը կապում Collections Framework-ը 1–3 մոդուլների ալգորիթմների հետ։ Ի՞նչ պարտադիր պայման ունի binary search-ը ցուցակի վրա։</p>
+          </div>
+          <span class="task-badge badge-theory">Հարց</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Ցույց տալ պատասխանը</button>
+        <div id="ans5" class="answer" role="region" aria-label="Պատասխան հարց 5">
+          <strong>Պատասխան.</strong> Կառուցվածքները պահում են տվյալները. <code>Collections</code>/<code>Arrays</code>-ը տալիս են պատրաստի տեսակավորում և որոնում դրանց վրա (ինչպես sorting/searching դասերը)։ <code>binarySearch</code>-ը պահանջում է <strong>տեսակավորված</strong> ցուցակ —— այլապես արդյունքն անիմաստ է, առանց կոմպիլյացիայի սխալի։
+        </div>
+      </div>
+
+      <h3>Պրակտիկա —— գրել կոդ</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 1</div>
+            <p class="task-text">Գրեք <code>List&lt;String&gt; sortedCopy(List&lt;String&gt; src)</code>. վերադարձնել <em>նոր</em> ցուցակ նույն տարրերով՝ բնական տեսակավորման կարգով, առանց սկզբնականը փոխելու։ Օգտագործեք <code>ArrayList</code> + <code>sort</code>։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Ցույց տալ պատասխանը</button>
+        <div id="ans6" class="answer" role="region" aria-label="Պատասխան առաջադրանք 1">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static List&lt;String&gt; sortedCopy(List&lt;String&gt; src) {
+    List&lt;String&gt; copy = new ArrayList&lt;&gt;(src);
+    copy.sort(null); // natural order
+    return copy;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 2</div>
+            <p class="task-text">Գրեք <code>Set&lt;Integer&gt; intersection(Set&lt;Integer&gt; a, Set&lt;Integer&gt; b)</code> —— ընդհանուր տարրերի նոր բազմություն, առանց <code>a</code>-ն և <code>b</code>-ն փոխելու։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Ցույց տալ պատասխանը</button>
+        <div id="ans7" class="answer" role="region" aria-label="Պատասխան առաջադրանք 2">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static Set&lt;Integer&gt; intersection(Set&lt;Integer&gt; a, Set&lt;Integer&gt; b) {
+    Set&lt;Integer&gt; r = new HashSet&lt;&gt;(a);
+    r.retainAll(b);
+    return r;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 3</div>
+            <p class="task-text">Օգտագործելով միայն <code>Deque&lt;Integer&gt;</code>՝ <code>ArrayDeque</code>-ի վրա, գրեք <code>void push(Deque&lt;Integer&gt; st, int x)</code> և <code>int pop(Deque&lt;Integer&gt; st)</code> ստեկի կարգապահությամբ (LIFO)։ Մի օգտագործեք <code>Stack</code> դասը։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Ցույց տալ պատասխանը</button>
+        <div id="ans8" class="answer" role="region" aria-label="Պատասխան առաջադրանք 3">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static void push(Deque&lt;Integer&gt; st, int x) {
+    st.push(x); // կամ addFirst / addLast —— գլխավորը համաձայնեցված
+}
+
+static int pop(Deque&lt;Integer&gt; st) {
+    return st.pop();
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 4</div>
+            <p class="task-text">Տրված է տեսակավորված <code>List&lt;Integer&gt;</code>։ Գրեք <code>int indexOfSorted(List&lt;Integer&gt; list, int key)</code>՝ <code>Collections.binarySearch</code>-ով. եթե գտնվել է —— վերադարձնել ինդեքսը. եթե ոչ —— վերադարձնել <code>-1</code> (ոչ հում բացասական insertion point)։</p>
+          </div>
+          <span class="task-badge badge-practice">Պրակտիկա</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Ցույց տալ պատասխանը</button>
+        <div id="ans9" class="answer" role="region" aria-label="Պատասխան առաջադրանք 4">
+          <strong>Լուծման օրինակ.</strong>
+<pre><code class="language-java">static int indexOfSorted(List&lt;Integer&gt; list, int key) {
+    int i = Collections.binarySearch(list, key);
+    return i &gt;= 0 ? i : -1;
+}</code></pre>
+        </div>
+      </div>
+
+      <h3>Հորինիր ալգորիթմ և գրիր կոդ</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 5</div>
+            <p class="task-text"><strong>Պայման.</strong> իրականացնել պարզ «տեղադրման կարգով քեշ». դաս՝ <code>void put(String k, String v)</code>, <code>String get(String k)</code>, <code>List&lt;String&gt; keysInOrder()</code> մեթոդներով։ Ներսում՝ <code>LinkedHashMap</code> (տեղադրման կարգ անցման ժամանակ)։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Ցույց տալ պատասխանը</button>
+        <div id="ans10" class="answer" role="region" aria-label="Պատասխան առաջադրանք 5">
+          <p><strong>Գաղափար.</strong> <code>LinkedHashMap</code>-ը համատեղում է արագ lookup և կանխատեսելի բանալիների կարգ իտերացիայի ժամանակ։</p>
+<pre><code class="language-java">class InsertOrderCache {
+    private final Map&lt;String, String&gt; map = new LinkedHashMap&lt;&gt;();
+
+    void put(String k, String v) { map.put(k, v); }
+
+    String get(String k) { return map.get(k); }
+
+    List&lt;String&gt; keysInOrder() {
+        return new ArrayList&lt;&gt;(map.keySet());
+    }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 6</div>
+            <p class="task-text"><strong>Պայման.</strong> տրված է <code>List&lt;String&gt;</code> (կարող են լինել կրկնօրինակներ. <code>null</code> չենք դիտարկում)։ Վերադարձրեք տարրերը, որոնք հանդիպում են <strong>ավելի քան մեկ անգամ</strong>՝ <em>առաջին</em> կրկնակի հայտնության կարգով որպես «արդեն տեսել ենք»։ Օգտագործեք կառուցվածքների համադրություն (օրինակ՝ <code>HashSet</code> + <code>LinkedHashSet</code>)։</p>
+            <p class="task-text">Օրինակ՝ <code>["a","b","a","c","b","a"]</code> → <code>["a","b"]</code>։</p>
+            <p class="task-text">Գրեք <code>List&lt;String&gt; duplicatesInOrder(List&lt;String&gt; list)</code>։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Ցույց տալ պատասխանը</button>
+        <div id="ans11" class="answer" role="region" aria-label="Պատասխան առաջադրանք 6">
+          <p><strong>Գաղափար.</strong> <code>seen</code> —— արդեն հանդիպած. <code>dups</code> —— LinkedHashSet եզակի կրկնօրինակների համար՝ առաջին կրկնակի հայտնության կարգով։</p>
+<pre><code class="language-java">static List&lt;String&gt; duplicatesInOrder(List&lt;String&gt; list) {
+    Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+    Set&lt;String&gt; dups = new LinkedHashSet&lt;&gt;();
+    for (String s : list) {
+        if (!seen.add(s)) dups.add(s);
+    }
+    return new ArrayList&lt;&gt;(dups);
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Առաջադրանք 7</div>
+            <p class="task-text"><strong>Պայման.</strong> մոդելավորեք առաջնահերթությամբ առաջադրանքների հերթ. որքան <em>փոքր</em> է առաջնահերթության թիվը, այնքան շուտ կատարել։ Դաս՝ <code>void offer(String task, int priority)</code> և <code>String poll()</code> (վերադարձնել առաջադրանքը կամ <code>null</code>, եթե դատարկ է)։ Ներսում՝ <code>PriorityQueue</code>՝ առաջնահերթության կոմպարատորով։</p>
+          </div>
+          <span class="task-badge badge-algo">Ալգորիթմ</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Ցույց տալ պատասխանը</button>
+        <div id="ans12" class="answer" role="region" aria-label="Պատասխան առաջադրանք 7">
+          <p><strong>Գաղափար.</strong> պահել (task, priority) զույգեր. կույտի գլուխը —— նվազագույն առաջնահերթություն։</p>
+<pre><code class="language-java">class PriorityTasks {
+    private static class Item {
+        final String task;
+        final int priority;
+        Item(String task, int priority) {
+            this.task = task;
+            this.priority = priority;
+        }
+    }
+
+    private final PriorityQueue&lt;Item&gt; pq =
+        new PriorityQueue&lt;&gt;(Comparator.comparingInt(i -&gt; i.priority));
+
+    void offer(String task, int priority) {
+        pq.offer(new Item(task, priority));
+    }
+
+    String poll() {
+        Item it = pq.poll();
+        return it == null ? null : it.task;
+    }
+}</code></pre>
+        </div>
+      </div>

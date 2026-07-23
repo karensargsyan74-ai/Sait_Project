@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задания — Алгоритмы поиска</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+    --green-50:#ecfdf5;
+    --green-700:#047857;
+    --green-line:#a7f3d0;
+    --orange-50:#fff7ed;
+    --orange-700:#c2410c;
+    --violet-50:#f5f3ff;
+    --violet-700:#6d28d9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 12px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 20px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  .task{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:16px;
+    background:#fff;
+  }
+
+  .task-theory{border-left:4px solid var(--blue-500);}
+  .task-practice{border-left:4px solid var(--orange-700);}
+  .task-algo{border-left:4px solid var(--violet-700);}
+
+  .task-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:10px;
+  }
+
+  .task-num{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+
+  .task-badge{
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .badge-theory{background:var(--blue-100);color:var(--blue-700);}
+  .badge-practice{background:var(--orange-50);color:var(--orange-700);}
+  .badge-algo{background:var(--violet-50);color:var(--violet-700);}
+
+  .task-text{
+    font-size:16px;
+    margin:0 0 14px;
+  }
+
+  .task-text ul,.task-text ol{
+    margin:8px 0 0;
+    padding-left:20px;
+  }
+  .task-text li{margin-bottom:6px;}
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:16px 18px;
+    border-radius:10px;
+    overflow-x:auto;
+    margin:10px 0 0;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    line-height:1.6;
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:inherit;
+  }
+
+  .answer-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--blue-700);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:9px 16px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .answer-toggle:hover{background:var(--blue-900);}
+  .answer-toggle.is-open{background:var(--ink-soft);}
+
+  .answer{
+    display:none;
+    margin-top:14px;
+    padding:16px 18px;
+    background:var(--green-50);
+    border:1px solid var(--green-line);
+    border-radius:10px;
+    font-size:15px;
+    color:var(--green-700);
+  }
+  .answer.visible{display:block;}
+  .answer strong{color:var(--green-700);}
+  .answer p{margin:0 0 10px;}
+  .answer ul{margin:8px 0 0;padding-left:20px;}
+  .answer li{margin-bottom:6px;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+    .task-header{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+      <h1>Модуль 2: Algorithms &amp; Data Structure (задания)</h1>
+      <h2>Алгоритмы поиска<br><span style="font-size:20px;font-weight:400;color:var(--ink-soft);">Searching Algorithms</span></h2>
+
+      <h3>Вопросы</h3>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Вопрос 1</div>
+            <p class="task-text">Чем принципиально отличаются линейный и бинарный поиск? Укажите:</p>
+            <ul>
+              <li>требование к данным;</li>
+              <li>типичную сложность;</li>
+              <li>когда линейный всё равно уместен.</li>
+            </ul>
+          </div>
+          <span class="task-badge badge-theory">Вопрос</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans1">Показать ответ</button>
+        <div id="ans1" class="answer" role="region" aria-label="Ответ на вопрос 1">
+          <strong>Ответ:</strong>
+          <ul>
+            <li><strong>Данные:</strong> линейный работает на любом массиве; бинарный — только на <em>отсортированном</em> (по выбранному порядку).</li>
+            <li><strong>Сложность:</strong> линейный <code>O(n)</code>; бинарный <code>O(log n)</code>.</li>
+            <li><strong>Линейный уместен:</strong> маленький массив, данные не отсортированы и сортировать дорого, или нужен «первый с начала» без подготовки порядка.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Вопрос 2</div>
+            <p class="task-text">Что будет, если вызвать бинарный поиск на <strong>неотсортированном</strong> массиве? Почему это опасная ошибка?</p>
+          </div>
+          <span class="task-badge badge-theory">Вопрос</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans2">Показать ответ</button>
+        <div id="ans2" class="answer" role="region" aria-label="Ответ на вопрос 2">
+          <strong>Ответ:</strong> Результат <strong>непредсказуем</strong>: алгоритм может вернуть «не найдено», хотя элемент есть, или указать неверный индекс. Компилятор и runtime обычно <em>не</em> проверяют отсортированность — это логический баг, а не исключение. Поэтому контракт «массив отсортирован» — ответственность вызывающего кода.
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Вопрос 3</div>
+            <p class="task-text">Как ведёт себя <code>Arrays.binarySearch</code> в Java, если элемент <strong>не найден</strong>? Что означает отрицательный результат и как из него получить место вставки?</p>
+          </div>
+          <span class="task-badge badge-theory">Вопрос</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans3">Показать ответ</button>
+        <div id="ans3" class="answer" role="region" aria-label="Ответ на вопрос 3">
+          <strong>Ответ:</strong> Если элемент найден — возвращается его индекс (≥ 0). Если нет — возвращается отрицательное число вида <code>-(insertionPoint) - 1</code>.
+          <p style="margin-top:10px;">Место вставки: <code>int ip = -(result) - 1;</code> (или <code>~result</code>). Это индекс, куда нужно вставить ключ, чтобы сохранить порядок.</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Вопрос 4</div>
+            <p class="task-text">Объясните разницу между <strong>lower bound</strong> и <strong>upper bound</strong> для значения <code>x</code> в отсортированном массиве. Зачем они нужны, если обычный binary search уже есть?</p>
+          </div>
+          <span class="task-badge badge-theory">Вопрос</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans4">Показать ответ</button>
+        <div id="ans4" class="answer" role="region" aria-label="Ответ на вопрос 4">
+          <strong>Ответ:</strong>
+          <ul>
+            <li><strong>Lower bound</strong> — индекс первого элемента ≥ <code>x</code> (начало «блока» равных <code>x</code>, если они есть).</li>
+            <li><strong>Upper bound</strong> — индекс первого элемента &gt; <code>x</code> (конец блока равных).</li>
+          </ul>
+          <p style="margin-top:10px;">Обычный binary search при дубликатах может вернуть <em>любой</em> индекс с <code>x</code>. Lower/upper нужны для «первого/последнего вхождения», подсчёта количества и вставки с сохранением порядка.</p>
+        </div>
+      </div>
+
+      <div class="task task-theory">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Вопрос 5</div>
+            <p class="task-text">Почему в бинарном поиске часто пишут <code>mid = left + (right - left) / 2</code>, а не <code>(left + right) / 2</code>? К чему это относится в больших массивах?</p>
+          </div>
+          <span class="task-badge badge-theory">Вопрос</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans5">Показать ответ</button>
+        <div id="ans5" class="answer" role="region" aria-label="Ответ на вопрос 5">
+          <strong>Ответ:</strong> При очень больших индексах <code>left + right</code> может переполнить тип <code>int</code> (выйти за <code>Integer.MAX_VALUE</code>) и дать отрицательный/неверный <code>mid</code>. Формула <code>left + (right - left) / 2</code> избегает этого переполнения. В Java на практике для обычных массивов лимит длины <code>int</code> всё равно ограничивает размер, но привычка важна и для long-индексов / других языков.
+        </div>
+      </div>
+
+      <h3>Практика — написать код</h3>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Задание 1</div>
+            <p class="task-text">Напишите метод <code>int linearSearch(int[] a, int x)</code>: вернуть индекс первого вхождения <code>x</code> или <code>-1</code>, если элемента нет.</p>
+            <p class="task-text">Проверьте на <code>{4, 2, 9, 2, 7}</code>, поиск <code>2</code> и <code>5</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Практика</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans6">Показать ответ</button>
+        <div id="ans6" class="answer" role="region" aria-label="Ответ на задание 1">
+          <strong>Пример решения:</strong>
+<pre><code class="language-java">static int linearSearch(int[] a, int x) {
+    for (int i = 0; i &lt; a.length; i++) {
+        if (a[i] == x) return i;
+    }
+    return -1;
+}
+// linearSearch({4,2,9,2,7}, 2) → 1
+// linearSearch({4,2,9,2,7}, 5) → -1</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Задание 2</div>
+            <p class="task-text">Напишите <strong>итеративный</strong> бинарный поиск <code>int binarySearch(int[] a, int x)</code> для массива, отсортированного по возрастанию. Вернуть любой индекс с <code>x</code> или <code>-1</code>.</p>
+            <p class="task-text">Массив: <code>{1, 3, 5, 7, 9, 11}</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Практика</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans7">Показать ответ</button>
+        <div id="ans7" class="answer" role="region" aria-label="Ответ на задание 2">
+          <strong>Пример решения:</strong>
+<pre><code class="language-java">static int binarySearch(int[] a, int x) {
+    int left = 0, right = a.length - 1;
+    while (left &lt;= right) {
+        int mid = left + (right - left) / 2;
+        if (a[mid] == x) return mid;
+        if (a[mid] &lt; x) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Задание 3</div>
+            <p class="task-text">Реализуйте <code>int lowerBound(int[] a, int x)</code> — индекс первого элемента ≥ <code>x</code>. Если все элементы &lt; <code>x</code>, вернуть <code>a.length</code>.</p>
+            <p class="task-text">Пример: <code>a = {1, 2, 2, 2, 5, 8}</code>, <code>x = 2</code> → <code>1</code>; <code>x = 3</code> → <code>4</code>.</p>
+          </div>
+          <span class="task-badge badge-practice">Практика</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans8">Показать ответ</button>
+        <div id="ans8" class="answer" role="region" aria-label="Ответ на задание 3">
+          <strong>Пример решения:</strong>
+<pre><code class="language-java">static int lowerBound(int[] a, int x) {
+    int left = 0, right = a.length; // right — exclusive
+    while (left &lt; right) {
+        int mid = left + (right - left) / 2;
+        if (a[mid] &lt; x) left = mid + 1;
+        else right = mid;
+    }
+    return left;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-practice">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Задание 4</div>
+            <p class="task-text">Используя <code>Arrays.binarySearch</code>, напишите фрагмент кода: отсортировать массив <code>{9, 1, 4, 7, 2}</code>, найти <code>4</code>, а если искать <code>5</code> — вычислить и напечатать <strong>insertion point</strong>.</p>
+          </div>
+          <span class="task-badge badge-practice">Практика</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans9">Показать ответ</button>
+        <div id="ans9" class="answer" role="region" aria-label="Ответ на задание 4">
+          <strong>Пример решения:</strong>
+<pre><code class="language-java">int[] a = {9, 1, 4, 7, 2};
+Arrays.sort(a); // [1, 2, 4, 7, 9]
+
+int found = Arrays.binarySearch(a, 4); // 2
+
+int miss = Arrays.binarySearch(a, 5);  // отрицательное
+int insertionPoint = -(miss) - 1;      // 3 (между 4 и 7)
+System.out.println(insertionPoint);</code></pre>
+        </div>
+      </div>
+
+      <h3>Придумай алгоритм и напиши код</h3>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Задание 5</div>
+            <p class="task-text"><strong>Условие:</strong> отсортированный массив может содержать дубликаты. Нужно вернуть <strong>количество</strong> вхождений значения <code>x</code> за <code>O(log n)</code> (не за линейный проход всего массива).</p>
+            <p class="task-text">Пример: <code>{1, 2, 2, 2, 5}</code>, <code>x = 2</code> → <code>3</code>.</p>
+            <p class="task-text">Придумайте алгоритм (подсказка: lower + upper bound) и напишите <code>int countOccurrences(int[] a, int x)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Алгоритм</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans10">Показать ответ</button>
+        <div id="ans10" class="answer" role="region" aria-label="Ответ на задание 5">
+          <p><strong>Идея:</strong> <code>count = upperBound(x) - lowerBound(x)</code>.</p>
+<pre><code class="language-java">static int upperBound(int[] a, int x) {
+    int left = 0, right = a.length;
+    while (left &lt; right) {
+        int mid = left + (right - left) / 2;
+        if (a[mid] &lt;= x) left = mid + 1;
+        else right = mid;
+    }
+    return left;
+}
+
+static int countOccurrences(int[] a, int x) {
+    return upperBound(a, x) - lowerBound(a, x);
+}</code></pre>
+          <p style="margin-top:10px;">(Используйте <code>lowerBound</code> из задания 3.)</p>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Задание 6</div>
+            <p class="task-text"><strong>Условие:</strong> дан отсортированный по возрастанию массив и число <code>x</code>. Верните индекс элемента, <strong>ближайшего</strong> к <code>x</code> по значению. Если два на одинаковом расстоянии — верните меньший индекс (левый).</p>
+            <p class="task-text">Пример: <code>{1, 4, 6, 10}</code>, <code>x = 7</code> → индекс <code>2</code> (значение 6 ближе, чем 10).</p>
+            <p class="task-text">Напишите <code>int closestIndex(int[] a, int x)</code>. Пустой массив не рассматривайте.</p>
+          </div>
+          <span class="task-badge badge-algo">Алгоритм</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans11">Показать ответ</button>
+        <div id="ans11" class="answer" role="region" aria-label="Ответ на задание 6">
+          <p><strong>Идея:</strong> lower bound для <code>x</code> даёт кандидата справа; сосед слева — второй кандидат. Сравните расстояния.</p>
+<pre><code class="language-java">static int closestIndex(int[] a, int x) {
+    int i = lowerBound(a, x);
+    if (i == 0) return 0;
+    if (i == a.length) return a.length - 1;
+    // кандидаты: i-1 и i
+    if (Math.abs(a[i - 1] - x) &lt;= Math.abs(a[i] - x)) return i - 1;
+    return i;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="task task-algo">
+        <div class="task-header">
+          <div>
+            <div class="task-num">Задание 7</div>
+            <p class="task-text"><strong>Условие:</strong> дан массив целых чисел <em>без</em> требования «уже отсортирован». Нужно ответить, есть ли значение <code>x</code>, но так, чтобы при <strong>многих</strong> запросах к одному и тому же массиву это было быстро.</p>
+            <p class="task-text">Придумайте подход: что сделать один раз заранее и как искать потом. Напишите класс/методы уровня идеи, например <code>prepare(int[] a)</code> и <code>boolean contains(int x)</code>.</p>
+          </div>
+          <span class="task-badge badge-algo">Алгоритм</span>
+        </div>
+        <button type="button" class="answer-toggle" aria-expanded="false" data-target="ans12">Показать ответ</button>
+        <div id="ans12" class="answer" role="region" aria-label="Ответ на задание 7">
+          <p><strong>Идея:</strong> один раз скопировать и отсортировать массив (<code>O(n log n)</code>), дальше каждый запрос — binary search <code>O(log n)</code>. Альтернатива: положить все значения в <code>HashSet</code> — средние запросы <code>O(1)</code>, память выше.</p>
+<pre><code class="language-java">class FastLookup {
+    private final int[] sorted;
+
+    FastLookup(int[] a) {
+        sorted = Arrays.copyOf(a, a.length);
+        Arrays.sort(sorted);
+    }
+
+    boolean contains(int x) {
+        return Arrays.binarySearch(sorted, x) &gt;= 0;
+    }
+}</code></pre>
+          <p style="margin-top:10px;">Выбор между sort+binary и HashSet — компромисс памяти, порядка и констант (как в уроках 6–7).</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], showAnswer: 'Показать ответ', hideAnswer: 'Скрыть ответ', testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], showAnswer: 'Show answer', hideAnswer: 'Hide answer', testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], showAnswer: 'Ցույց տալ պատասխանը', hideAnswer: 'Թաքցնել պատասխանը', testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+    const logoLink = document.querySelector('.logo');
+    const menuHome = menuEls[0];
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+    });
+    if (logoLink) logoLink.href = `../../../index.html?lang=${currentLang}`;
+    if (menuHome) menuHome.href = `../../../index.html?lang=${currentLang}`;
+
+    document.querySelectorAll('.answer-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        const answer = document.getElementById(targetId);
+        if (!answer) return;
+
+        const isOpen = answer.classList.toggle('visible');
+        btn.classList.toggle('is-open', isOpen);
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        btn.textContent = isOpen ? dict.hideAnswer : dict.showAnswer;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+</body>
+</html>
