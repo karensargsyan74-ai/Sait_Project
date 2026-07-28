@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-labelledby="t5">
+  <title id="t5">!B@>5=85 HTTP-A>>1I5=8O</title>
+  <rect width="760" height="320" fill="#f4f8ff"/>
+  <rect x="50" y="30" width="660" height="55" rx="10" fill="#1450d1"/>
+  <text x="380" y="55" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Start line  GET /api/users HTTP/1.1   8;8   HTTP/1.1 200 OK</text>
+  <text x="380" y="72" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#dbe7ff"><5B>4 + ?CBL + 25@A8O   /   25@A8O + :>4 + D@070</text>
+
+  <rect x="50" y="100" width="660" height="90" rx="10" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="380" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">Headers  Host, Content-Type, Authorization&</text>
+  <text x="380" y="155" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5768"><5B040==K5: :B>, 2 :0:>< D>@<0B5, A :0:8< B>:5=><</text>
+  <text x="380" y="175" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5768">?CAB0O AB@>:0 >B45;O5B 703>;>2:8 >B B5;0</text>
+
+  <rect x="50" y="210" width="660" height="80" rx="10" fill="#0e2a63"/>
+  <text x="380" y="245" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Body  HTML, JSON, D09;& (>?F8>=0;L=>)</text>
+  <text x="380" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#dbe7ff">C GET G0AB> ?CAB>; C POST/PUT  40==K5 D>@<K 8;8 JSON</text>
+</svg>

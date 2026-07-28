@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t2">
+  <title id="t2">!;>8 A5@25@=>3> ?@8;>65=8O</title>
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <rect x="80" y="30" width="600" height="55" rx="10" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="380" y="63" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">Presentation / API  :>=B@>;;5@K, DTO, 20;840F8O 2E>40</text>
+  <rect x="80" y="100" width="600" height="55" rx="10" fill="#1450d1"/>
+  <text x="380" y="133" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Business  A5@28AK, ?@028;0, B@0=70:F88</text>
+  <rect x="80" y="170" width="600" height="55" rx="10" fill="#2f6fed"/>
+  <text x="380" y="203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Persistence  @5?>78B>@88, SQL/ORM</text>
+  <rect x="80" y="240" width="600" height="40" rx="10" fill="#0e2a63"/>
+  <text x="380" y="265" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">=D@0AB@C:BC@0  , :MH, >G5@54L, D09;K</text>
+</svg>

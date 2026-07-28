@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t2">
+  <title id="t2">=>3> :;85=B>2  >48= A5@25@</title>
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <rect x="40" y="30" width="150" height="70" rx="10" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="115" y="72" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0e2a63">;85=B A</text>
+  <rect x="40" y="115" width="150" height="70" rx="10" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="115" y="157" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0e2a63">;85=B B</text>
+  <rect x="40" y="200" width="150" height="70" rx="10" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="115" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0e2a63">;85=B C</text>
+
+  <rect x="520" y="95" width="200" height="110" rx="14" fill="#1450d1"/>
+  <text x="620" y="145" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">!5@25@</text>
+  <text x="620" y="172" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#dbe7ff">>1A;C68205B <=>38E</text>
+
+  <defs>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#4b5768"/></marker>
+  </defs>
+  <line x1="195" y1="65" x2="510" y2="130" stroke="#4b5768" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="195" y1="150" x2="510" y2="150" stroke="#4b5768" stroke-width="2" marker-end="url(#a2)"/>
+  <line x1="195" y1="235" x2="510" y2="170" stroke="#4b5768" stroke-width="2" marker-end="url(#a2)"/>
+</svg>

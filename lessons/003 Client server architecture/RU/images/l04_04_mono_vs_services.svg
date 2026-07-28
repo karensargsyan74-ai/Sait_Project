@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="t4">
+  <title id="t4">>=>;8B 8 =5A:>;L:> A5@28A>2</title>
+  <rect width="760" height="260" fill="#f4f8ff"/>
+  <text x="190" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0e2a63">>=>;8B</text>
+  <text x="570" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0e2a63">5A:>;L:> A5@28A>2</text>
+  <rect x="60" y="60" width="260" height="160" rx="14" fill="#1450d1"/>
+  <text x="190" y="120" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">4=> ?@8;>65=85</text>
+  <text x="190" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#dbe7ff">UI API + ;>38:0 + -4>ABC?</text>
+  <text x="190" y="175" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#dbe7ff">2 >4=>< 45?;>5</text>
+
+  <rect x="420" y="60" width="100" height="70" rx="10" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="470" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">Auth</text>
+  <rect x="540" y="60" width="100" height="70" rx="10" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="590" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">Orders</text>
+  <rect x="660" y="60" width="60" height="70" rx="10" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="690" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">Pay</text>
+  <rect x="470" y="160" width="200" height="60" rx="10" fill="#0e2a63"/>
+  <text x="570" y="195" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">A5BL / API <564C =8<8</text>
+</svg>
