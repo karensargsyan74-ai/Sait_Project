@@ -9,10 +9,10 @@
     <marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1450d1"/></marker>
   </defs>
   <line x1="150" y1="90" x2="610" y2="90" stroke="#1450d1" stroke-width="2.5" marker-end="url(#a4)"/>
-  <text x="380" y="78" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">1. SYN  «E>GC A>548=8BLAO»</text>
+  <text x="380" y="78" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">1. SYN  ï¿½E>GC A>548=8BLAOï¿½</text>
   <line x1="610" y1="140" x2="150" y2="140" stroke="#1450d1" stroke-width="2.5" marker-end="url(#a4)"/>
-  <text x="380" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">2. SYN-ACK  «A>3;0A5=»</text>
+  <text x="380" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">2. SYN-ACK  ï¿½A>3;0A5=ï¿½</text>
   <line x1="150" y1="190" x2="610" y2="190" stroke="#1450d1" stroke-width="2.5" marker-end="url(#a4)"/>
-  <text x="380" y="178" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">3. ACK  «>:, :0=0; 3>B>2»</text>
+  <text x="380" y="178" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">3. ACK  ï¿½>:, :0=0; 3>B>2ï¿½</text>
   <text x="380" y="235" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4b5768">>A;5 @C:>?>60B8O <>6=> =04Q6=> ?5@54020BL 40==K5 (HTTP 8 4@.)</text>
 </svg>
