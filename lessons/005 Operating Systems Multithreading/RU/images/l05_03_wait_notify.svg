@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">wait / notify: ожидание условия</text>
+  <rect x="40" y="70" width="280" height="160" rx="12" fill="#1450d1"/>
+  <text x="180" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Consumer</text>
+  <text x="180" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">queue пуста → wait()</text>
+  <text x="180" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">отпускает монитор</text>
+  <rect x="440" y="70" width="280" height="160" rx="12" fill="#0e2a63"/>
+  <text x="580" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Producer</text>
+  <text x="580" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">положил элемент</text>
+  <text x="580" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">notify() / notifyAll()</text>
+  <path d="M330 150 H430" stroke="#2f6fed" stroke-width="3"/>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">wait всегда в цикле while (условие) — не в if</text>
+</svg>

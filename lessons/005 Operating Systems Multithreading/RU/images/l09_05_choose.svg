@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img">
+  <rect width="760" height="320" fill="#f4f8ff"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Как выбирать модель</text>
+  <rect x="40" y="55" width="210" height="200" rx="10" fill="#1450d1"/>
+  <text x="145" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Пул + Future</text>
+  <text x="145" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">CPU-bound</text>
+  <text x="145" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">явный лимит</text>
+  <text x="145" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">простая модель</text>
+  <rect x="275" y="55" width="210" height="200" rx="10" fill="#0e2a63"/>
+  <text x="380" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Virtual threads</text>
+  <text x="380" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">много блокир. I/O</text>
+  <text x="380" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">привычный код</text>
+  <text x="380" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">Tomcat/Servlet 21+</text>
+  <rect x="510" y="55" width="210" height="200" rx="10" fill="#2f6fed"/>
+  <text x="615" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Reactive</text>
+  <text x="615" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">потоки событий</text>
+  <text x="615" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">streaming API</text>
+  <text x="615" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">end-to-end non-block</text>
+  <text x="380" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Не смешивайте три стиля в одном сервисе без причины</text>
+</svg>

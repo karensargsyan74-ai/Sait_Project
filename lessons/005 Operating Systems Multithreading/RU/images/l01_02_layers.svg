@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img">
+  <rect width="760" height="340" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Слои компьютера</text>
+  <rect x="100" y="50" width="560" height="48" rx="8" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="380" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e2a63">Приложения (браузер, IDE, ваш Java-сервис)</text>
+  <rect x="100" y="110" width="560" height="48" rx="8" fill="#1450d1"/>
+  <text x="380" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Системные библиотеки / runtime (JVM, libc…)</text>
+  <rect x="100" y="170" width="560" height="48" rx="8" fill="#0e2a63"/>
+  <text x="380" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Операционная система (ядро + службы)</text>
+  <rect x="100" y="230" width="560" height="48" rx="8" fill="#2f6fed"/>
+  <text x="380" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Драйверы устройств</text>
+  <rect x="100" y="290" width="560" height="36" rx="8" fill="#182233"/>
+  <text x="380" y="313" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#dbe7ff">Железо: CPU, RAM, диск, сеть, GPU…</text>
+</svg>

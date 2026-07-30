@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img">
+  <rect width="760" height="320" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Цикл с проверкой interrupt</text>
+  <rect x="200" y="55" width="360" height="50" rx="10" fill="#1450d1"/>
+  <text x="380" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">while (!isInterrupted())</text>
+  <path d="M380 105 V130" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="200" y="130" width="360" height="50" rx="10" fill="#0e2a63"/>
+  <text x="380" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">сделать порцию работы</text>
+  <path d="M380 180 V205" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="200" y="205" width="360" height="50" rx="10" fill="#2f6fed"/>
+  <text x="380" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">sleep / wait → ловит InterruptedException</text>
+  <path d="M180 160 H120 V80 H380" stroke="#c0392b" stroke-width="2" fill="none"/>
+  <text x="100" y="130" font-family="Arial, sans-serif" font-size="11" fill="#c0392b">interrupt</text>
+  <text x="380" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">Кооперативная отмена: проверяйте флаг и не глотайте InterruptedException</text>
+</svg>

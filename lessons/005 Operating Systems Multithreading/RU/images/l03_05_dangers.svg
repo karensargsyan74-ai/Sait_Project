@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Цена многопоточности: три ловушки</text>
+  <rect x="30" y="55" width="220" height="180" rx="12" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="140" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">Race</text>
+  <text x="140" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">гонки при записи</text>
+  <text x="140" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">в общие данные</text>
+  <rect x="270" y="55" width="220" height="180" rx="12" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="380" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">Visibility</text>
+  <text x="380" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">один поток не</text>
+  <text x="380" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">видит запись</text>
+  <text x="380" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">другого вовремя</text>
+  <rect x="510" y="55" width="220" height="180" rx="12" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="620" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">Deadlock</text>
+  <text x="620" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">взаимное ожидание</text>
+  <text x="620" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">замков / ресурсов</text>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Синхронизация и аккуратное проектирование — следующие уроки модуля</text>
+</svg>

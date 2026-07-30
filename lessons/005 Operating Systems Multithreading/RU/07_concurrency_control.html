@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concurrency Control — Lesson 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 5: ОС и многопоточность</h1>
+      <h2>Управление конкурентным доступом<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Concurrency Control</span></h2>
+
+<p>В уроке про синхронизацию мы научились защищать критические секции. <strong>Concurrency control</strong> — более широкий взгляд: как организовать совместную работу потоков так, чтобы система оставалась корректной <em>и</em> живой — без голодания, livelock и бесконечных retry.</p>
+<p>Цель урока — стратегии (пессимизм/оптимизм), координаторы (<code>Latch</code>, <code>Barrier</code>, <code>Semaphore</code>), starvation/livelock и практические правила выбора механизма. Пулы потоков и современные фреймворки — следующие темы.</p>
+<hr />
+
+<h3>7.1. Что контролируем</h3>
+<p>Конкурентный доступ — это не только «поставить synchronized». Это набор решений:</p>
+<ul>
+<li>нужно ли вообще разделять изменяемые данные;</li>
+<li>блокировать заранее или проверять конфликт потом;</li>
+<li>сколько участников могут быть «внутри» ресурса одновременно;</li>
+<li>как стартовать/финишировать фазы параллельного алгоритма;</li>
+<li>что делать при повторяющихся конфликтах (backoff, abort, очередь).</li>
+</ul>
+<hr />
+
+<h3>7.2. Пессимистичный и оптимистичный контроль</h3>
+<figure class="figure">
+  <img src="images/l07_01_pes_opt.svg" alt="Pessimistic vs optimistic">
+  <figcaption>Рис. 1. Lock заранее vs работа + проверка версии/CAS с повтором.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Подход</th><th>Идея</th><th>Когда уместен</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Pessimistic</strong></td><td>Сначала замок, потом изменение</td><td>Частые конфликты, сложный инвариант</td></tr>
+<tr><td><strong>Optimistic</strong></td><td>Изменение без замка, commit если версия та же</td><td>Редкие конфликты, короткие обновления</td></tr>
+</tbody>
+</table>
+<p>В Java: пессимизм — <code>synchronized</code>/<code>ReentrantLock</code>; оптимизм — <code>Atomic*</code>, <code>compareAndSet</code>, иногда version-поле вручную. В БД та же идея: <code>SELECT FOR UPDATE</code> vs version column / optimistic locking в JPA.</p>
+<hr />
+
+<h3>7.3. Starvation</h3>
+<figure class="figure">
+  <img src="images/l07_02_starvation.svg" alt="Starvation">
+  <figcaption>Рис. 2. Низкоприоритетный или «неудачливый» поток почти не получает ресурс.</figcaption>
+</figure>
+
+<p><strong>Starvation</strong> — поток формально жив, но практически не прогрессирует: замки всегда забирают другие, fair-очередь не включена, писатели голодают при сплошных читателях (или наоборот).</p>
+<p>Митигации: fair <code>ReentrantLock(true)</code> (цена — throughput), ограничение времени удержания замка, отдельные квоты, избегание бесконечного предпочтения одной роли.</p>
+<hr />
+
+<h3>7.4. Livelock</h3>
+<figure class="figure">
+  <img src="images/l07_03_livelock.svg" alt="Livelock">
+  <figcaption>Рис. 3. Потоки активно уступают друг другу и крутятся без полезного результата.</figcaption>
+</figure>
+
+<p>В отличие от deadlock, при livelock потоки <em>не спят навсегда</em> — они постоянно меняют состояние, но система не движется вперёд (два человека в коридоре всё время шагают в одну сторону).</p>
+<p>Типичный рецепт: случайная задержка (exponential backoff + jitter), лимит попыток, затем эскалация к пессимистичному замку или отказ с ошибкой.</p>
+<hr />
+
+<h3>7.5. Координация без «бизнесового» замка</h3>
+<figure class="figure">
+  <img src="images/l07_04_latch_barrier.svg" alt="Latch и Barrier">
+  <figcaption>Рис. 4. Latch — одноразовый «открой ворота»; Barrier — встреча N потоков в фазе.</figcaption>
+</figure>
+
+<pre><code>CountDownLatch ready = new CountDownLatch(workers);
+CountDownLatch start = new CountDownLatch(1);
+
+// каждый worker:
+ready.countDown();
+start.await();
+doWork();
+
+// main:
+ready.await();   // все на старте
+start.countDown(); // сигнал «поехали»</code></pre>
+
+<pre><code>CyclicBarrier barrier = new CyclicBarrier(4, () -&gt; mergePhase());
+// каждый поток:
+computePart();
+barrier.await(); // ждём остальных, затем следующая фаза</code></pre>
+
+<p><code>Phaser</code> обобщает барьеры на динамическое число участников. Не используйте эти примитивы там, где достаточно очереди задач — они для явной синхронизации фаз.</p>
+<hr />
+
+<h3>7.6. Semaphore: лимит одновременности</h3>
+<figure class="figure">
+  <img src="images/l07_05_semaphore.svg" alt="Semaphore permits">
+  <figcaption>Рис. 5. Только N потоков держат permit; остальные ждут acquire.</figcaption>
+</figure>
+
+<pre><code>Semaphore dbPermits = new Semaphore(10); // не больше 10 одновременных
+dbPermits.acquire();
+try {
+    queryDatabase();
+} finally {
+    dbPermits.release();
+}</code></pre>
+
+<p>Семафор не «владеет» данными как монитор объекта — он ограничивает <em>число</em> участников. Удобно для пула соединений, ограничения параллельных загрузок, простого rate limiting (с оговорками).</p>
+<hr />
+
+<h3>7.7. Стратегии: от простого к сложному</h3>
+<figure class="figure">
+  <img src="images/l07_06_strategies.svg" alt="Стратегии concurrency control">
+  <figcaption>Рис. 6. Изоляция state → иммутабельность → координация → квоты.</figcaption>
+</figure>
+
+<ol>
+<li><strong>Уберите shared mutable state</strong> — thread-local, message passing, очередь задач.</li>
+<li><strong>Иммутабельность</strong> — новая версия объекта вместо правки на месте.</li>
+<li><strong>Готовые concurrent-структуры</strong> — <code>ConcurrentHashMap</code>, <code>BlockingQueue</code>.</li>
+<li><strong>Узкий замок / атомик</strong> — только вокруг инварианта.</li>
+<li><strong>Ограничение конкуренции</strong> — семафор, размер пула, bulkhead.</li>
+</ol>
+<p>Чем раньше в списке остановитесь — тем проще жизнь.</p>
+<hr />
+
+<h3>7.8. Concurrency control и базы данных</h3>
+<p>Идеи рифмуются с модулем БД:</p>
+<ul>
+<li>пессимистичные / оптимистичные блокировки строк;</li>
+<li>уровни изоляции ↔ насколько «страшно» видеть чужие незавершённые эффекты;</li>
+<li>deadlock detection в СУБД ↔ порядок захвата замков в Java.</li>
+</ul>
+<p>Частая ошибка: долгая бизнес-логика в Java, держа открытой транзакцию БД и замок в куче — расширяете окно конфликтов сразу в двух мирах.</p>
+<hr />
+
+<h3>7.9. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Fairness vs throughput.</strong> Честные замки снижают starvation, но увеличивают накладные расходы.</p>
+<p><strong>2. Priority inversion.</strong> Низкий приоритет держит замок, нужный высокому — лечится наследованием приоритета / осторожным дизайном (в Java приоритеты слабые).</p>
+<p><strong>3. StampedLock / optimistic read.</strong> Короткий optimistic read с валидацией stamp; при сомнении — pessimistic read lock.</p>
+<p><strong>4. Confinement.</strong> Данные живут в одном потоке (UI thread, actor, Netty event loop) — контроль через дисциплину, не через lock.</p>
+<p><strong>5. Backpressure.</strong> Ограниченные очереди и отказ/блокировка производителя — тоже concurrency control на уровне системы.</p>
+<hr />
+
+<h3>7.10. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Concurrency control</td><td>Управление корректным совместным доступом</td></tr>
+<tr><td>Pessimistic / optimistic locking</td><td>Замок заранее / проверка конфликта потом</td></tr>
+<tr><td>Starvation</td><td>Поток систематически не получает ресурс</td></tr>
+<tr><td>Livelock</td><td>Активная работа без прогресса</td></tr>
+<tr><td>CountDownLatch</td><td>Одноразовый барьер по счётчику событий</td></tr>
+<tr><td>CyclicBarrier / Phaser</td><td>Синхронизация фаз между потоками</td></tr>
+<tr><td>Semaphore</td><td>Ограничение числа одновременных доступов</td></tr>
+<tr><td>Backoff</td><td>Пауза/jitter перед повтором при конфликте</td></tr>
+<tr><td>Thread confinement</td><td>Данные принадлежат одному потоку</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>7.11. Краткое резюме</h3>
+<ul>
+<li>Concurrency control — шире, чем один synchronized: стратегии, квоты, координация фаз.</li>
+<li>Пессимизм и оптимизм выбирают по частоте конфликтов.</li>
+<li>Starvation и livelock — «система жива, но толку мало»; нужны fairness, backoff, лимиты.</li>
+<li>Latch/Barrier/Semaphore — готовые координаторы; семафор ограничивает параллелизм ресурса.</li>
+<li>Лучший контроль — меньше разделяемого изменяемого состояния.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Thread Pools</strong> — зачем пул вместо new Thread, очереди задач, размеры пула и типовые политики отказа.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

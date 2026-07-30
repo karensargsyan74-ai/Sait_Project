@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Закон Амдала: предел ускорения</text>
+  <rect x="80" y="70" width="200" height="140" rx="10" fill="#c0392b"/>
+  <text x="180" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">последовательно</text>
+  <text x="180" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#dbe7ff">20%</text>
+  <rect x="280" y="70" width="400" height="140" rx="10" fill="#1450d1"/>
+  <text x="480" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">можно параллелить</text>
+  <text x="480" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#dbe7ff">80%</text>
+  <text x="380" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Даже при бесконечном числе ядер ускорение ≤ 1 / 0.2 = 5×</text>
+  <text x="380" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">Сначала уменьшайте последовательную часть, потом добавляйте ядра</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Гонка: оба читают 10, оба пишут 11</text>
+  <rect x="280" y="50" width="200" height="50" rx="10" fill="#0e2a63"/>
+  <text x="380" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">counter = 10</text>
+  <rect x="40" y="130" width="280" height="100" rx="12" fill="#1450d1"/>
+  <text x="180" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Thread A: read 10</text>
+  <text x="180" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#dbe7ff">write 11</text>
+  <rect x="440" y="130" width="280" height="100" rx="12" fill="#2f6fed"/>
+  <text x="580" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Thread B: read 10</text>
+  <text x="580" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#dbe7ff">write 11</text>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#c0392b">Ожидали 12 — получили 11</text>
+</svg>

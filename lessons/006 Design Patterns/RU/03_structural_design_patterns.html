@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structural Design Patterns — Lesson 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 6: Шаблоны проектирования</h1>
+      <h2>Структурные шаблоны проектирования<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Structural Design Patterns</span></h2>
+
+<p>Порождающие паттерны отвечали на вопрос «как создать». <strong>Структурные (structural)</strong> отвечают: <strong>как собрать</strong> классы и объекты так, чтобы интерфейсы стыковались, поведение наращивалось без взрыва иерархий, а сложные подсистемы выглядели просто снаружи.</p>
+<p>Разберём ключевые паттерны GoF: <strong>Adapter</strong>, <strong>Decorator</strong>, <strong>Facade</strong>, <strong>Proxy</strong>, <strong>Composite</strong>, а также кратко <strong>Bridge</strong> и <strong>Flyweight</strong>. Behavioral — в следующем уроке.</p>
+<hr />
+
+<h3>3.1. Зачем структурные паттерны</h3>
+<figure class="figure">
+  <img src="images/l03_01_why.svg" alt="Зачем structural паттерны">
+  <figcaption>Рис. 1. Structural помогает стыковать API, упрощать вход в подсистему и наращивать поведение композицией.</figcaption>
+</figure>
+
+<p>Типичные ситуации:</p>
+<ul>
+<li>есть готовая библиотека с «неудобным» интерфейсом;</li>
+<li>нужно добавить логирование/кэш/сжатие без правки исходного класса;</li>
+<li>клиенту не нужно знать о десятках классов подсистемы;</li>
+<li>дерево папок/меню/UI-компонентов должно обрабатываться единообразно.</li>
+</ul>
+<hr />
+
+<h3>3.2. Adapter</h3>
+<figure class="figure">
+  <img src="images/l03_02_adapter.svg" alt="Adapter">
+  <figcaption>Рис. 2. Adapter приводит Adaptee к интерфейсу Target, который ожидает Client.</figcaption>
+</figure>
+
+<p><strong>Intent:</strong> преобразовать интерфейс одного класса в интерфейс, который ожидают клиенты.</p>
+<pre><code>interface JsonParser { Map&lt;String, Object&gt; parse(String raw); }
+
+// сторонняя библиотека
+class LegacyXmlTool {
+    public Document loadXml(String raw) { /* ... */ }
+}
+
+class XmlToJsonAdapter implements JsonParser {
+    private final LegacyXmlTool tool = new LegacyXmlTool();
+    public Map&lt;String, Object&gt; parse(String raw) {
+        Document doc = tool.loadXml(raw);
+        return convert(doc);
+    }
+}</code></pre>
+<p><strong>Object adapter</strong> (композиция, как выше) vs <strong>class adapter</strong> (множественное наследование — в Java редко, интерфейсы + делегирование).</p>
+<p><strong>В Java:</strong> <code>Arrays.asList</code>, <code>InputStreamReader</code> (байты → символы), адаптеры JDBC/JPA к доменным портам.</p>
+<p><strong>Не путать с Facade:</strong> Adapter меняет форму API под клиента; Facade упрощает доступ к <em>своей</em> подсистеме.</p>
+<hr />
+
+<h3>3.3. Decorator</h3>
+<figure class="figure">
+  <img src="images/l03_03_decorator.svg" alt="Decorator">
+  <figcaption>Рис. 3. Цепочка декораторов оборачивает Component и добавляет обязанности.</figcaption>
+</figure>
+
+<p><strong>Intent:</strong> динамически возложить дополнительные обязанности на объект, альтернатива глубокому наследованию.</p>
+<pre><code>interface DataSource {
+    void write(String data);
+    String read();
+}
+
+class FileDataSource implements DataSource { /* ... */ }
+
+abstract class DataSourceDecorator implements DataSource {
+    protected final DataSource wrappee;
+    DataSourceDecorator(DataSource w) { this.wrappee = w; }
+}
+
+class EncryptionDecorator extends DataSourceDecorator {
+    public void write(String data) { wrappee.write(encrypt(data)); }
+    public String read() { return decrypt(wrappee.read()); }
+}
+
+DataSource ds = new EncryptionDecorator(
+    new CompressionDecorator(new FileDataSource("file.dat")));</code></pre>
+<p><strong>Классика JDK:</strong> <code>BufferedInputStream</code>, <code>GZIPInputStream</code>, <code>InputStreamReader</code> — поток оборачивается потоком.</p>
+<p><strong>vs Proxy:</strong> оба — обёртки с тем же интерфейсом. Decorator <em>добавляет</em> поведение; Proxy <em>контролирует</em> доступ (часто один к одному с real subject).</p>
+<hr />
+
+<h3>3.4. Facade</h3>
+<figure class="figure">
+  <img src="images/l03_04_facade_proxy.svg" alt="Facade и Proxy">
+  <figcaption>Рис. 4. Facade — простой фасад над сложным; Proxy — заместитель с тем же контрактом.</figcaption>
+</figure>
+
+<p><strong>Intent:</strong> предоставить унифицированный простой интерфейс к набору интерфейсов подсистемы.</p>
+<pre><code>class VideoConversionFacade {
+    public File convert(String fileName, String format) {
+        VideoFile file = new VideoFile(fileName);
+        Codec source = CodecFactory.extract(file);
+        Codec dest = CodecFactory.forFormat(format);
+        Buffer buffer = BitrateReader.read(file, source);
+        File result = new Converter().convert(buffer, dest);
+        return AudioMixer.fix(result);
+    }
+}</code></pre>
+<p>Клиент знает один метод; внутри — оркестрация. Facade не «прячет навсегда» детали: продвинутым клиентам можно дать доступ глубже.</p>
+<p><strong>Когда:</strong> библиотека слишком «шумная», нужно стабильное API модуля для остального приложения.</p>
+<hr />
+
+<h3>3.5. Proxy</h3>
+<p><strong>Intent:</strong> подставить суррогат вместо реального объекта, чтобы контролировать доступ.</p>
+<pre><code>interface Image { void display(); }
+
+class RealImage implements Image {
+    RealImage(String path) { loadFromDisk(path); }
+    public void display() { /* draw */ }
+}
+
+class LazyImageProxy implements Image {
+    private final String path;
+    private RealImage real;
+    public void display() {
+        if (real == null) real = new RealImage(path);
+        real.display();
+    }
+}</code></pre>
+<p>Виды: <strong>virtual</strong> (ленивая загрузка), <strong>protection</strong> (права), <strong>remote</strong> (заглушка сети), <strong>smart reference</strong> (счётчик, кэш, логирование доступа).</p>
+<p><strong>В Java/Spring:</strong> динамические прокси JDK/CGLIB, транзакции и security через proxy вокруг бина, <code>java.lang.reflect.Proxy</code>.</p>
+<hr />
+
+<h3>3.6. Composite</h3>
+<figure class="figure">
+  <img src="images/l03_05_composite.svg" alt="Composite">
+  <figcaption>Рис. 5. Листья и составные узлы разделяют общий интерфейс Component.</figcaption>
+</figure>
+
+<p><strong>Intent:</strong> скомпоновать объекты в дерево и работать с ним так же, как с единичным объектом.</p>
+<pre><code>interface FileSystemNode {
+    void print(String indent);
+}
+
+class FileNode implements FileSystemNode {
+    private final String name;
+    public void print(String indent) { System.out.println(indent + name); }
+}
+
+class FolderNode implements FileSystemNode {
+    private final String name;
+    private final List&lt;FileSystemNode&gt; children = new ArrayList&lt;&gt;();
+    public void add(FileSystemNode n) { children.add(n); }
+    public void print(String indent) {
+        System.out.println(indent + name + "/");
+        for (FileSystemNode c : children) c.print(indent + "  ");
+    }
+}</code></pre>
+<p><strong>Когда:</strong> UI-деревья, меню, выражения, оргструктуры, файловые системы.</p>
+<p><strong>Нюанс:</strong> методы <code>add/remove</code> только у составных узлов — либо в общем интерфейсе (проще клиенту, слабее типобезопасность), либо только у Composite (строже).</p>
+<hr />
+
+<h3>3.7. Bridge (кратко)</h3>
+<figure class="figure">
+  <img src="images/l03_06_bridge_fly.svg" alt="Bridge и Flyweight">
+  <figcaption>Рис. 6. Bridge разделяет абстракцию и реализацию; Flyweight делит общее состояние.</figcaption>
+</figure>
+
+<p><strong>Intent:</strong> отделить абстракцию от реализации, чтобы обе могли меняться независимо (избежать «картезианского произведения» подклассов: Shape×Color×Renderer).</p>
+<pre><code>interface Renderer { void drawCircle(float r); }
+class VectorRenderer implements Renderer { /* ... */ }
+class RasterRenderer implements Renderer { /* ... */ }
+
+abstract class Shape {
+    protected final Renderer renderer;
+    Shape(Renderer r) { this.renderer = r; }
+}
+class Circle extends Shape {
+    void draw() { renderer.drawCircle(radius); }
+}</code></pre>
+<p>На практике часто выглядит как «абстракция держит ссылку на implementor» — близко к хорошему DIP.</p>
+<hr />
+
+<h3>3.8. Flyweight (кратко)</h3>
+<p><strong>Intent:</strong> эффективно поддерживать множество мелких объектов, разделяя общее (<em>intrinsic</em>) состояние и вынося уникальное (<em>extrinsic</em>) наружу.</p>
+<p>Пример: символы в текстовом редакторе — глиф/шрифт shared, позиция на экране — внешняя. В Java идея близка к пулу строк (<code>String</code> pool) и кэшу immutable value-объектов.</p>
+<p><strong>Когда:</strong> миллионы похожих объектов, память критична. <strong>Не когда:</strong> объектов мало или состояние почти не разделяется — усложнение без выигрыша.</p>
+<hr />
+
+<h3>3.9. Как не перепутать похожие паттерны</h3>
+<table>
+<thead>
+<tr><th>Паттерн</th><th>Главный вопрос</th></tr>
+</thead>
+<tbody>
+<tr><td>Adapter</td><td>Как стыковать <em>несовместимые</em> интерфейсы?</td></tr>
+<tr><td>Decorator</td><td>Как <em>добавить</em> поведение, сохранив интерфейс?</td></tr>
+<tr><td>Proxy</td><td>Как <em>контролировать</em> доступ к объекту?</td></tr>
+<tr><td>Facade</td><td>Как <em>упростить</em> вход в подсистему?</td></tr>
+<tr><td>Composite</td><td>Как единообразно работать с деревом?</td></tr>
+<tr><td>Bridge</td><td>Как развести две оси изменения?</td></tr>
+<tr><td>Flyweight</td><td>Как сэкономить память на массе похожих объектов?</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>3.10. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Decorator vs наследование.</strong> Комбинаторика обязанностей (логирование×шифрование×сжатие) убивает иерархию классов — композиция побеждает.</p>
+<p><strong>2. Spring AOP Proxy.</strong> Самовызов метода внутри класса обходит proxy — классическая ловушка транзакций.</p>
+<p><strong>3. Facade как граница модуля.</strong> Публичный API пакета часто и есть facade; внутренние классы не экспортируйте без нужды.</p>
+<p><strong>4. Adapter на границах.</strong> Anti-Corruption Layer в DDD — по сути адаптеры к чужим моделям.</p>
+<p><strong>5. Composite + Visitor.</strong> Обход дерева с новыми операциями без раздувания узлов — мостик к behavioral-уроку.</p>
+<hr />
+
+<h3>3.11. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Structural pattern</td><td>Паттерн композиции структур классов/объектов</td></tr>
+<tr><td>Adapter</td><td>Преобразование чужого интерфейса к нужному</td></tr>
+<tr><td>Decorator</td><td>Динамическое добавление обязанностей обёрткой</td></tr>
+<tr><td>Facade</td><td>Упрощённый интерфейс подсистемы</td></tr>
+<tr><td>Proxy</td><td>Заместитель, контролирующий доступ</td></tr>
+<tr><td>Composite</td><td>Дерево с общим интерфейсом листа и узла</td></tr>
+<tr><td>Bridge</td><td>Разделение абстракции и реализации</td></tr>
+<tr><td>Flyweight</td><td>Разделение shared-состояния для экономии памяти</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>3.12. Краткое резюме</h3>
+<ul>
+<li>Structural-паттерны собирают систему из частей: стыкуют, оборачивают, упрощают, строят деревья.</li>
+<li>Adapter — несовместимые API; Decorator — доп. поведение; Proxy — контроль доступа; Facade — простой вход.</li>
+<li>Composite — единообразная работа с деревом; Bridge и Flyweight — независимость иерархий и экономия памяти.</li>
+<li>В Java многие идеи «вшиты» в I/O-обёртки, коллекции и Spring-прокси.</li>
+<li>Выбирайте по вопросу, который решаете, а не по похожести UML.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Behavioral Design Patterns</strong> — Strategy, Observer, Command, Template Method, State и другие паттерны взаимодействия объектов.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

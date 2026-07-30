@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img">
+  <rect width="760" height="280" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Переключение контекста на CPU</text>
+  <rect x="40" y="60" width="160" height="120" rx="10" fill="#1450d1"/>
+  <text x="120" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Thread A</text>
+  <text x="120" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">бежит</text>
+  <path d="M215 120 H275" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="280" y="70" width="200" height="100" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="380" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">сохранить A</text>
+  <text x="380" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">загрузить B</text>
+  <path d="M495 120 H555" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="560" y="60" width="160" height="120" rx="10" fill="#0e2a63"/>
+  <text x="640" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Thread B</text>
+  <text x="640" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">бежит</text>
+  <text x="380" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Полезно для отзывчивости; слишком частое переключение — накладные расходы</text>
+  <text x="380" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">На одном ядре в каждый момент реально исполняется один поток</text>
+</svg>

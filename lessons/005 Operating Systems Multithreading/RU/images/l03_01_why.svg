@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Зачем многопоточность</text>
+  <rect x="30" y="60" width="220" height="170" rx="12" fill="#1450d1"/>
+  <text x="140" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Отзывчивость</text>
+  <text x="140" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">UI / сервер не</text>
+  <text x="140" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">«замирает» на I/O</text>
+  <rect x="270" y="60" width="220" height="170" rx="12" fill="#0e2a63"/>
+  <text x="380" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Пропускная</text>
+  <text x="380" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">способность</text>
+  <text x="380" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">много запросов</text>
+  <text x="380" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">одновременно</text>
+  <rect x="510" y="60" width="220" height="170" rx="12" fill="#2f6fed"/>
+  <text x="620" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Ядра CPU</text>
+  <text x="620" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">параллельный</text>
+  <text x="620" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">счёт на multi-core</text>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Три разные цели — не всегда нужны все сразу</text>
+</svg>

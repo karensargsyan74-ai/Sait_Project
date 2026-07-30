@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Несколько потоков: задачи пересекаются во времени</text>
+  <text x="40" y="70" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">T1</text>
+  <rect x="70" y="50" width="200" height="36" rx="6" fill="#1450d1"/>
+  <text x="170" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">запрос 1 (CPU)</text>
+  <rect x="280" y="50" width="180" height="36" rx="6" fill="#e8f0fe" stroke="#1450d1"/>
+  <text x="370" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">ждёт БД</text>
+  <rect x="470" y="50" width="140" height="36" rx="6" fill="#1450d1"/>
+  <text x="540" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">ответ</text>
+  <text x="40" y="130" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">T2</text>
+  <rect x="100" y="110" width="220" height="36" rx="6" fill="#0e2a63"/>
+  <text x="210" y="133" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">запрос 2 параллельно</text>
+  <text x="40" y="190" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">T3</text>
+  <rect x="160" y="170" width="200" height="36" rx="6" fill="#2f6fed"/>
+  <text x="260" y="193" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">запрос 3</text>
+  <text x="380" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Пока T1 ждёт I/O, T2 и T3 могут работать — выше утилизация</text>
+  <text x="380" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">На нескольких ядрах куски CPU могут идти по-настоящему параллельно</text>
+</svg>

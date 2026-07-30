@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Composite — дерево «часть–целое»</text>
+  <rect x="300" y="50" width="160" height="55" rx="10" fill="#1450d1"/>
+  <text x="380" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Folder</text>
+  <path d="M380 105 V130" stroke="#0e2a63" stroke-width="2"/>
+  <path d="M200 130 H560" stroke="#0e2a63" stroke-width="2"/>
+  <path d="M200 130 V150" stroke="#0e2a63" stroke-width="2"/>
+  <path d="M380 130 V150" stroke="#0e2a63" stroke-width="2"/>
+  <path d="M560 130 V150" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="120" y="155" width="160" height="50" rx="8" fill="#0e2a63"/>
+  <text x="200" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">File</text>
+  <rect x="300" y="155" width="160" height="50" rx="8" fill="#1450d1"/>
+  <text x="380" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Folder</text>
+  <rect x="480" y="155" width="160" height="50" rx="8" fill="#0e2a63"/>
+  <text x="560" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">File</text>
+  <text x="380" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Клиент одинаково вызывает operation() у листа и у узла</text>
+</svg>

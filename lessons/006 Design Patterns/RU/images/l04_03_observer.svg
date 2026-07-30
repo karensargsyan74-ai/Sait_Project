@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Observer — подписка на события</text>
+  <rect x="280" y="55" width="200" height="80" rx="10" fill="#1450d1"/>
+  <text x="380" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Subject</text>
+  <text x="380" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">notify()</text>
+  <path d="M380 135 V160" stroke="#0e2a63" stroke-width="2"/>
+  <path d="M150 160 H610" stroke="#0e2a63" stroke-width="2"/>
+  <path d="M150 160 V180" stroke="#0e2a63" stroke-width="2"/>
+  <path d="M380 160 V180" stroke="#0e2a63" stroke-width="2"/>
+  <path d="M610 160 V180" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="70" y="185" width="160" height="55" rx="8" fill="#0e2a63"/>
+  <text x="150" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Observer 1</text>
+  <rect x="300" y="185" width="160" height="55" rx="8" fill="#0e2a63"/>
+  <text x="380" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Observer 2</text>
+  <rect x="530" y="185" width="160" height="55" rx="8" fill="#0e2a63"/>
+  <text x="610" y="217" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Observer 3</text>
+  <text x="380" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Один источник события — много независимых слушателей</text>
+</svg>

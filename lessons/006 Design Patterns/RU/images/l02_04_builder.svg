@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Builder — пошаговая сборка</text>
+  <rect x="40" y="80" width="120" height="70" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="100" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">Director</text>
+  <path d="M170 115 H210" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="220" y="70" width="200" height="90" rx="10" fill="#1450d1"/>
+  <text x="320" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Builder</text>
+  <text x="320" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">stepA / stepB / build</text>
+  <path d="M430 115 H470" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="480" y="70" width="220" height="90" rx="10" fill="#0e2a63"/>
+  <text x="590" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Product</text>
+  <text x="380" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Много опциональных параметров → fluent API вместо телескопических конструкторов</text>
+  <text x="380" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">В Java часто: builder().x().y().build() (Lombok, records + ручной builder)</text>
+</svg>

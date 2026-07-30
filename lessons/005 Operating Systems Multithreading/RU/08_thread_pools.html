@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thread Pools — Lesson 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 5: ОС и многопоточность</h1>
+      <h2>Пулы потоков<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Thread Pools</span></h2>
+
+<p>Создавать <code>new Thread</code> на каждую мелкую задачу — дорого и опасно под нагрузкой. <strong>Пул потоков</strong> держит ограниченный набор рабочих потоков и очередь задач: потоки переиспользуются, параллелизм контролируется, перегрузка обрабатывается политикой отказа.</p>
+<p>Цель урока — понять устройство <code>ThreadPoolExecutor</code>, фабрики <code>Executors</code>, выбор размера пула, rejection policies и корректный shutdown. Современные фреймворки (и virtual threads) — в следующем уроке; база — здесь.</p>
+<hr />
+
+<h3>8.1. Зачем нужен пул</h3>
+<figure class="figure">
+  <img src="images/l08_01_why_pool.svg" alt="Без пула и с пулом">
+  <figcaption>Рис. 1. Пул ограничивает число потоков и ставит задачи в очередь вместо бесконечного порождения Thread.</figcaption>
+</figure>
+
+<p>Плюсы пула:</p>
+<ul>
+<li>переиспользование потоков (нет thrashing на создание/уничтожение);</li>
+<li>верхняя граница параллелизма → предсказуемее CPU и память;</li>
+<li>очередь сглаживает пики;</li>
+<li>единая точка мониторинга и остановки.</li>
+</ul>
+<hr />
+
+<h3>8.2. Как устроен ThreadPoolExecutor</h3>
+<figure class="figure">
+  <img src="images/l08_02_architecture.svg" alt="submit очередь workers">
+  <figcaption>Рис. 2. Задачи приходят через submit, ждут в очереди, исполняются workers.</figcaption>
+</figure>
+
+<p>Ключевые параметры:</p>
+<ul>
+<li><strong>corePoolSize</strong> — базовое число потоков;</li>
+<li><strong>maximumPoolSize</strong> — потолок при росте нагрузки (зависит от типа очереди);</li>
+<li><strong>keepAliveTime</strong> — как долго лишний поток может простаивать;</li>
+<li><strong>workQueue</strong> — куда класть задачи;</li>
+<li><strong>threadFactory</strong> — имена, daemon, UncaughtExceptionHandler;</li>
+<li><strong>RejectedExecutionHandler</strong> — что делать, когда принять нельзя.</li>
+</ul>
+<p>Упрощённая логика: если потоков &lt; core — создать; иначе в очередь; если очередь полна и потоков &lt; max — создать ещё; иначе — reject.</p>
+<hr />
+
+<h3>8.3. Фабрики Executors</h3>
+<figure class="figure">
+  <img src="images/l08_03_factory.svg" alt="Типы Executors">
+  <figcaption>Рис. 3. Готовые фабрики удобны для старта; в проде часто конфигурируют ThreadPoolExecutor явно.</figcaption>
+</figure>
+
+<pre><code>ExecutorService fixed = Executors.newFixedThreadPool(8);
+ExecutorService cached = Executors.newCachedThreadPool(); // осторожно: может разрастись
+ExecutorService single = Executors.newSingleThreadExecutor();
+ScheduledExecutorService sched = Executors.newScheduledThreadPool(2);
+
+fixed.submit(() -&gt; doWork());
+Future&lt;Integer&gt; f = fixed.submit(() -&gt; compute());</code></pre>
+
+<p><strong>Ловушка:</strong> <code>newFixedThreadPool</code> использует <em>неограниченную</em> очередь — при завале задач растёт память, а не число потоков. Для продакшена часто задают <code>ArrayBlockingQueue</code> фиксированной ёмкости и явную rejection policy.</p>
+<hr />
+
+<h3>8.4. Политики отказа</h3>
+<figure class="figure">
+  <img src="images/l08_04_rejection.svg" alt="Rejection policies">
+  <figcaption>Рис. 4. Четыре стандартных политики, когда пул и очередь не принимают задачу.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Политика</th><th>Поведение</th></tr>
+</thead>
+<tbody>
+<tr><td>AbortPolicy (default)</td><td><code>RejectedExecutionException</code></td></tr>
+<tr><td>CallerRunsPolicy</td><td>Задачу выполняет вызывающий поток (естественный backpressure)</td></tr>
+<tr><td>DiscardPolicy</td><td>Тихо выбросить задачу</td></tr>
+<tr><td>DiscardOldestPolicy</td><td>Выкинуть самую старую в очереди и попробовать снова</td></tr>
+</tbody>
+</table>
+<p>Выбор — продуктовое решение: лучше явный отказ клиенту, чем молчаливая потеря работы.</p>
+<hr />
+
+<h3>8.5. Как выбирать размер</h3>
+<figure class="figure">
+  <img src="images/l08_05_sizing.svg" alt="CPU-bound vs I/O-bound">
+  <figcaption>Рис. 5. Для CPU-bound держитесь около числа ядер; для I/O-bound потоков обычно больше.</figcaption>
+</figure>
+
+<p>Ориентиры (не догма):</p>
+<ul>
+<li><strong>CPU-bound:</strong> ≈ <code>Runtime.getRuntime().availableProcessors()</code> (иногда N+1);</li>
+<li><strong>I/O-bound:</strong> больше N, потому что потоки часто ждут; формула вида <code>N * (1 + wait/compute)</code> — грубая оценка;</li>
+<li>учитывайте лимиты контейнера (CPU quota) и другие пулы на той же JVM (HTTP, DB, scheduler).</li>
+</ul>
+<p>Смотрите длину очереди, latency, CPU utilization. Слишком большой пул → context switch и память; слишком маленький → простаивающие ядра и растущая очередь.</p>
+<hr />
+
+<h3>8.6. Future, invokeAll, таймауты</h3>
+<pre><code>Future&lt;String&gt; future = pool.submit(() -&gt; fetch());
+String value = future.get(2, TimeUnit.SECONDS); // с таймаутом
+
+List&lt;Future&lt;Integer&gt;&gt; all = pool.invokeAll(tasks, 5, TimeUnit.SECONDS);</code></pre>
+<p><code>get()</code> без таймаута может зависнуть навсегда. Отмена: <code>future.cancel(true)</code> шлёт interrupt — задача должна его уважать (урок про Thread Management).</p>
+<hr />
+
+<h3>8.7. Корректное завершение</h3>
+<figure class="figure">
+  <img src="images/l08_06_shutdown.svg" alt="shutdown await shutdownNow">
+  <figcaption>Рис. 6. Сначала мягкая остановка, ожидание, затем принудительный interrupt при необходимости.</figcaption>
+</figure>
+
+<pre><code>pool.shutdown();
+if (!pool.awaitTermination(30, TimeUnit.SECONDS)) {
+    pool.shutdownNow();
+    pool.awaitTermination(10, TimeUnit.SECONDS);
+}</code></pre>
+<p>Не бросайте пул «как есть» при остановке Spring-контекста — user-потоки удержат JVM или оставят висящие задачи.</p>
+<hr />
+
+<h3>8.8. Практические правила</h3>
+<ol>
+<li>Именуйте потоки через ThreadFactory — иначе дампы бесполезны.</li>
+<li>Разные типы работы — разные пулы (изолируйте CPU от блокирующего I/O).</li>
+<li>Ограничивайте очередь; решайте заранее, что делать при переполнении.</li>
+<li>Не блокируйте поток пула долгим ожиданием без нужды (особенно common ForkJoinPool).</li>
+<li>Логируйте/метрируйте reject, размер очереди, active threads.</li>
+</ol>
+<hr />
+
+<h3>8.9. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Hand-off и SynchronousQueue.</strong> У cached-пула очередь «без хранения» — задача сразу отдаётся потоку или создаётся новый.</p>
+<p><strong>2. saturation management.</strong> CallerRuns замедляет продюсера — встроенный backpressure.</p>
+<p><strong>3. afterExecute / beforeExecute.</strong> Хуки ThreadPoolExecutor для MDC, таймингов, очистки ThreadLocal.</p>
+<p><strong>4. Отдельный пул для blocking I/O</strong> рядом с virtual threads / reactive — чтобы не смешивать модели бездумно.</p>
+<p><strong>5. Tomcat/Jetty connector threads</strong> — тоже пул: его размер связан с latency сервиса и пулом БД (не делайте оба «по 500» без расчёта).</p>
+<hr />
+
+<h3>8.10. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Thread pool</td><td>Набор рабочих потоков + очередь задач</td></tr>
+<tr><td>Executor / ExecutorService</td><td>Абстракция запуска задач</td></tr>
+<tr><td>ThreadPoolExecutor</td><td>Основная реализация пула в JDK</td></tr>
+<tr><td>core / max pool size</td><td>Базовый и максимальный размер</td></tr>
+<tr><td>Work queue</td><td>Очередь ожидающих задач</td></tr>
+<tr><td>Rejection policy</td><td>Поведение при переполнении</td></tr>
+<tr><td>Future</td><td>Результат асинхронной задачи</td></tr>
+<tr><td>shutdown / shutdownNow</td><td>Мягкая / принудительная остановка</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>8.11. Краткое резюме</h3>
+<ul>
+<li>Пул переиспользует потоки и ограничивает параллелизм — вместо бесконечного <code>new Thread</code>.</li>
+<li>ThreadPoolExecutor = workers + очередь + политика отказа.</li>
+<li>Фабрики Executors удобны, но unbounded queue у fixed — риск; в проде часто явная конфигурация.</li>
+<li>Размер пула зависит от CPU vs I/O и проверяется метриками.</li>
+<li>Остановка: shutdown → awaitTermination → при необходимости shutdownNow.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Modern Frameworks for Multithreading</strong> — CompletableFuture, параллельные фреймворки, virtual threads и как выбирать модель в современном Java.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

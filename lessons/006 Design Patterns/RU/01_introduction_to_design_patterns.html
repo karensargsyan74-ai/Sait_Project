@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Design Patterns — Lesson 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 6: Шаблоны проектирования</h1>
+      <h2>Введение в шаблоны проектирования<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Introduction to Design Patterns</span></h2>
+
+<p>Вы уже умеете писать классы, работать с коллекциями, сетью, БД и потоками. Следующий уровень — не «ещё один синтаксис», а <strong>как проектировать</strong>: как назвать роли объектов, где провести границы, как оставить код гибким к изменениям.</p>
+<p><strong>Design patterns</strong> (шаблоны / паттерны проектирования) — проверенные ответы на типовые задачи ООП. Этот урок — карта модуля: что такое паттерн, чем он не является, какие есть категории GoF и как ими пользоваться без overengineering. Конкретные Creational / Structural / Behavioral — в следующих трёх уроках.</p>
+<hr />
+
+<h3>1.1. Зачем вообще паттерны</h3>
+<figure class="figure">
+  <img src="images/l01_01_why.svg" alt="Зачем нужны паттерны">
+  <figcaption>Рис. 1. Паттерны дают общий язык команде вместо длинных объяснений «как у нас устроено».</figcaption>
+</figure>
+
+<p>Одни и те же проблемы возникают снова и снова:</p>
+<ul>
+<li>нужно создать объект, не привязываясь к конкретному классу;</li>
+<li>нужно добавить поведение, не ломая существующие классы;</li>
+<li>нужно уведомить многих слушателей об изменении;</li>
+<li>нужно заменить алгоритм «на лету».</li>
+</ul>
+<p>Паттерн фиксирует <em>имя</em>, <em>структуру</em> и <em>последствия</em> решения. На ревью достаточно сказать: «здесь Observer» — и опытный разработчик уже понимает связи и риски.</p>
+<hr />
+
+<h3>1.2. Что такое design pattern</h3>
+<figure class="figure">
+  <img src="images/l01_02_what.svg" alt="Определение паттерна">
+  <figcaption>Рис. 2. Именованное решение повторяющейся задачи проектирования в определённом контексте.</figcaption>
+</figure>
+
+<p>Классическая формулировка (в духе GoF): паттерн описывает <strong>задачу</strong>, которая постоянно возникает в данной среде, и <strong>суть решения</strong>, так что решение можно применять многократно, не изобретая его заново.</p>
+<p>Важно:</p>
+<ul>
+<li>это <strong>не</strong> готовая библиотека и не «магический» фреймворк;</li>
+<li>это <strong>не</strong> жёсткий копипаст UML — реализацию подстраивают под язык и проект;</li>
+<li>это способ <strong>думать и говорить</strong> о структуре кода.</li>
+</ul>
+<hr />
+
+<h3>1.3. Паттерн vs алгоритм vs идиома vs архитектура</h3>
+<figure class="figure">
+  <img src="images/l01_03_vs.svg" alt="Паттерн и соседние понятия">
+  <figcaption>Рис. 3. Разный масштаб абстракции: от шагов алгоритма до границ системы.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Понятие</th><th>О чём</th><th>Пример</th></tr>
+</thead>
+<tbody>
+<tr><td>Алгоритм</td><td>Последовательность шагов вычисления</td><td>быстрая сортировка, BFS</td></tr>
+<tr><td>Идиома языка</td><td>Принятый приём в Java/Kotlin/…</td><td>try-with-resources, Optional</td></tr>
+<tr><td>Design pattern</td><td>Роли классов и их взаимодействие</td><td>Factory Method, Strategy</td></tr>
+<tr><td>Архитектурный стиль</td><td>Крупная организация системы</td><td>слои, микросервисы, event-driven</td></tr>
+</tbody>
+</table>
+<p>Паттерны модуля 6 — в основном уровень <strong>классов и объектов</strong> (GoF). Архитектурные паттерны (CQRS, Saga) — отдельная тема; здесь мы закладываем базу ООП-проектирования.</p>
+<hr />
+
+<h3>1.4. Краткая история: «банда четырёх»</h3>
+<p>Книга <em>Design Patterns: Elements of Reusable Object-Oriented Software</em> (1994) — Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides — закрепила каталог из <strong>23 паттернов</strong> и три категории. Их часто называют <strong>GoF</strong> (Gang of Four).</p>
+<p>С тех пор появились новые каталоги (например, паттерны корпоративных приложений Fowler, паттерны облаков), а в Java многие идеи «вшиты» в API: <code>Iterator</code>, <code>Comparator</code> как Strategy, слушатели событий, фабрики в JDK. Изучать GoF всё равно полезно: вы узнаёте <em>почему</em> API так устроены.</p>
+<hr />
+
+<h3>1.5. Три категории GoF</h3>
+<figure class="figure">
+  <img src="images/l01_04_categories.svg" alt="Три категории паттернов">
+  <figcaption>Рис. 4. Creational — создание; Structural — композиция; Behavioral — поведение и взаимодействие.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Creational (порождающие)</strong> — как создавать объекты гибко и контролируемо: Singleton, Factory Method, Abstract Factory, Builder, Prototype.</li>
+<li><strong>Structural (структурные)</strong> — как собирать классы и объекты в более крупные структуры: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.</li>
+<li><strong>Behavioral (поведенческие)</strong> — как распределить обязанности и общение: Strategy, Observer, Command, Template Method, State, Iterator, Mediator, и др.</li>
+</ul>
+<p>В этом модуле: урок 2 — creational, урок 3 — structural, урок 4 — behavioral (с акцентом на часто используемые в Java).</p>
+<hr />
+
+<h3>1.6. Как читать описание паттерна</h3>
+<figure class="figure">
+  <img src="images/l01_05_anatomy.svg" alt="Анатомия описания паттерна">
+  <figcaption>Рис. 5. Intent → проблема → структура → последствия: читать в этом порядке.</figcaption>
+</figure>
+
+<p>Типичные разделы каталога:</p>
+<ol>
+<li><strong>Intent (намерение)</strong> — одной фразой: зачем паттерн.</li>
+<li><strong>Motivation / Problem</strong> — в какой ситуации возникает боль.</li>
+<li><strong>Structure / Participants</strong> — роли классов (Creator, Product, Subject, Observer…).</li>
+<li><strong>Collaborations</strong> — кто кого вызывает.</li>
+<li><strong>Consequences</strong> — плюсы, минусы, когда не стоит.</li>
+<li><strong>Implementation / Sample</strong> — нюансы языка (в Java — интерфейсы, enum-singleton и т.д.).</li>
+<li><strong>Known uses</strong> — где уже встречается в JDK / фреймворках.</li>
+</ol>
+<p>Ошибка новичка: выучить UML и «внедрить везде». Правильный порядок — <strong>сначала проблема и consequences</strong>.</p>
+<hr />
+
+<h3>1.7. Связь с принципами (SOLID и друзья)</h3>
+<p>Паттерны часто помогают соблюдать принципы хорошего ООП:</p>
+<ul>
+<li><strong>SRP</strong> — вынести меняющуюся часть в отдельную роль (Strategy, Visitor);</li>
+<li><strong>OCP</strong> — расширять поведение без правки ядра (Decorator, Template Method);</li>
+<li><strong>LSP</strong> — подтипы должны быть взаимозаменяемы (иначе «ломаный» Factory/Strategy);</li>
+<li><strong>ISP</strong> — узкие интерфейсы ролей паттерна;</li>
+<li><strong>DIP</strong> — зависеть от абстракций (Abstract Factory, Bridge).</li>
+</ul>
+<p>Паттерн — не замена принципам: это <em>частый способ</em> их воплотить. Если принцип нарушен, «наклейка» имени паттерна код не спасёт.</p>
+<hr />
+
+<h3>1.8. Когда применять — и когда нет</h3>
+<figure class="figure">
+  <img src="images/l01_06_when.svg" alt="Когда применять паттерны">
+  <figcaption>Рис. 6. Паттерн уместен при повторяющейся задаче и нужде в гибкости; вреден как украшение.</figcaption>
+</figure>
+
+<p><strong>Имеет смысл</strong>, если:</p>
+<ul>
+<li>меняется требование «как создавать / как уведомлять / как выбирать алгоритм»;</li>
+<li>дублируется похожая структура в нескольких местах;</li>
+<li>нужен явный контракт между модулями.</li>
+</ul>
+<p><strong>Стоп-сигналы overengineering:</strong></p>
+<ul>
+<li>один раз использовали и больше не планируете вариантов;</li>
+<li>код стал длиннее и непонятнее без выигрыша в тестах или расширяемости;</li>
+<li>«у нас должен быть паттерн в каждом классе» — антицель.</li>
+</ul>
+<p>Связанное понятие: <strong>антипаттерны</strong> — повторяющиеся <em>вредные</em> решения (God Object, Spaghetti Inheritance). Иногда «паттерн» в коде на самом деле маскирует антипаттерн.</p>
+<hr />
+
+<h3>1.9. Паттерны в повседневной Java</h3>
+<p>Вы уже встречали многие идеи под другими именами:</p>
+<ul>
+<li><code>java.util.Iterator</code> — Iterator;</li>
+<li><code>Comparator</code> / лямбды сортировки — Strategy;</li>
+<li>обёртки <code>Collections.unmodifiable…</code>, буферы I/O — Decorator / Wrapper;</li>
+<li><code>ExecutorService</code> + задачи — намёк на Command;</li>
+<li>слушатели UI / Observer в event-модели;</li>
+<li>Spring: DI-контейнер как развитая фабрика, Proxy для транзакций и AOP.</li>
+</ul>
+<p>Модуль научит <em>узнавать</em> эти формы и осознанно выбирать их в своём коде.</p>
+<hr />
+
+<h3>1.10. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Pattern language.</strong> Паттерны сочетаются: Abstract Factory + Singleton для конфигурации, Composite + Visitor для деревьев. Важно видеть <em>систему</em> решений, а не изолированные ярлыки.</p>
+<p><strong>2. Эволюция языка.</strong> Лямбды, sealed classes, records меняют «канонический» код GoF — intent остаётся, синтаксис упрощается.</p>
+<p><strong>3. Тестируемость.</strong> Хороший паттерн обычно облегчает подмену зависимостей; если после «рефакторинга в паттерн» тесты усложнились — проверьте, ту ли проблему решали.</p>
+<p><strong>4. Документация.</strong> Имя паттерна в JavaDoc / ADR экономит часы онбординга — если структура действительно соответствует каталогу.</p>
+<p><strong>5. Не путать с библиотечным API.</strong> «У нас паттерн Repository» в команде может означать слой доступа к данным (DDD), а не GoF — уточняйте контекст.</p>
+<hr />
+
+<h3>1.11. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Design pattern</td><td>Именованное типовое решение задачи проектирования</td></tr>
+<tr><td>GoF</td><td>«Банда четырёх» — авторы каталога из 23 паттернов</td></tr>
+<tr><td>Creational</td><td>Паттерны создания объектов</td></tr>
+<tr><td>Structural</td><td>Паттерны структуры и композиции</td></tr>
+<tr><td>Behavioral</td><td>Паттерны поведения и взаимодействия</td></tr>
+<tr><td>Intent</td><td>Краткое назначение паттерна</td></tr>
+<tr><td>Consequences</td><td>Плюсы, минусы и ограничения решения</td></tr>
+<tr><td>Antipattern</td><td>Типовое вредное решение</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>1.12. Краткое резюме</h3>
+<ul>
+<li>Паттерны — общий язык и каталог решений, а не культ UML.</li>
+<li>Отличайте паттерн от алгоритма, идиомы языка и архитектуры системы.</li>
+<li>GoF делит паттерны на creational, structural, behavioral.</li>
+<li>Читайте intent и consequences раньше, чем копируете структуру.</li>
+<li>Применяйте, когда есть повторяющаяся задача и нужда в гибкости; избегайте «паттерна ради паттерна».</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Creational Design Patterns</strong> — Factory Method, Abstract Factory, Builder, Singleton, Prototype и когда какой выбирать.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

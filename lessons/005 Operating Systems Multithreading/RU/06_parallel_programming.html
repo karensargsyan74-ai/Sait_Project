@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel Programming — Lesson 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 5: ОС и многопоточность</h1>
+      <h2>Параллельное программирование<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Parallel Programming</span></h2>
+
+<p>Синхронизация учит <em>безопасно</em> делить данные. Параллельное программирование отвечает на другой вопрос: как <strong>разложить работу по ядрам</strong>, чтобы wall-clock время реально упало. Не каждая конкурентная программа параллельна — и не каждый параллельный код быстрее однопоточного.</p>
+<p>Цель урока — отличить data/task parallelism, понять закон Амдала, освоить Fork/Join и parallel streams в Java, и знать, когда параллелизм не окупается.</p>
+<hr />
+
+<h3>6.1. Конкурентность ≠ параллелизм</h3>
+<figure class="figure">
+  <img src="images/l06_01_seq_vs_par.svg" alt="Последовательно vs параллельно">
+  <figcaption>Рис. 1. Параллелизм сокращает время, только если независимые куски реально бегут на разных ядрах.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Concurrency</strong> — структура программы: много задач в полёте (часто с ожиданием I/O).</li>
+<li><strong>Parallelism</strong> — исполнение: несколько ядер считают одновременно.</li>
+</ul>
+<p>Сервер с пулом потоков, где все ждут БД, может быть хорошо concurrent, но почти не parallel по CPU. Наоборот, умножение матриц на 8 ядрах — классический parallelism.</p>
+<hr />
+
+<h3>6.2. Закон Амдала</h3>
+<figure class="figure">
+  <img src="images/l06_02_amdahl.svg" alt="Закон Амдала">
+  <figcaption>Рис. 2. Последовательная доля работы жёстко ограничивает максимальное ускорение.</figcaption>
+</figure>
+
+<p>Если доля кода, которую нельзя распараллелить, равна <em>S</em>, то ускорение на <em>N</em> процессорах:</p>
+<pre><code>Speedup ≤ 1 / (S + (1 − S) / N)</code></pre>
+<p>При S = 20% даже бесконечное число ядер даёт не больше ~5×. Вывод: сначала уберите последовательные узкие места (общий замок, один поток на merge), потом наращивайте параллелизм.</p>
+<hr />
+
+<h3>6.3. Data-parallel и task-parallel</h3>
+<figure class="figure">
+  <img src="images/l06_05_data_vs_task.svg" alt="Data vs task parallel">
+  <figcaption>Рис. 3. Одна операция на кусках данных vs разные независимые задачи сразу.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Data-parallel:</strong> один алгоритм, много элементов (массив, список) — идеально для Fork/Join и parallelStream.</li>
+<li><strong>Task-parallel:</strong> разные подзадачи (загрузить профиль + посчитать рейтинг + собрать отчёт) — чаще <code>CompletableFuture</code> / отдельные задачи в пуле.</li>
+</ul>
+<p>Общий принцип: минимум общих записей между кусками. Чем больше независимости, тем меньше синхронизации и тем лучше масштабирование.</p>
+<hr />
+
+<h3>6.4. Fork/Join</h3>
+<figure class="figure">
+  <img src="images/l06_03_forkjoin.svg" alt="Дерево Fork Join">
+  <figcaption>Рис. 4. Рекурсивное разбиение до порога, затем join результатов; пул ворует работу (work-stealing).</figcaption>
+</figure>
+
+<pre><code>class SumTask extends RecursiveTask&lt;Long&gt; {
+    final int[] a; final int lo, hi;
+    static final int THRESHOLD = 10_000;
+
+    protected Long compute() {
+        if (hi - lo &lt;= THRESHOLD) {
+            long s = 0;
+            for (int i = lo; i &lt; hi; i++) s += a[i];
+            return s;
+        }
+        int mid = (lo + hi) &gt;&gt;&gt; 1;
+        SumTask left = new SumTask(a, lo, mid);
+        SumTask right = new SumTask(a, mid, hi);
+        left.fork();                 // асинхронно в пул
+        long r = right.compute();    // текущий поток считает правую
+        return left.join() + r;
+    }
+}
+
+long sum = new ForkJoinPool().invoke(new SumTask(array, 0, array.length));</code></pre>
+
+<p><code>ForkJoinPool</code> использует <strong>work-stealing</strong>: простаивающий worker забирает задачи у занятого — это держит ядра загруженными. Порог разбиения критичен: слишком мелкие leaf-задачи убивают выигрыш overhead'ом.</p>
+<hr />
+
+<h3>6.5. Parallel streams</h3>
+<figure class="figure">
+  <img src="images/l06_04_parallel_stream.svg" alt="parallelStream map reduce">
+  <figcaption>Рис. 5. parallelStream режет источник на chunks и считает через общий ForkJoinPool.</figcaption>
+</figure>
+
+<pre><code>long sum = Arrays.stream(data)
+    .parallel()
+    .filter(x -&gt; x &gt; 0)
+    .mapToLong(x -&gt; x * x)
+    .sum();</code></pre>
+
+<p>Удобно для data-parallel над массивами/списками. Подводные камни:</p>
+<ul>
+<li>по умолчанию — <strong>общий</strong> <code>ForkJoinPool.commonPool()</code> (осторожно в серверах и библиотеках);</li>
+<li>порядок элементов не гарантирован (если нужен — <code>forEachOrdered</code> / sequential);</li>
+<li>side effects (запись в общую <code>ArrayList</code>) — почти всегда ошибка;</li>
+<li>на маленьких данных часто медленнее обычного stream.</li>
+</ul>
+<hr />
+
+<h3>6.6. Когда параллелизм не ускоряет</h3>
+<figure class="figure">
+  <img src="images/l06_06_overhead.svg" alt="Когда параллелизм не помогает">
+  <figcaption>Рис. 6. Мелкие задачи, общий замок и нехватка ядер съедают выигрыш.</figcaption>
+</figure>
+
+<ul>
+<li>задачи слишком мелкие относительно стоимости fork/join;</li>
+<li>все потоки бьются за один synchronized / одну строку БД;</li>
+<li>в контейнере лимит CPU = 1 ядро — «параллельный» код только добавляет overhead;</li>
+<li>работа упирается в память/диск, а не в CPU.</li>
+</ul>
+<p>Правило: сначала профиль, потом параллель. Сравнивайте wall-clock на реалистичных данных.</p>
+<hr />
+
+<h3>6.7. Практические советы для Java</h3>
+<ol>
+<li>Для тяжёлых data-parallel задач — Fork/Join или parallel stream с осознанным порогом.</li>
+<li>Для набора разных async-задач — <code>CompletableFuture</code> + свой пул, не обязательно commonPool.</li>
+<li>Избегайте разделяемых mutable-структур; предпочитайте локальные аккумуляторы и reduce.</li>
+<li>Не смешивайте длинный блокирующий I/O с ForkJoinPool.commonPool() — можете «съесть» пул всего приложения.</li>
+<li>Размер параллелизма ≈ числу доступных ядер (с поправкой на другую нагрузку на машине).</li>
+</ol>
+<hr />
+
+<h3>6.8. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Work-stealing vs очередь.</strong> F/J ворует с хвоста чужой deque — хорошо для рекурсивных задач; для смешанного blocking I/O лучше обычный ThreadPoolExecutor.</p>
+<p><strong>2. Common pool и <code>parallelism</code>.</strong> Свойство <code>java.util.concurrent.ForkJoinPool.common.parallelism</code>; в библиотеках иногда создают отдельный пул.</p>
+<p><strong>3. False sharing и NUMA</strong> снова важны на больших массивах и счётчиках.</p>
+<p><strong>4. Vector API / GPU.</strong> Иногда «параллелизм» — это SIMD или offload, а не больше Java-потоков.</p>
+<p><strong>5. Детерминизм.</strong> Параллельный reduce требует ассоциативности; иначе результат «плавает».</p>
+<hr />
+
+<h3>6.9. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Parallelism</td><td>Одновременное исполнение на нескольких ядрах</td></tr>
+<tr><td>Data / task parallelism</td><td>Деление данных / деление разных задач</td></tr>
+<tr><td>Amdahl's law</td><td>Предел ускорения из-за последовательной доли</td></tr>
+<tr><td>Fork/Join</td><td>Рекурсивное разбиение задач + work-stealing</td></tr>
+<tr><td>Work-stealing</td><td>Простой worker забирает задачи у занятого</td></tr>
+<tr><td>RecursiveTask / RecursiveAction</td><td>Задача F/J с результатом / без</td></tr>
+<tr><td>parallelStream</td><td>Параллельный поток данных над commonPool</td></tr>
+<tr><td>Reduce</td><td>Свёртка частичных результатов</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>6.10. Краткое резюме</h3>
+<ul>
+<li>Параллелизм ускоряет CPU-bound независимую работу; конкурентность шире и часто про I/O.</li>
+<li>Закон Амдала ограничивает выигрыш последовательной долей.</li>
+<li>Fork/Join и parallel streams — основные инструменты data-parallel в Java.</li>
+<li>Мелкие задачи, общие замки и лимит в 1 CPU сводят ускорение на нет.</li>
+<li>Измеряйте; не блокируйте commonPool долгим I/O.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Concurrency Control</strong> — управление конкурентным доступом: стратегии, уровни изоляции идей на уровне приложения, livelock/starvation и дисциплина координации потоков.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

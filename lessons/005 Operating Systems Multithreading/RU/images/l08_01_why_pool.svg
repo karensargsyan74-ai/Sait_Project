@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">new Thread на каждый раз vs пул</text>
+  <rect x="40" y="55" width="300" height="180" rx="12" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="190" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">Без пула</text>
+  <text x="70" y="140" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">задача → новый поток</text>
+  <text x="70" y="165" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">тысячи потоков</text>
+  <text x="70" y="190" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">память + context switch</text>
+  <rect x="420" y="55" width="300" height="180" rx="12" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="570" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1450d1">С пулом</text>
+  <text x="450" y="140" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">задача → очередь</text>
+  <text x="450" y="165" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">N рабочих потоков</text>
+  <text x="450" y="190" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">контроль нагрузки</text>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Пул ограничивает параллелизм и переиспользует потоки</text>
+</svg>

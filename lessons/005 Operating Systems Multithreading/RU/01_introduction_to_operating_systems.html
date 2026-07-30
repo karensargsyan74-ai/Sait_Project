@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Operating Systems — Lesson 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 5: ОС и многопоточность</h1>
+      <h2>Введение в операционные системы<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Introduction to Operating Systems</span></h2>
+
+<p>Вы уже пишете программы на Java, работаете с сетью и базами данных. Но всё это крутится не «в вакууме»: между вашим кодом и железом стоит <strong>операционная система (ОС)</strong>. Она решает, какой программе дать процессорное время, как разделить память, куда записать файл, как открыть сетевой сокет и как не дать одному процессу сломать другой.</p>
+<p>Этот урок — фундамент модуля. Мы разберём, <em>зачем</em> нужна ОС, из каких слоёв состоит компьютер, что такое ядро и системные вызовы, какие роли выполняет ОС и как это связано с Java. Процессы, потоки и синхронизация — в следующих уроках; здесь важна цельная картина «дирижёра» машины.</p>
+<hr />
+
+<h3>1.1. Зачем вообще операционная система</h3>
+<figure class="figure">
+  <img src="images/l01_01_without_os.svg" alt="Без ОС и с ОС">
+  <figcaption>Рис. 1. Без ОС каждая программа воюет за железо сама; с ОС ресурсы делит общий слой.</figcaption>
+</figure>
+
+<p>Представьте компьютер без ОС. Программа должна сама знать, как говорить с конкретной видеокартой, диском и сетевой картой. Две программы одновременно пишут в одну область памяти — и система «падает» или портит данные. Хотите сменить жёсткий диск — переписываете половину приложения.</p>
+<p>ОС решает эти проблемы:</p>
+<ul>
+<li><strong>абстракция железа</strong> — приложению не важно, SSD это или NVMe «с точки зрения байтов API»;</li>
+<li><strong>мультипрограммирование</strong> — много задач делят один (или несколько) CPU;</li>
+<li><strong>изоляция и защита</strong> — процесс обычно не может читать чужую память как свою;</li>
+<li><strong>единые службы</strong> — файлы, сеть, время, права пользователей.</li>
+</ul>
+<p>Коротко: ОС — это <strong>управляющая программа</strong>, которая делает железо удобным и безопасным для остальных программ.</p>
+<hr />
+
+<h3>1.2. Слои: от приложения до железа</h3>
+<figure class="figure">
+  <img src="images/l01_02_layers.svg" alt="Слои компьютера">
+  <figcaption>Рис. 2. Приложение редко касается железа напрямую — между ними runtime, ОС и драйверы.</figcaption>
+</figure>
+
+<p>Удобно думать снизу вверх:</p>
+<ol>
+<li><strong>Железо</strong> — процессор, оперативная память, накопители, сеть, периферия.</li>
+<li><strong>Драйверы</strong> — код, который знает особенности конкретного устройства и встраивается в ОС.</li>
+<li><strong>ОС (ядро и службы)</strong> — планирование, память, файловые системы, сеть ОС, безопасность.</li>
+<li><strong>Библиотеки и runtime</strong> — например, JVM: ваш Java-байткод выполняется здесь, а JVM уже зовёт ОС.</li>
+<li><strong>Приложения</strong> — браузер, IntelliJ, Spring Boot-сервис, Docker-контейнер (контейнер — отдельная история поверх ядра Linux).</li>
+</ol>
+<p>Чем выше слой, тем удобнее программисту и тем меньше деталей железа он обязан знать. Чем ниже — тем больше контроля и ответственности.</p>
+<hr />
+
+<h3>1.3. Ядро: сердце ОС</h3>
+<p><strong>Ядро (kernel)</strong> — центральная часть ОС, которая постоянно работает в привилегированном режиме процессора. Оно:</p>
+<ul>
+<li>переключает задачи на CPU (планировщик);</li>
+<li>управляет виртуальной памятью;</li>
+<li>обрабатывает прерывания от устройств («диск закончил читать»);</li>
+<li>предоставляет системные вызовы приложениям;</li>
+<li>обеспечивает базовую изоляцию процессов.</li>
+</ul>
+<p>Вокруг ядра есть пользовательские службы (демоны): сетевые менеджеры, журналирование, графическая оболочка на desktop. Но «закон» о доступе к железу задаёт именно ядро.</p>
+<p>Примеры ядер, о которых вы слышите: Linux (ядро + вокруг него дистрибутивы Ubuntu, CentOS…), ядро Windows NT, XNU в macOS. Android строится на Linux; iOS — на родственнике Darwin/XNU.</p>
+<hr />
+
+<h3>1.4. User space и kernel space</h3>
+<figure class="figure">
+  <img src="images/l01_03_kernel_user.svg" alt="User space и kernel space">
+  <figcaption>Рис. 3. Приложения живут в user space; опасные операции делает ядро по запросу.</figcaption>
+</figure>
+
+<p>Современные CPU поддерживают уровни привилегий. Упрощённо:</p>
+<ul>
+<li><strong>User space</strong> — здесь работают обычные процессы. Они не могут произвольно читать всю физическую память или напрямую крутить порты устройств.</li>
+<li><strong>Kernel space</strong> — код ядра с полными правами.</li>
+</ul>
+<p>Когда программе нужно то, что «ниже» (открыть файл, выделить больше памяти, принять TCP-соединение), она делает <strong>системный вызов (system call)</strong>: процессор переключается в режим ядра, ядро проверяет права и выполняет операцию (или отказывает), затем возвращает управление.</p>
+<p>Именно поэтому падение одного приложения обычно не «убивает» всю машину: оно изолировано. Падение или зависание <em>ядра</em> — уже другой уровень проблемы (panic / BSOD).</p>
+<hr />
+
+<h3>1.5. Главные роли операционной системы</h3>
+<figure class="figure">
+  <img src="images/l01_04_os_jobs.svg" alt="Задачи ОС">
+  <figcaption>Рис. 4. Пять крупных зон ответственности ОС — каркас всего модуля.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Роль</th><th>Что делает</th><th>Зачем Java-разработчику</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Управление процессами и потоками</strong></td><td>Создаёт/завершает процессы, планирует CPU</td><td>Многопоточность, пулы, нагрузка на ядра</td></tr>
+<tr><td><strong>Управление памятью</strong></td><td>Виртуальная память, защита страниц, swap</td><td>OOM, размер кучи JVM, native memory</td></tr>
+<tr><td><strong>Файлы и устройства (I/O)</strong></td><td>Файловые системы, драйверы, буферизация</td><td>Логи, загрузки, latency диска</td></tr>
+<tr><td><strong>Сеть ОС</strong></td><td>Сокеты, стек TCP/IP на уровне ОС</td><td>Серверы, таймауты, слишком много соединений</td></tr>
+<tr><td><strong>Безопасность</strong></td><td>Пользователи, права, изоляция</td><td>Под каким user крутится сервис в Linux</td></tr>
+</tbody>
+</table>
+<p>В следующих уроках модуля мы особенно глубоко пойдём в процессы, потоки, синхронизацию и пулы — то есть в «CPU и совместную работу», потому что именно здесь Java-разработчик чаще всего ошибается на практике.</p>
+<hr />
+
+<h3>1.6. Системные вызовы — API операционной системы</h3>
+<figure class="figure">
+  <img src="images/l01_05_syscall.svg" alt="Путь от Java к syscall">
+  <figcaption>Рис. 5. Высокоуровневый Java-API в итоге превращается в системные вызовы ОС.</figcaption>
+</figure>
+
+<p>Примеры идей системных вызовов (имена зависят от ОС):</p>
+<ul>
+<li>открыть/прочитать/записать/закрыть файл;</li>
+<li>создать процесс или поток;</li>
+<li>запросить/освободить память;</li>
+<li>создать сокет, <code>listen</code>, <code>accept</code>, <code>connect</code>;</li>
+<li>усыпить поток на время (<code>sleep</code>);</li>
+<li>изменить права, отправить сигнал процессу.</li>
+</ul>
+<p>В Java вы почти никогда не вызываете syscall «голыми руками». Но полезно помнить: <code>new FileInputStream(...)</code>, <code>ServerSocket.accept()</code>, <code>Thread.sleep()</code> — это пути, которые спускаются к ОС (через JVM и нативные библиотеки).</p>
+<hr />
+
+<h3>1.7. Виды операционных систем</h3>
+<figure class="figure">
+  <img src="images/l01_06_os_types.svg" alt="Виды ОС">
+  <figcaption>Рис. 6. Одно ядро идей — разные продукты под разные ограничения.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Desktop</strong> — удобный UI, интерактивность, драйверы периферии.</li>
+<li><strong>Server</strong> — стабильность, сеть, долгий uptime, часто без графики; сюда ставят СУБД и Java-бэкенды.</li>
+<li><strong>Mobile</strong> — жёсткая экономия батареи, песочницы приложений, фоновые ограничения.</li>
+<li><strong>Embedded</strong> — роутеры, ТВ-приставки, промышленные контроллеры; ресурсы малы.</li>
+<li><strong>RTOS (real-time)</strong> — гарантии по срокам реакции (автомобили, авиация, станки); «быстрее в среднем» недостаточно, нужно «не позже чем».</li>
+</ul>
+<p>Для курса бэкенда на Java ориентир — <strong>серверный Linux</strong> (и понимание, что Windows Server тоже встречается). Контейнеры (Docker) используют ядро хоста: это не «ещё одна полная ОС внутри», а изоляция процессов и файловой системы поверх того же ядра.</p>
+<hr />
+
+<h3>1.8. Что происходит при включении (очень кратко)</h3>
+<p>Упрощённая цепочка загрузки:</p>
+<ol>
+<li>включается питание → отрабатывает прошивка (BIOS/UEFI);</li>
+<li>находится загрузчик на диске;</li>
+<li>загрузчик поднимает ядро ОС;</li>
+<li>ядро инициализирует память, устройства, монтирует корневую ФС;</li>
+<li>стартует первый пользовательский процесс (в Linux часто через init/systemd);</li>
+<li>поднимаются службы: сеть, логирование, ваш Java-сервис как unit/контейнер.</li>
+</ol>
+<p>Иметь эту карту в голове полезно при отладке «сервер не поднялся после ребута».</p>
+<hr />
+
+<h3>1.9. ОС и Java: где они встречаются</h3>
+<p>JVM — процесс ОС. У него:</p>
+<ul>
+<li>свои потоки (часть из них — ваш <code>Thread</code>, часть — GC, JIT и служебные);</li>
+<li>куча (heap), которую JVM просит у ОС как виртуальную память;</li>
+<li>файловые дескрипторы и сокеты, которые выдаёт ОС;</li>
+<li>ограничения cgroup/контейнера по CPU и RAM в облаке.</li>
+</ul>
+<p>Отсюда практические следствия, которые вы уже могли видеть:</p>
+<ul>
+<li>«Java съела всю память» — разговор и про heap (<code>-Xmx</code>), и про лимит контейнера, и про native memory;</li>
+<li>«слишком много потоков» — планировщик ОС и переключение контекста начинают стоить дорого;</li>
+<li>«файл не открывается» — права пользователя ОС, под которым запущен процесс.</li>
+</ul>
+<p>Изучая ОС, вы начинаете понимать симптомы, которые раньше казались «магией JVM».</p>
+<hr />
+
+<h3>1.10. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Монолитное ядро vs микроядро.</strong> Linux — крупное ядро с многими подсистемами в одном адресном пространстве (высокая производительность, сложность). Микроядра выносят драйверы в user space (изоляция, другая цена IPC).</p>
+<p><strong>2. Прерывания и отложенная работа.</strong> Устройства «будят» CPU; ядро быстро реагирует, тяжёлую работу часто откладывает (softirq, workqueue…) — отсюда пики latency под I/O.</p>
+<p><strong>3. Виртуализация.</strong> Гипервизор эмулирует/разделяет железо между гостевыми ОС; контейнеры разделяют одно ядро. Разный уровень изоляции и overhead.</p>
+<p><strong>4. Namespaces и cgroups (Linux).</strong> Основа контейнеров: видимость процессов/сети/ФС + лимиты ресурсов.</p>
+<p><strong>5. Наблюдаемость.</strong> <code>top</code>/<code>htop</code>, <code>perf</code>, трассировки (eBPF) — взгляд на то, что ядро и процессы делают «прямо сейчас».</p>
+<p><strong>6. POSIX.</strong> Семейство стандартов API для Unix-подобных систем: переносимость идей «процесс, файл, сокет», даже если детали Linux ≠ macOS.</p>
+<hr />
+
+<h3>1.11. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Operating System (ОС)</td><td>Система, управляющая ресурсами и предоставляющая сервисы программам</td></tr>
+<tr><td>Kernel (ядро)</td><td>Привилегированное ядро ОС</td></tr>
+<tr><td>User space / Kernel space</td><td>Режимы выполнения приложений и ядра</td></tr>
+<tr><td>System call</td><td>Запрос приложения к ядру</td></tr>
+<tr><td>Driver</td><td>Код поддержки устройства</td></tr>
+<tr><td>Process / Thread</td><td>Процесс и поток (подробно — следующий урок)</td></tr>
+<tr><td>Virtual memory</td><td>Абстракция памяти процесса поверх RAM/диска</td></tr>
+<tr><td>Scheduler</td><td>Планировщик: кому дать CPU</td></tr>
+<tr><td>Interrupt</td><td>Сигнал устройства/события процессору</td></tr>
+<tr><td>RTOS</td><td>ОС реального времени</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>1.12. Краткое резюме</h3>
+<ul>
+<li>ОС — посредник между программами и железом: абстракция, разделение ресурсов, защита.</li>
+<li>Ядро работает в привилегированном режиме; приложения — в user space и ходят в ядро через system call.</li>
+<li>Ключевые роли ОС: процессы/потоки, память, I/O и файлы, сеть, безопасность.</li>
+<li>Java-приложение — процесс ОС; JVM опирается на системные вызовы для файлов, сети, потоков и памяти.</li>
+<li>Серверный Linux — типичная среда бэкенда; контейнеры используют ядро хоста.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Processes and Threads</strong> — чем процесс отличается от потока, что такое адресное пространство, контекст и зачем Java-разработчику это различать.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

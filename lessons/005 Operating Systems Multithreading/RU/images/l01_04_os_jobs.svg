@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Главные задачи ОС</text>
+  <rect x="25" y="55" width="135" height="180" rx="10" fill="#1450d1"/>
+  <text x="92" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Процессы</text>
+  <text x="92" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">и потоки</text>
+  <text x="92" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">кто когда</text>
+  <text x="92" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">на CPU</text>
+  <rect x="175" y="55" width="135" height="180" rx="10" fill="#0e2a63"/>
+  <text x="242" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Память</text>
+  <text x="242" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">виртуальная</text>
+  <text x="242" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">RAM / swap</text>
+  <rect x="325" y="55" width="135" height="180" rx="10" fill="#2f6fed"/>
+  <text x="392" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Файлы</text>
+  <text x="392" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">и I/O</text>
+  <text x="392" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">диск, сеть,</text>
+  <text x="392" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">устройства</text>
+  <rect x="475" y="55" width="125" height="180" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="537" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">Безопа-</text>
+  <text x="537" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">сность</text>
+  <text x="537" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">права,</text>
+  <text x="537" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">изоляция</text>
+  <rect x="615" y="55" width="120" height="180" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="675" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">Сервисы</text>
+  <text x="675" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">время,</text>
+  <text x="675" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">сеть ОС,</text>
+  <text x="675" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">логи</text>
+  <text x="380" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Всё остальное в модуле — углубление этих ролей (особенно процессы и потоки)</text>
+</svg>

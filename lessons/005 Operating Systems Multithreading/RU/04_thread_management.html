@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thread Management — Lesson 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 5: ОС и многопоточность</h1>
+      <h2>Управление потоками<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Thread Management</span></h2>
+
+<p>В уроке 3 мы поняли, зачем нужна многопоточность и как запустить поток через <code>start()</code>. Теперь — <strong>управление</strong>: жизненный цикл, ожидание завершения, кооперативная отмена, daemon-потоки, приоритеты и обработка необработанных исключений.</p>
+<p>Цель урока — чтобы вы уверенно управляли потоками в Java: корректно стартовали, останавливали, ждали и не оставляли «зомби»-работу после завершения приложения.</p>
+<hr />
+
+<h3>4.1. Жизненный цикл Thread в Java</h3>
+<figure class="figure">
+  <img src="images/l04_01_lifecycle.svg" alt="Жизненный цикл Thread">
+  <figcaption>Рис. 1. Состояния java.lang.Thread: от NEW до TERMINATED.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Состояние</th><th>Смысл</th><th>Как попасть</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>NEW</strong></td><td>Объект создан, ещё не запущен</td><td><code>new Thread(...)</code></td></tr>
+<tr><td><strong>RUNNABLE</strong></td><td>Готов к работе или реально исполняется</td><td><code>start()</code>; выход из wait/sleep</td></tr>
+<tr><td><strong>BLOCKED</strong></td><td>Ждёт монитор (<code>synchronized</code>)</td><td>конкуренция за lock</td></tr>
+<tr><td><strong>WAITING</strong></td><td>Ждёт без таймаута</td><td><code>wait()</code>, <code>join()</code>, <code>LockSupport.park()</code></td></tr>
+<tr><td><strong>TIMED_WAITING</strong></td><td>Ждёт с таймаутом</td><td><code>sleep</code>, <code>join(ms)</code>, <code>wait(ms)</code></td></tr>
+<tr><td><strong>TERMINATED</strong></td><td>Метод <code>run()</code> завершился</td><td>нормальный выход или необработанное исключение</td></tr>
+</tbody>
+</table>
+<p>Повторный <code>start()</code> после TERMINATED бросает <code>IllegalThreadStateException</code> — поток одноразовый.</p>
+<hr />
+
+<h3>4.2. Именование и приоритеты</h3>
+<pre><code>Thread t = new Thread(task, "payment-worker-3");
+t.setPriority(Thread.NORM_PRIORITY); // 1..10, по умолчанию 5</code></pre>
+<p><strong>Имена</strong> критичны для дампов и логов: в <code>jstack</code> вы сразу видите, что делает поток. Приоритеты в Java — лишь подсказка планировщику ОС; на современных системах эффект слабый и непредсказуемый. Не стройте корректность на приоритетах.</p>
+<hr />
+
+<h3>4.3. join: дождаться результата</h3>
+<figure class="figure">
+  <img src="images/l04_04_join.svg" alt="join ожидание потоков">
+  <figcaption>Рис. 2. main запускает workers и через join ждёт их завершения.</figcaption>
+</figure>
+
+<pre><code>Thread t1 = new Thread(task1, "worker-1");
+Thread t2 = new Thread(task2, "worker-2");
+t1.start();
+t2.start();
+t1.join();
+t2.join();
+// здесь оба worker'а гарантированно закончили</code></pre>
+<p><code>join()</code> переводит вызывающий поток в WAITING/TIMED_WAITING, пока целевой не станет TERMINATED. Это чище, чем крутить цикл с <code>isAlive()</code>.</p>
+<hr />
+
+<h3>4.4. interrupt: кооперативная отмена</h3>
+<figure class="figure">
+  <img src="images/l04_02_interrupt.svg" alt="Механизм interrupt">
+  <figcaption>Рис. 3. interrupt() ставит флаг; рабочий поток сам решает, когда остановиться.</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="images/l04_05_interrupt_loop.svg" alt="Цикл с проверкой interrupt">
+  <figcaption>Рис. 4. Рабочий цикл должен периодически проверять флаг прерывания.</figcaption>
+</figure>
+
+<p>В Java нет безопасного «убить поток прямо сейчас» (<code>Thread.stop()</code> устарел и опасен). Правильный способ — <strong>кооперативная отмена</strong>:</p>
+<pre><code>Thread worker = new Thread(() -&gt; {
+    try {
+        while (!Thread.currentThread().isInterrupted()) {
+            doChunk();
+            Thread.sleep(100); // может бросить InterruptedException
+        }
+    } catch (InterruptedException e) {
+        Thread.currentThread().interrupt(); // восстановить флаг
+        // освободить ресурсы и выйти
+    }
+}, "worker");
+worker.start();
+// ... позже
+worker.interrupt();</code></pre>
+
+<p>Правила:</p>
+<ul>
+<li>блокирующие методы (<code>sleep</code>, <code>wait</code>, <code>join</code>, некоторые I/O) бросают <code>InterruptedException</code> и <em>сбрасывают</em> флаг;</li>
+<li>после catch обычно делают <code>Thread.currentThread().interrupt()</code>, чтобы вышестоящий код тоже увидел отмену;</li>
+<li>не глотайте <code>InterruptedException</code> пустым <code>catch</code> — это ломает отмену.</li>
+</ul>
+<hr />
+
+<h3>4.5. Daemon threads</h3>
+<figure class="figure">
+  <img src="images/l04_03_daemon.svg" alt="User и daemon threads">
+  <figcaption>Рис. 5. User-потоки держат JVM; daemon завершаются вместе с ней.</figcaption>
+</figure>
+
+<pre><code>Thread bg = new Thread(monitorTask, "metrics-monitor");
+bg.setDaemon(true); // ДО start()
+bg.start();</code></pre>
+<p>JVM завершается, когда не осталось живых <strong>user</strong>-потоков. Daemon удобны для фонового мониторинга, но не для записи важных данных: при выходе JVM они обрываются без гарантии корректного завершения.</p>
+<hr />
+
+<h3>4.6. UncaughtExceptionHandler</h3>
+<figure class="figure">
+  <img src="images/l04_06_uncaught.svg" alt="UncaughtExceptionHandler">
+  <figcaption>Рис. 6. Handler ловит необработанное исключение потока для лога и алерта.</figcaption>
+</figure>
+
+<pre><code>t.setUncaughtExceptionHandler((thread, ex) -&gt; {
+    System.err.println("Упал поток " + thread.getName() + ": " + ex);
+    // метрика / алерт
+});
+t.start();</code></pre>
+<p>Без handler'а исключение в рабочем потоке часто заканчивается записью в stderr и смертью только этого потока — легко пропустить в проде. Для пулов смотрите также <code>afterExecute</code> у <code>ThreadPoolExecutor</code>.</p>
+<hr />
+
+<h3>4.7. sleep, yield и приоритеты</h3>
+<ul>
+<li><code>Thread.sleep(ms)</code> — добровольно отдать CPU на время (TIMED_WAITING); прерывается через interrupt.</li>
+<li><code>Thread.yield()</code> — подсказка планировщику «могу уступить»; на практике почти не используют.</li>
+<li><code>setPriority</code> — подсказка ОС; не опирайтесь на неё для корректности.</li>
+</ul>
+<hr />
+
+<h3>4.8. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. InterruptedException как контракт.</strong> Метод, ловящий interrupt, должен либо пробросить его, либо восстановить флаг. Иначе отмена «теряется».</p>
+<p><strong>2. ThreadLocal.</strong> Данные «на поток» (контекст запроса, MDC логов). Обязательно <code>remove()</code> в пулах — иначе утечка между задачами.</p>
+<p><strong>3. InheritableThreadLocal.</strong> Копирует значение в дочерний поток при создании; с пулами и virtual threads поведение нужно проверять явно.</p>
+<p><strong>4. Остановка сервиса.</strong> На shutdown: interrupt workers → awaitTermination → при необходимости shutdownNow. Не оставляйте user-потоки после остановки контекста Spring.</p>
+<p><strong>5. UncaughtExceptionHandler по умолчанию.</strong> <code>Thread.setDefaultUncaughtExceptionHandler</code> — единая точка для всего приложения.</p>
+<hr />
+
+<h3>4.9. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>NEW / RUNNABLE / TERMINATED</td><td>Базовые состояния жизненного цикла</td></tr>
+<tr><td>BLOCKED / WAITING / TIMED_WAITING</td><td>Состояния ожидания</td></tr>
+<tr><td>interrupt</td><td>Кооперативный запрос на отмену</td></tr>
+<tr><td>InterruptedException</td><td>Сигнал отмены из блокирующего метода</td></tr>
+<tr><td>join</td><td>Ожидание завершения другого потока</td></tr>
+<tr><td>daemon thread</td><td>Фоновый поток, не удерживающий JVM</td></tr>
+<tr><td>UncaughtExceptionHandler</td><td>Обработчик необработанных исключений потока</td></tr>
+<tr><td>ThreadLocal</td><td>Данные, привязанные к конкретному потоку</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>4.10. Краткое резюме</h3>
+<ul>
+<li>Поток проходит NEW → RUNNABLE ↔ WAITING/BLOCKED → TERMINATED; повторный start() запрещён.</li>
+<li>Имена потоков обязательны для диагностики; приоритеты — лишь подсказка.</li>
+<li>join ждёт завершения без busy-wait.</li>
+<li>interrupt — кооперативная отмена: проверяйте флаг и не глотайте InterruptedException.</li>
+<li>Daemon не держат JVM; важные задачи оставляйте user-потоками.</li>
+<li>Ставьте UncaughtExceptionHandler, чтобы ошибки workers не терялись.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Synchronization</strong> — synchronized, wait/notify, volatile, атомики и как безопасно делить данные между потоками.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

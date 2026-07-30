@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">parallelStream: map → reduce</text>
+  <rect x="40" y="70" width="120" height="100" rx="10" fill="#1450d1"/>
+  <text x="100" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">данные</text>
+  <text x="100" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">list/array</text>
+  <path d="M170 120 H210" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="215" y="55" width="100" height="50" rx="8" fill="#0e2a63"/>
+  <text x="265" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">chunk1</text>
+  <rect x="215" y="115" width="100" height="50" rx="8" fill="#0e2a63"/>
+  <text x="265" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">chunk2</text>
+  <rect x="215" y="175" width="100" height="50" rx="8" fill="#0e2a63"/>
+  <text x="265" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">chunk3</text>
+  <path d="M320 80 H380" stroke="#2f6fed" stroke-width="2"/>
+  <path d="M320 140 H380" stroke="#2f6fed" stroke-width="2"/>
+  <path d="M320 200 H380" stroke="#2f6fed" stroke-width="2"/>
+  <rect x="385" y="100" width="140" height="80" rx="10" fill="#2f6fed"/>
+  <text x="455" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">map / filter</text>
+  <text x="455" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">на потоках F/J</text>
+  <path d="M535 140 H590" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="595" y="100" width="120" height="80" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="655" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">reduce</text>
+  <text x="655" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">итог</text>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Удобно для data-parallel; side effects и порядок — осторожно</text>
+</svg>

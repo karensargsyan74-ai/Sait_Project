@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Frameworks for Multithreading — Lesson 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 5: ОС и многопоточность</h1>
+      <h2>Современные фреймворки многопоточности<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Modern Frameworks for Multithreading</span></h2>
+
+<p>Классические <code>Thread</code>, синхронизация и <code>ThreadPoolExecutor</code> — фундамент. В продакшене поверх них строят <strong>композиции асинхронных задач</strong>, <strong>реактивные потоки</strong> и (с Java 21) <strong>virtual threads</strong>. Этот урок — карта инструментов и правила выбора, а не полный курс по Reactor или Loom.</p>
+<p>Цель: понимать, чем отличаются CompletableFuture, reactive libraries и virtual threads; когда какой стиль уместен; какие ловушки типичны при миграции.</p>
+<hr />
+
+<h3>9.1. Ландшафт инструментов</h3>
+<figure class="figure">
+  <img src="images/l09_01_landscape.svg" alt="Ландшафт concurrency в Java">
+  <figcaption>Рис. 1. Четыре уровня абстракции: от Executor до virtual threads.</figcaption>
+</figure>
+
+<p>Кратко по слоям:</p>
+<ul>
+<li><strong>java.util.concurrent</strong> — пулы, Future, locks, concurrent collections (уроки 5–8);</li>
+<li><strong>CompletableFuture</strong> — композиция асинхронных стадий в JDK;</li>
+<li><strong>Reactive Streams</strong> (Reactor, RxJava) — потоки событий + backpressure;</li>
+<li><strong>Virtual Threads + Structured Concurrency</strong> — «много блокирующего I/O» без реактивного переписывания.</li>
+</ul>
+<p>Фреймворки приложений (Spring <code>@Async</code>, WebFlux, Vert.x) опираются на эти модели — важно знать, <em>какую</em> модель вы берёте.</p>
+<hr />
+
+<h3>9.2. CompletableFuture: асинхронная композиция</h3>
+<figure class="figure">
+  <img src="images/l09_02_completable.svg" alt="Конвейер CompletableFuture">
+  <figcaption>Рис. 2. Цепочка стадий вместо ручного управления Future и callback.</figcaption>
+</figure>
+
+<pre><code>CompletableFuture&lt;User&gt; user = CompletableFuture.supplyAsync(() -&gt; loadUser(id), pool);
+CompletableFuture&lt;Order&gt; order = CompletableFuture.supplyAsync(() -&gt; loadOrder(id), pool);
+
+CompletableFuture&lt;String&gt; view = user.thenCombine(order, (u, o) -&gt; render(u, o))
+    .exceptionally(ex -&gt; "fallback");
+
+String html = view.join(); // или get с таймаутом</code></pre>
+
+<p>Полезные методы:</p>
+<ul>
+<li><code>thenApply</code> / <code>thenCompose</code> — преобразование и «flatMap» Future;</li>
+<li><code>thenCombine</code> / <code>allOf</code> / <code>anyOf</code> — параллельные ветки;</li>
+<li><code>exceptionally</code> / <code>handle</code> / <code>whenComplete</code> — ошибки и side-effects;</li>
+<li><code>*Async</code>-варианты — явно указать Executor (не полагайтесь всегда на common ForkJoinPool).</li>
+</ul>
+<p><strong>Ловушка:</strong> <code>join()</code>/<code>get()</code> на потоке HTTP-пула блокирует worker. Либо virtual threads, либо не блокируйте platform-пул долгим ожиданием.</p>
+<hr />
+
+<h3>9.3. Parallel streams и ForkJoinPool</h3>
+<p>Параллельные стримы (<code>list.parallelStream()</code>) используют <strong>common ForkJoinPool</strong>. Это удобно для CPU-bound по данным, но:</p>
+<ul>
+<li>общий пул делят все части JVM — долгий блокирующий I/O внутри parallel stream вреден;</li>
+<li>порядок, side-effects и небезопасные shared-мутации ломают результат;</li>
+<li>для контролируемого параллелизма чаще явный <code>ForkJoinPool</code> / свой Executor + CompletableFuture.</li>
+</ul>
+<p>Связь с уроком про Parallel Programming: фреймворк «из коробки» не отменяет необходимость понимать work-stealing и гранулярность задач.</p>
+<hr />
+
+<h3>9.4. Virtual threads (Project Loom)</h3>
+<figure class="figure">
+  <img src="images/l09_03_virtual.svg" alt="Platform vs Virtual threads">
+  <figcaption>Рис. 3. Virtual thread — лёгкая сущность JVM; при блокировке I/O она снимается с carrier OS-потока.</figcaption>
+</figure>
+
+<pre><code>try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    Future&lt;String&gt; f = executor.submit(() -&gt; fetchRemote());
+    return f.get();
+}
+
+Thread.startVirtualThread(() -&gt; handleRequest(req));</code></pre>
+
+<p>Идея: писать <em>синхронный</em> код (удобно читать и отлаживать), а масштабировать тысячи одновременных ожиданий I/O. Carrier threads — небольшой пул platform-потоков под капотом.</p>
+<p>Ограничения и нюансы:</p>
+<ul>
+<li>долгий <strong>CPU-bound</strong> на миллионе virtual threads не ускорит ядра — нужен ограниченный пул;</li>
+<li><strong>pinning</strong>: долгий код внутри <code>synchronized</code> / native может удержать carrier (в новых JDK ситуация улучшается — следите за релиз-нотами);</li>
+<li>ThreadLocal в огромном числе VT — риск по памяти; смотрите Scoped Values;</li>
+<li>пулы БД / connection limits остаются узким местом — VT не увеличивают число сокетов к Postgres.</li>
+</ul>
+<hr />
+
+<h3>9.5. Reactive Streams и библиотеки</h3>
+<figure class="figure">
+  <img src="images/l09_04_reactive.svg" alt="Reactive Streams">
+  <figcaption>Рис. 4. Publisher, операторы и Subscriber с явным request(n) — backpressure.</figcaption>
+</figure>
+
+<p><strong>Reactive Streams</strong> — спецификация (Publisher, Subscriber, Subscription, Processor). Реализации: <strong>Project Reactor</strong> (Spring WebFlux), <strong>RxJava</strong>, JDK <code>java.util.concurrent.Flow</code>.</p>
+<pre><code>// идея на Reactor (псевдокод стиля)
+Mono&lt;User&gt; user = userClient.findById(id);
+Flux&lt;Item&gt; items = catalog.stream(id);
+return user.zipWith(items.collectList(), this::dto);</code></pre>
+<p>Когда reactive оправдан:</p>
+<ul>
+<li>сквозной non-blocking стек (сеть, драйвер БД, клиент);</li>
+<li>streaming / backpressure / fan-out событий;</li>
+<li>команда готова жить в операторном стиле и сложной отладке стектрейсов.</li>
+</ul>
+<p>Когда часто избыточен: классический CRUD на JDBC + Servlet, где с Java 21 проще virtual threads.</p>
+<hr />
+
+<h3>9.6. Structured Concurrency</h3>
+<figure class="figure">
+  <img src="images/l09_06_structured.svg" alt="Structured Concurrency">
+  <figcaption>Рис. 5. Подзадачи живут внутри scope: общий join и отмена.</figcaption>
+</figure>
+
+<p>Проблема «fire-and-forget»: родитель закончил работу, а дочерние потоки ещё бегут или висят. <strong>Structured Concurrency</strong> (API в JDK развивается: <code>StructuredTaskScope</code>) связывает жизнь подзадач с блоком кода:</p>
+<ul>
+<li>fork нескольких задач;</li>
+<li>дождаться всех / первой успешной / политики отмены;</li>
+<li>при ошибке — отменить остальных.</li>
+</ul>
+<p>Хорошо сочетается с virtual threads: много коротких VT внутри одного понятного scope.</p>
+<hr />
+
+<h3>9.7. Как выбирать модель</h3>
+<figure class="figure">
+  <img src="images/l09_05_choose.svg" alt="Выбор модели concurrency">
+  <figcaption>Рис. 6. Пул, virtual threads и reactive — разные ответы на разные нагрузки.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Сценарий</th><th>Частый выбор</th></tr>
+</thead>
+<tbody>
+<tr><td>CPU-bound расчёт, batch</td><td>Ограниченный ThreadPool / ForkJoin, CompletableFuture</td></tr>
+<tr><td>Много блокирующего I/O, привычный код</td><td>Virtual threads (Java 21+)</td></tr>
+<tr><td>Streaming, backpressure, уже WebFlux</td><td>Reactive (Reactor)</td></tr>
+<tr><td>Фон, периодические задачи</td><td>ScheduledExecutor / Spring TaskScheduler</td></tr>
+<tr><td>Смешение моделей «на всякий случай»</td><td>Избегать: сложность отладки растёт быстрее пользы</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>9.8. Экосистема приложений (кратко)</h3>
+<ul>
+<li><strong>Spring MVC + @Async</strong> — делегирует в ваш TaskExecutor (пул); с VT можно подставить virtual-thread executor.</li>
+<li><strong>Spring WebFlux</strong> — Reactor на event-loop; блокирующий JDBC внутри — антипаттерн (нужен boundedElastic или отдельный пул / R2DBC).</li>
+<li><strong>Servlet containers (Tomcat 10.1+ / Java 21)</strong> — режим virtual threads для запросов.</li>
+<li><strong>Vert.x / Netty</strong> — event-loop модель; похожие правила: не блокировать loop.</li>
+</ul>
+<hr />
+
+<h3>9.9. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Context propagation.</strong> MDC, tracing (OpenTelemetry), security context — в CF/Reactor/VT нужно явно прокидывать или использовать библиотеки context.</p>
+<p><strong>2. Таймауты end-to-end.</strong> <code>orTimeout</code> у CompletableFuture, <code>timeout</code> у Mono, deadlines в StructuredTaskScope — иначе «хвосты» latency.</p>
+<p><strong>3. Cancellation.</strong> Interrupt, dispose подписки, close scope — одна семантика «стоп» на всю цепочку.</p>
+<p><strong>4. Observability.</strong> Метрики активных VT, длина очередей пулов, reactor schedulers — без этого «современный стек» слеп.</p>
+<p><strong>5. Миграция.</strong> Сначала уберите блокировки с event-loop / common pool; затем VT или reactive — не наоборот.</p>
+<hr />
+
+<h3>9.10. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>CompletableFuture</td><td>Композируемый асинхронный результат в JDK</td></tr>
+<tr><td>Virtual thread</td><td>Лёгкий поток JVM, монтируемый на carrier</td></tr>
+<tr><td>Carrier thread</td><td>Platform-поток, исполняющий код VT</td></tr>
+<tr><td>Reactive Streams</td><td>Спецификация потоков с backpressure</td></tr>
+<tr><td>Backpressure</td><td>Потребитель ограничивает темп производителя</td></tr>
+<tr><td>Project Reactor / RxJava</td><td>Библиотеки реактивных потоков</td></tr>
+<tr><td>Structured Concurrency</td><td>Подзадачи вложены в scope родителя</td></tr>
+<tr><td>Pinning</td><td>VT удерживает carrier (например, в synchronized)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>9.11. Краткое резюме</h3>
+<ul>
+<li>Современный Java даёт несколько моделей: пулы + CF, reactive, virtual threads.</li>
+<li>CompletableFuture — композиция асинхронных шагов; следите за Executor и блокировками.</li>
+<li>Virtual threads упрощают высоконагруженный блокирующий I/O; CPU-bound и лимиты ресурсов остаются.</li>
+<li>Reactive силён при streaming и сквозном non-blocking; иначе часто избыточен.</li>
+<li>Structured Concurrency наводит порядок на «роях» подзадач; выбирайте одну доминирующую модель на сервис.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Модуль 5 завершён.</em> Далее по курсу — <strong>Design Patterns</strong>: введение в паттерны проектирования и их роль в архитектуре Java-приложений.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

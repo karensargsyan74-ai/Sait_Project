@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Java: один процесс JVM — много потоков</text>
+  <rect x="70" y="50" width="620" height="210" rx="14" fill="#0e2a63"/>
+  <text x="380" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">JVM process</text>
+  <rect x="100" y="110" width="130" height="110" rx="10" fill="#1450d1"/>
+  <text x="165" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">main</text>
+  <text x="165" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">ваш код</text>
+  <rect x="250" y="110" width="130" height="110" rx="10" fill="#1450d1"/>
+  <text x="315" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">worker</text>
+  <text x="315" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">пул / HTTP</text>
+  <rect x="400" y="110" width="130" height="110" rx="10" fill="#2f6fed"/>
+  <text x="465" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">GC</text>
+  <text x="465" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">служебный</text>
+  <rect x="550" y="110" width="110" height="110" rx="10" fill="#2f6fed"/>
+  <text x="605" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">JIT…</text>
+  <text x="605" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">служебный</text>
+  <text x="380" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">java.lang.Thread ≈ поток ОС (в типичной HotSpot JVM)</text>
+</svg>

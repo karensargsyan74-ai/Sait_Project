@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Abstract Factory — семейства объектов</text>
+  <rect x="50" y="55" width="200" height="80" rx="10" fill="#1450d1"/>
+  <text x="150" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">AbstractFactory</text>
+  <rect x="40" y="160" width="100" height="70" rx="8" fill="#0e2a63"/>
+  <text x="90" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">WinFactory</text>
+  <rect x="160" y="160" width="100" height="70" rx="8" fill="#2f6fed"/>
+  <text x="210" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">MacFactory</text>
+  <rect x="320" y="70" width="160" height="55" rx="8" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="400" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">Button</text>
+  <rect x="500" y="70" width="160" height="55" rx="8" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="580" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">Checkbox</text>
+  <rect x="320" y="160" width="160" height="55" rx="8" fill="#1450d1"/>
+  <text x="400" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">WinButton</text>
+  <rect x="500" y="160" width="160" height="55" rx="8" fill="#1450d1"/>
+  <text x="580" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff">WinCheckbox</text>
+  <text x="380" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Одна фабрика выдаёт согласованный набор продуктов одной «темы»</text>
+</svg>

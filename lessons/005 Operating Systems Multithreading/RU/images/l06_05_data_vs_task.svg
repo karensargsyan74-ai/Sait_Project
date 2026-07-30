@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img">
+  <rect width="760" height="280" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Data-parallel vs Task-parallel</text>
+  <rect x="40" y="60" width="320" height="160" rx="12" fill="#1450d1"/>
+  <text x="200" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Data-parallel</text>
+  <text x="200" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">одна операция</text>
+  <text x="200" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">на кусках массива</text>
+  <text x="200" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#fff">stream / fork-join</text>
+  <rect x="400" y="60" width="320" height="160" rx="12" fill="#0e2a63"/>
+  <text x="560" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Task-parallel</text>
+  <text x="560" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">разные задачи</text>
+  <text x="560" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">одновременно</text>
+  <text x="560" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#fff">CompletableFuture</text>
+  <text x="380" y="255" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Выбор модели зависит от того, что можно независимо разделить</text>
+</svg>

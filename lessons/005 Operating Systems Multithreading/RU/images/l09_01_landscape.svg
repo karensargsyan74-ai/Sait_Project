@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Современный ландшафт concurrency в Java</text>
+  <rect x="30" y="55" width="160" height="160" rx="10" fill="#1450d1"/>
+  <text x="110" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Executor</text>
+  <text x="110" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">+ Future</text>
+  <text x="110" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">база JDK</text>
+  <rect x="210" y="55" width="160" height="160" rx="10" fill="#0e2a63"/>
+  <text x="290" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Completable</text>
+  <text x="290" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Future</text>
+  <text x="290" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">композиция</text>
+  <rect x="390" y="55" width="160" height="160" rx="10" fill="#2f6fed"/>
+  <text x="470" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Reactive</text>
+  <text x="470" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Streams</text>
+  <text x="470" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">backpressure</text>
+  <rect x="570" y="55" width="160" height="160" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="650" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">Virtual</text>
+  <text x="650" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">Threads</text>
+  <text x="650" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">Java 21+</text>
+  <text x="380" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Один стек инструментов — разные задачи и trade-off</text>
+</svg>

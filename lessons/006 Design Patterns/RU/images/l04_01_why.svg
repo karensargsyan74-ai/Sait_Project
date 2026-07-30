@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Зачем поведенческие паттерны</text>
+  <rect x="40" y="55" width="300" height="180" rx="12" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="190" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#c0392b">Жёсткое поведение</text>
+  <text x="70" y="135" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">if/switch на все случаи</text>
+  <text x="70" y="160" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">сильная связанность</text>
+  <text x="70" y="185" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">сложно менять алгоритм</text>
+  <rect x="420" y="55" width="300" height="180" rx="12" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="570" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1450d1">Гибкое взаимодействие</text>
+  <text x="450" y="135" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">сменные стратегии</text>
+  <text x="450" y="160" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">события и команды</text>
+  <text x="450" y="185" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">распределение ролей</text>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Behavioral: как объекты общаются и распределяют обязанности</text>
+</svg>

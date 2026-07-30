@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Последовательно vs параллельно</text>
+  <text x="190" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">1 поток</text>
+  <rect x="40" y="75" width="100" height="40" rx="6" fill="#1450d1"/>
+  <text x="90" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#fff">A</text>
+  <rect x="150" y="75" width="100" height="40" rx="6" fill="#1450d1"/>
+  <text x="200" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#fff">B</text>
+  <rect x="260" y="75" width="100" height="40" rx="6" fill="#1450d1"/>
+  <text x="310" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#fff">C</text>
+  <text x="190" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">время = A+B+C</text>
+  <text x="570" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">3 ядра</text>
+  <rect x="420" y="75" width="100" height="40" rx="6" fill="#0e2a63"/>
+  <text x="470" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#fff">A</text>
+  <rect x="540" y="75" width="100" height="40" rx="6" fill="#2f6fed"/>
+  <text x="590" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#fff">B</text>
+  <rect x="660" y="75" width="80" height="40" rx="6" fill="#1450d1"/>
+  <text x="700" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#fff">C</text>
+  <text x="570" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">время ≈ max(A,B,C)</text>
+  <text x="380" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Параллелизм работает, когда задачи независимы и есть свободные ядра</text>
+  <text x="380" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">Иначе накладные расходы на разбиение/сбор могут съесть выигрыш</text>
+</svg>

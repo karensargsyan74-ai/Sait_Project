@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Прерывание потока (interrupt)</text>
+  <rect x="60" y="70" width="220" height="140" rx="12" fill="#1450d1"/>
+  <text x="170" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Управляющий</text>
+  <text x="170" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">t.interrupt()</text>
+  <path d="M290 140 H370" stroke="#c0392b" stroke-width="3"/>
+  <polygon points="370,133 388,140 370,147" fill="#c0392b"/>
+  <text x="330" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#c0392b">флаг</text>
+  <rect x="400" y="70" width="300" height="140" rx="12" fill="#0e2a63"/>
+  <text x="550" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Рабочий поток</text>
+  <text x="550" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">isInterrupted()</text>
+  <text x="550" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">или InterruptedException</text>
+  <text x="550" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#fff">корректно завершается</text>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">interrupt — кооперативная отмена, не принудительный kill</text>
+</svg>
