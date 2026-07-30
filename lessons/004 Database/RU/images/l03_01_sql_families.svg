@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Семейства команд SQL</text>
+  <rect x="30" y="60" width="130" height="160" rx="12" fill="#1450d1"/>
+  <text x="95" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">DDL</text>
+  <text x="95" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">CREATE</text>
+  <text x="95" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">ALTER</text>
+  <text x="95" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">DROP</text>
+  <text x="95" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#fff">схема</text>
+  <rect x="175" y="60" width="130" height="160" rx="12" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="240" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">DQL</text>
+  <text x="240" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">SELECT</text>
+  <text x="240" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">чтение</text>
+  <rect x="320" y="60" width="130" height="160" rx="12" fill="#0e2a63"/>
+  <text x="385" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">DML</text>
+  <text x="385" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">INSERT</text>
+  <text x="385" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">UPDATE</text>
+  <text x="385" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">DELETE</text>
+  <text x="385" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#fff">данные</text>
+  <rect x="465" y="60" width="130" height="160" rx="12" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="530" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">DCL</text>
+  <text x="530" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">GRANT</text>
+  <text x="530" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">REVOKE</text>
+  <text x="530" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">права</text>
+  <rect x="610" y="60" width="120" height="160" rx="12" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="670" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">TCL</text>
+  <text x="670" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">BEGIN</text>
+  <text x="670" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">COMMIT</text>
+  <text x="670" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">ROLLBACK</text>
+  <text x="380" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Один язык — разные задачи: схема, чтение, изменение, доступ, транзакции</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Когда что выбирать (эвристика)</text>
+  <rect x="30" y="50" width="340" height="210" rx="12" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="200" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1450d1">Реляционная СУБД</text>
+  <text x="55" y="120" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">• сложные связи и отчёты</text>
+  <text x="55" y="145" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">• строгие транзакции ACID</text>
+  <text x="55" y="170" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">• единая правда + FK</text>
+  <text x="55" y="195" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">• ad-hoc SQL аналитика</text>
+  <text x="55" y="225" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">• зрелые инструменты</text>
+  <rect x="390" y="50" width="340" height="210" rx="12" fill="#0e2a63"/>
+  <text x="560" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">NoSQL / спецхранилище</text>
+  <text x="415" y="120" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">• документ ≈ ответ API</text>
+  <text x="415" y="145" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">• кэш / сессии / очереди</text>
+  <text x="415" y="170" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">• огромный write scale</text>
+  <text x="415" y="195" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">• графовые обходы</text>
+  <text x="415" y="225" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">• гибкая эволюция схемы</text>
+</svg>

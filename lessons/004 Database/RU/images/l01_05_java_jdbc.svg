@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="t5">
+  <title id="t5">Java как клиент СУБД</title>
+  <rect width="760" height="260" fill="#f4f8ff"/>
+  <rect x="50" y="70" width="220" height="120" rx="14" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="160" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Java-приложение</text>
+  <text x="160" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">JDBC / драйвер</text>
+  <rect x="490" y="70" width="220" height="120" rx="14" fill="#1450d1"/>
+  <text x="600" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">СУБД</text>
+  <text x="600" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">принимает SQL</text>
+  <defs><marker id="a5" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1450d1"/></marker></defs>
+  <line x1="280" y1="110" x2="475" y2="110" stroke="#1450d1" stroke-width="3" marker-end="url(#a5)"/>
+  <text x="380" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#1450d1">запрос</text>
+  <line x1="475" y1="150" x2="280" y2="150" stroke="#0e2a63" stroke-width="3" marker-end="url(#a5)"/>
+  <text x="380" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#0e2a63">результат</text>
+</svg>

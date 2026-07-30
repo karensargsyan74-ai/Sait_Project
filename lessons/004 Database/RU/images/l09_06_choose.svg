@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Как выбирать СУБД: чеклист</text>
+  <rect x="60" y="55" width="640" height="200" rx="12" fill="#fff" stroke="#1450d1" stroke-width="2"/>
+  <text x="100" y="95" font-family="Arial, sans-serif" font-size="14" fill="#0e2a63">1. Модель данных и транзакции (SQL/ACID vs спецхранилище)</text>
+  <text x="100" y="125" font-family="Arial, sans-serif" font-size="14" fill="#0e2a63">2. Нагрузка: OLTP / аналитика / смешанная</text>
+  <text x="100" y="155" font-family="Arial, sans-serif" font-size="14" fill="#0e2a63">3. Операционка: команда, облако, лицензии, мониторинг</text>
+  <text x="100" y="185" font-family="Arial, sans-serif" font-size="14" fill="#0e2a63">4. Экосистема: драйверы Java, миграции, ORM, найм</text>
+  <text x="100" y="215" font-family="Arial, sans-serif" font-size="14" fill="#0e2a63">5. Ограничения: compliance, vendor lock-in, TCO</text>
+  <text x="380" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">Для большинства Java-сервисов старт: PostgreSQL или зрелый managed SQL</text>
+</svg>

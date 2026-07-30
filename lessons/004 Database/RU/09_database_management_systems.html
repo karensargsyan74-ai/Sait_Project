@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Management Systems — Lesson 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 4: Базы данных</h1>
+      <h2>Системы управления базами данных<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Database Management Systems</span></h2>
+
+<p>Мы прошли путь от «зачем БД» до SQL, моделирования, транзакций, индексов, VIEW/процедур и NoSQL. Заключительный урок модуля смотрит на <strong>СУБД как продукт и систему</strong>: из каких частей она состоит, чем отличаются популярные движки, как обеспечивают надёжность и по каким критериям их выбирают в Java-проектах.</p>
+<p>База данных — это данные. СУБД — программа (и экосистема), которая эти данные хранит, защищает, обслуживает запросы и даёт инструменты администраторам и разработчикам.</p>
+<hr />
+
+<h3>9.1. СУБД: повторение с высоты модуля</h3>
+<p>СУБД отвечает за:</p>
+<ul>
+<li>хранение и извлечение данных;</li>
+<li>язык запросов (чаще SQL) и оптимизацию планов;</li>
+<li>целостность, транзакции, конкурентный доступ;</li>
+<li>безопасность (пользователи, роли, шифрование);</li>
+<li>резервное копирование, восстановление, репликацию;</li>
+<li>каталог метаданных (схемы, статистика, права).</li>
+</ul>
+<p>Разработчик видит JDBC URL и SQL. Под капотом — сложный сервер с процессами, памятью и файлами на диске.</p>
+<hr />
+
+<h3>9.2. Архитектура: основные слои</h3>
+<figure class="figure">
+  <img src="images/l09_01_dbms_layers.svg" alt="Слои СУБД">
+  <figcaption>Рис. 1. Упрощённая вертикаль: клиент → запросы → память → диск и журнал.</figcaption>
+</figure>
+
+<p><strong>Буферный пул</strong> держит страницы данных в RAM: повторные чтения дешевле. <strong>Фоновые процессы</strong> пишут грязные страницы, собирают мусор версий (vacuum), создают чекпоинты. Понимание «СУБД живёт памятью и журналом» помогает читать метрики и не удивляться, почему после рестарта «всё медленно прогревается».</p>
+<hr />
+
+<h3>9.3. Путь запроса</h3>
+<figure class="figure">
+  <img src="images/l09_02_query_path.svg" alt="Parse plan execute">
+  <figcaption>Рис. 2. SQL проходит разбор, оптимизацию и исполнение — отсюда роль статистики и EXPLAIN.</figcaption>
+</figure>
+
+<p>Оптимизатор оценивает стоимость вариантов (какой индекс, в каком порядке JOIN). Плохая статистика → плохой план → «внезапно» медленный запрос после роста таблицы. Отсюда привычка: при инцидентах смотреть план, а не только Java-стек.</p>
+<hr />
+
+<h3>9.4. Журнал и прочность</h3>
+<figure class="figure">
+  <img src="images/l09_03_wal.svg" alt="WAL и COMMIT">
+  <figcaption>Рис. 3. Идея write-ahead log: сначала журнал, потом (асинхронно) страницы данных — основа Durability.</figcaption>
+</figure>
+
+<p>Разные СУБД называют механизм по-разному (WAL, redo log), смысл общий: после COMMIT система может восстановить состояние, даже если страницы данных ещё не все сброшены на диск. Отсюда требования к надёжному хранилищу журнала и настройки синхронности (сколько ждать fsync).</p>
+<hr />
+
+<h3>9.5. Каталог и администрирование</h3>
+<p>В системных схемах (<code>information_schema</code>, <code>pg_catalog</code>…) СУБД хранит описания таблиц, индексов, прав, статистики. DBA и инструменты миграций читают этот каталог. Права: роли, GRANT/REVOKE, иногда row-level security. Разделение учёток приложения (минимальные права) и админа — базовая гигиена.</p>
+<hr />
+
+<h3>9.6. Ландшафт популярных СУБД</h3>
+<figure class="figure">
+  <img src="images/l09_04_landscape.svg" alt="Популярные СУБД">
+  <figcaption>Рис. 4. Ориентиры рынка; выбор зависит от контекста, а не от «рейтинга на сайте».</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>СУБД</th><th>Краткая характеристика</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>PostgreSQL</strong></td><td>Мощный открытый SQL, расширения, JSON, зрелая экосистема для Java</td></tr>
+<tr><td><strong>MySQL / MariaDB</strong></td><td>Классика веб-стека; InnoDB даёт транзакции и FK</td></tr>
+<tr><td><strong>SQL Server</strong></td><td>Сильна в экосистеме Microsoft, BI, .NET; есть Linux/контейнеры</td></tr>
+<tr><td><strong>Oracle</strong></td><td>Enterprise-функции, стоимость лицензий, крупный legacy</td></tr>
+<tr><td><strong>SQLite</strong></td><td>Встраиваемая БД в файле: мобильные, тесты, локальные утилиты</td></tr>
+<tr><td><strong>Managed (RDS, Cloud SQL…)</strong></td><td>Тот же движок, но бэкапы/патчи/HA часто «из коробки»</td></tr>
+</tbody>
+</table>
+<p>NoSQL-системы из урока 8 — тоже СУБД своего класса; здесь акцент на классических серверах, с которыми Java-разработчик сталкивается чаще всего в CRUD/OLTP.</p>
+<hr />
+
+<h3>9.7. Бэкапы и высокая доступность</h3>
+<figure class="figure">
+  <img src="images/l09_05_backup_ha.svg" alt="Backup и HA">
+  <figcaption>Рис. 5. Два столпа эксплуатации: уметь восстановиться и переживать отказ узла.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Backup:</strong> логический (dump) и/или физический; инкременты; point-in-time recovery по журналу.</li>
+<li><strong>Правило:</strong> бэкап без регулярного теста restore почти бесполезен.</li>
+<li><strong>Репликация:</strong> standby для failover; read-replica для чтения (с лагом).</li>
+<li><strong>RPO/RTO:</strong> сколько данных можно потерять и как быстро поднять сервис — требования бизнеса, не «настройки по умолчанию».</li>
+</ul>
+<hr />
+
+<h3>9.8. Роли: разработчик и DBA</h3>
+<p>В небольших командах роли смешиваются. Условно:</p>
+<ul>
+<li><strong>разработчик:</strong> схема (миграции), запросы, индексы под use case, транзакции в коде;</li>
+<li><strong>DBA / платформа:</strong> железо/облако, патчи, бэкапы, репликация, мониторинг, capacity.</li>
+</ul>
+<p>Конфликт «новые индексы vs нагрузка записи» решается совместно: метрики, EXPLAIN, нагрузка на staging.</p>
+<hr />
+
+<h3>9.9. Как выбирать СУБД</h3>
+<figure class="figure">
+  <img src="images/l09_06_choose.svg" alt="Чеклист выбора СУБД">
+  <figcaption>Рис. 6. Чеклист: модель данных, нагрузка, операционка, экосистема, ограничения.</figcaption>
+</figure>
+
+<p>Для типичного backend на Java разумный default — <strong>PostgreSQL</strong> (или managed-эквивалент): SQL, транзакции, JSON при необходимости, понятный найм и документация. Менять движок «потому что статья в блоге» дорого: драйверы, SQL-диалект, операции, навыки команды.</p>
+<hr />
+
+<h3>9.10. Java и эксплуатация рядом</h3>
+<pre><code>jdbc:postgresql://host:5432/mydb
+jdbc:mysql://host:3306/mydb</code></pre>
+<p>Пул соединений (HikariCP), таймауты, миграции (Flyway/Liquibase), наблюдаемость (медленные запросы, deadlocks) — часть работы с СУБД не менее важная, чем знание SELECT. СУБД в Docker для разработки ≠ прод: объёмы, WAL, бэкапы и параметры памяти другие.</p>
+<hr />
+
+<h3>9.11. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Shared-nothing vs shared-storage</strong> кластеры, quorum, split-brain.</p>
+<p><strong>2. Синхронная vs асинхронная репликация</strong> — компромисс latency и RPO.</p>
+<p><strong>3. Connection storms</strong> при рестарте приложения; PgBouncer и лимиты <code>max_connections</code>.</p>
+<p><strong>4. Мультитенантность:</strong> схема на тенанта vs row-level vs отдельные БД.</p>
+<p><strong>5. Стоимость облака:</strong> IOPS, storage class, egress; «маленький инстанс» с огромным диском и случайным I/O.</p>
+<p><strong>6. Смена major-версии</strong> СУБД — проект с регрессионными тестами планов запросов.</p>
+<hr />
+
+<h3>9.12. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>DBMS / СУБД</td><td>Система управления базами данных</td></tr>
+<tr><td>Query optimizer</td><td>Компонент выбора плана выполнения</td></tr>
+<tr><td>Buffer pool</td><td>Кэш страниц данных в памяти</td></tr>
+<tr><td>WAL / redo log</td><td>Журнал для прочности и восстановления</td></tr>
+<tr><td>Catalog / information_schema</td><td>Метаданные объектов БД</td></tr>
+<tr><td>Backup / PITR</td><td>Резервная копия / восстановление на момент времени</td></tr>
+<tr><td>Replication / failover</td><td>Копии узлов / переключение при отказе</td></tr>
+<tr><td>RPO / RTO</td><td>Допустимая потеря данных / время восстановления</td></tr>
+<tr><td>Managed database</td><td>СУБД как облачный сервис</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>9.13. Краткое резюме модуля 4</h3>
+<ul>
+<li>СУБД хранит данные и даёт язык, целостность, транзакции и инструменты эксплуатации.</li>
+<li>Внутри: разбор SQL, оптимизатор, буферы, журнал, фоновые процессы.</li>
+<li>Популярные движки отличаются экосистемой и моделью лицензирования; для Java часто стартуют с PostgreSQL.</li>
+<li>Надёжность = проверенные бэкапы + продуманная репликация/HA под RPO/RTO.</li>
+<li>Выбор СУБД — инженерное и организационное решение, не только «фичи из маркетинга».</li>
+</ul>
+<p>Модуль «Базы данных» связал модель и SQL с тем, как это живёт в реальных системах. Дальше — соседние темы курса: ОС и многопоточность (как процессы делят ресурсы) и, параллельно в практике, углубление JDBC/JPA на выбранной СУБД.</p>
+
+      <div class="next-topic">
+        <em>Следующий модуль:</em> <strong>Operating Systems &amp; Multithreading</strong> — процессы, потоки и то, как программа делит время CPU и память на фоне работы с БД и сетью.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,19 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="t1">
-  <title id="t1">!B5: TCP/IP C?@>IQ==></title>
+  <title id="t1">Стек TCP/IP</title>
   <rect width="760" height="340" fill="#f4f8ff"/>
   <rect x="80" y="24" width="600" height="64" rx="12" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
-  <text x="380" y="52" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0e2a63">Application  HTTP, DNS, SMTP&</text>
-  <text x="380" y="72" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5768">A<KA; 4;O ?@8;>65=89</text>
-
+  <text x="380" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0e2a63">Application — HTTP, DNS, SMTP…</text>
+  <text x="380" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">Слой для приложений</text>
   <rect x="80" y="100" width="600" height="64" rx="12" fill="#e8f0fe" stroke="#2f6fed" stroke-width="2"/>
-  <text x="380" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0e2a63">Transport  TCP / UDP</text>
-  <text x="380" y="148" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5768">?>@BK, =04Q6=>ABL 8;8 A:>@>ABL</text>
-
+  <text x="380" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0e2a63">Transport — TCP / UDP</text>
+  <text x="380" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">Порты, надёжность или скорость</text>
   <rect x="80" y="176" width="600" height="64" rx="12" fill="#1450d1"/>
-  <text x="380" y="204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Internet  IP</text>
-  <text x="380" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#dbe7ff">04@5A0F8O 8 <0@H@CB870F8O ?0:5B>2</text>
-
+  <text x="380" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Internet — IP</text>
+  <text x="380" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">Адресация и маршрутизация пакетов</text>
   <rect x="80" y="252" width="600" height="64" rx="12" fill="#0e2a63"/>
-  <text x="380" y="280" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Link  Ethernet, WiFi&</text>
-  <text x="380" y="300" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#dbe7ff">D878G5A:0O / :0=0;L=0O 4>AB02:0</text>
+  <text x="380" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Link — Ethernet, Wi‑Fi…</text>
+  <text x="380" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">Физическая / канальная доставка</text>
 </svg>

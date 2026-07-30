@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indexes — Lesson 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 4: Базы данных</h1>
+      <h2>Индексы<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Indexes</span></h2>
+
+<p>Транзакции делают изменения надёжными. Индексы делают <strong>поиск</strong> быстрым. Без индекса СУБД часто вынуждена просматривать большую часть таблицы; с правильным индексом она переходит почти сразу к нужным строкам.</p>
+<p>Цель урока — понять, что такое индекс, зачем B-Tree, как работают составные индексы, какую цену платят за запись и когда индекс вреден. Это фундамент для чтения <code>EXPLAIN</code> и споров «почему на проде медленно».</p>
+<hr />
+
+<h3>6.1. Проблема: полный перебор</h3>
+<figure class="figure">
+  <img src="images/l06_01_scan_vs_index.svg" alt="Seq Scan против Index Scan">
+  <figcaption>Рис. 1. Seq Scan читает много лишнего; Index Scan идёт по структуре ключей.</figcaption>
+</figure>
+
+<pre><code>SELECT * FROM students WHERE email = 'a@ex.com';</code></pre>
+<p>Без индекса по <code>email</code> СУБД может проверить каждую строку (sequential scan). На миллионах строк это дорого по I/O и CPU. Индекс превращает поиск в логарифмический (для типичного B-Tree) путь к нужным страницам данных.</p>
+<hr />
+
+<h3>6.2. Что такое индекс</h3>
+<figure class="figure">
+  <img src="images/l06_02_what_index.svg" alt="Индекс отдельно от таблицы">
+  <figcaption>Рис. 2. Индекс — вспомогательная структура: упорядоченные ключи и ссылки на строки таблицы.</figcaption>
+</figure>
+
+<p>Аналогия — оглавление книги: вы не листаете все страницы, а смотрите указатель. Индекс:</p>
+<ul>
+<li>хранится <strong>отдельно</strong> от основной кучи/страниц таблицы (детали зависят от СУБД);</li>
+<li>содержит значения индексируемых столбцов + указатели на строки (или на другие уровни индекса);</li>
+<li>поддерживается СУБД при INSERT/UPDATE/DELETE автоматически.</li>
+</ul>
+<p>Индекс <em>не заменяет</em> таблицу и не обязан содержать все столбцы (хотя covering-индексы близки к этому).</p>
+<hr />
+
+<h3>6.3. B-Tree — рабочая лошадка</h3>
+<figure class="figure">
+  <img src="images/l06_03_btree.svg" alt="Идея B-Tree">
+  <figcaption>Рис. 3. B-Tree держит ключи упорядоченными и сбалансированными — удобно для равенства и диапазонов.</figcaption>
+</figure>
+
+<p>В PostgreSQL, MySQL InnoDB, SQL Server и большинстве OLTP-систем индекс по умолчанию — <strong>B-Tree</strong> (или близкий B+Tree). Он хорошо отвечает на:</p>
+<ul>
+<li><code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>;</li>
+<li>префиксный <code>LIKE 'abc%'</code> (но не <code>LIKE '%abc'</code>);</li>
+<li><code>ORDER BY</code> по ключу индекса (иногда без отдельной сортировки).</li>
+</ul>
+<p>Другие типы (Hash, GiST, GIN, Bitmap…) нужны для спецзадач: полнотекст, JSON, геоданные. Сначала освойте B-Tree.</p>
+<hr />
+
+<h3>6.4. Какие индексы появляются «сами»</h3>
+<ul>
+<li><strong>PRIMARY KEY</strong> — почти всегда даёт уникальный индекс (и кластеризацию в InnoDB).</li>
+<li><strong>UNIQUE</strong> — уникальный индекс для ограничения и быстрого поиска.</li>
+<li><strong>FOREIGN KEY</strong> — в некоторых СУБД индекс по FK <em>не</em> создаётся автоматически (PostgreSQL); его часто добавляют вручную, потому что JOIN и каскады по FK любят индекс на стороне «многих».</li>
+</ul>
+<pre><code>CREATE INDEX idx_students_email ON students (email);
+CREATE UNIQUE INDEX idx_students_email_uq ON students (email);
+CREATE INDEX idx_students_group ON students (group_id);</code></pre>
+<hr />
+
+<h3>6.5. Селективность: не каждый столбец достоин индекса</h3>
+<p><strong>Селективность</strong> — насколько хорошо значение отличает строки. <code>email</code> почти уникален — отличный кандидат. Столбец <code>is_active</code>, где 95% строк <code>true</code>, для запроса «все активные» почти не помогает: СУБД всё равно прочитает почти всю таблицу, Seq Scan может быть дешевле.</p>
+<p>Правило большого пальца: индексируйте то, чем <em>часто фильтруют или соединяют</em>, и что достаточно избирательно. Редкие запросы на огромном индексе не окупаются.</p>
+<hr />
+
+<h3>6.6. Составные индексы</h3>
+<figure class="figure">
+  <img src="images/l06_04_composite.svg" alt="Левый префикс составного индекса">
+  <figcaption>Рис. 4. Индекс (a, b, c) помогает запросам, начинающимся с a; «дырка» слева обычно ломает использование.</figcaption>
+</figure>
+
+<pre><code>CREATE INDEX idx_orders_customer_created
+  ON orders (customer_id, created_at);</code></pre>
+<p>Такой индекс хорош для:</p>
+<ul>
+<li><code>WHERE customer_id = ?</code>;</li>
+<li><code>WHERE customer_id = ? AND created_at &gt;= ?</code>;</li>
+<li>сортировки заказов клиента по дате.</li>
+</ul>
+<p>Запрос только по <code>created_at</code> этот индекс, как правило, <em>не</em> использует эффективно. Порядок столбцов проектируйте под реальные WHERE/JOIN, а не «все поля подряд».</p>
+<hr />
+
+<h3>6.7. Цена индексов</h3>
+<figure class="figure">
+  <img src="images/l06_05_tradeoff.svg" alt="Чтение быстрее запись медленнее">
+  <figcaption>Рис. 5. Каждый индекс ускоряет часть SELECT и замедляет изменение данных.</figcaption>
+</figure>
+
+<p>При каждой записи СУБД обновляет таблицу <em>и</em> затронутые индексы. Следствия:</p>
+<ul>
+<li>больше места на диске;</li>
+<li>медленнее INSERT/UPDATE/DELETE;</li>
+<li>дольше обслуживание (rebuild, vacuum, статистика).</li>
+</ul>
+<p>«Индекс на каждый столбец» — антипаттерн. Лучше несколько узких индексов под горячие запросы.</p>
+<hr />
+
+<h3>6.8. Когда создавать — и когда нет</h3>
+<figure class="figure">
+  <img src="images/l06_06_when.svg" alt="Когда индекс уместен">
+  <figcaption>Рис. 6. Ориентир для решения «нужен ли ещё один индекс».</figcaption>
+</figure>
+
+<p>Дополнительно:</p>
+<ul>
+<li>на очень маленьких таблицах Seq Scan часто быстрее любого индекса;</li>
+<li>функции в WHERE (<code>WHERE LOWER(email) = …</code>) могут не использовать обычный индекс — нужен functional/expression index;</li>
+<li>ведущий <code>%</code> в <code>LIKE</code> B-Tree не спасает.</li>
+</ul>
+<hr />
+
+<h3>6.9. EXPLAIN: проверка, а не гадание</h3>
+<pre><code>EXPLAIN ANALYZE
+SELECT * FROM students WHERE email = 'a@ex.com';</code></pre>
+<p>Смотрите, есть ли <code>Index Scan</code> / <code>Index Only Scan</code> или внезапный <code>Seq Scan</code> на большой таблице. Планировщик опирается на <strong>статистику</strong>; устаревшая статистика → плохие планы. После крупных загрузок данных имеет смысл обновить статистику (в PostgreSQL — <code>ANALYZE</code>).</p>
+<hr />
+
+<h3>6.10. Связь с Java</h3>
+<p>В JPA/Hibernate:</p>
+<ul>
+<li><code>@Index</code> / <code>@Table(indexes=…)</code> описывают желаемые индексы в DDL;</li>
+<li>ленивые коллекции и N+1 часто бьют по БД сильнее, чем «не тот индекс» — смотрите оба слоя;</li>
+<li>параметризованные запросы помогают переиспользовать планы; но сам план зависит от селективности значений.</li>
+</ul>
+<p>Оптимизацию начинайте с медленного SQL и <code>EXPLAIN</code>, а не с перебора аннотаций наугад.</p>
+<hr />
+
+<h3>6.11. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Covering / Index Only Scan.</strong> Если все нужные столбцы есть в индексе, СУБД может не ходить в кучу таблицы.</p>
+<p><strong>2. Partial index.</strong> <code>WHERE deleted_at IS NULL</code> — индекс только по «живым» строкам: меньше размер, выше полезность.</p>
+<p><strong>3. Expression index.</strong> Индекс по <code>(LOWER(email))</code> под регистронезависимый поиск.</p>
+<p><strong>4. Кластеризация.</strong> В InnoDB данные кластеризованы по PK; вторичные индексы ссылаются на PK. Длинный UUID как PK может раздувать все вторичные индексы.</p>
+<p><strong>5. Фрагментация и обслуживание.</strong> Частые обновления ключей → раздувание; периодический rebuild/reindex по политике СУБД.</p>
+<p><strong>6. Блокировки при создании.</strong> <code>CREATE INDEX CONCURRENTLY</code> (PostgreSQL) и онлайн-индексы в других СУБД — тема прод-миграций без даунтайма.</p>
+<hr />
+
+<h3>6.12. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Index</td><td>Вспомогательная структура для ускорения поиска</td></tr>
+<tr><td>B-Tree / B+Tree</td><td>Основной тип индекса в OLTP</td></tr>
+<tr><td>Seq Scan / Index Scan</td><td>Полный перебор / поиск по индексу</td></tr>
+<tr><td>Selectivity</td><td>Насколько значение отличает строки</td></tr>
+<tr><td>Composite index</td><td>Индекс по нескольким столбцам</td></tr>
+<tr><td>Leftmost prefix</td><td>Правило использования составного индекса</td></tr>
+<tr><td>Covering index</td><td>Индекс, достаточный для ответа без таблицы</td></tr>
+<tr><td>EXPLAIN</td><td>План выполнения запроса</td></tr>
+<tr><td>Partial / expression index</td><td>Частичный / по выражению</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>6.13. Краткое резюме</h3>
+<ul>
+<li>Индекс ускоряет фильтры, JOIN и часть сортировок ценой места и замедления записи.</li>
+<li>B-Tree — базовый выбор для равенства и диапазонов.</li>
+<li>Составной индекс работает с левого префикса; порядок столбцов критичен.</li>
+<li>Низкая селективность и «индекс на всё» часто вредят.</li>
+<li>Решения проверяйте через EXPLAIN на реальных объёмах и статистике.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Views and Stored Procedures</strong> — представления, процедуры и функции: когда выносить логику в СУБД, а когда оставлять в приложении.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

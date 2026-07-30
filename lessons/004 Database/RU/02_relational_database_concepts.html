@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relational Database Concepts — Lesson 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 4: Базы данных</h1>
+      <h2>Реляционная модель данных<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Relational Database Concepts</span></h2>
+
+<p>В уроке 1 мы поняли, зачем нужна СУБД и что такое таблица «на пальцах». Теперь — сердце большинства бизнес-систем на Java: <strong>реляционная модель</strong>. Здесь данные живут в связанных таблицах, а не в одной гигантской «простыне». Цель урока — чтобы вы уверенно оперировали понятиями отношение, ключ, внешний ключ, кардинальность и целостность — как в учебнике, а не по шпаргалке на два абзаца.</p>
+<p>SQL-синтаксис (<code>SELECT</code>, <code>JOIN</code>…) — следующий урок. Здесь важнее <em>смысл модели</em>: что именно мы моделируем и какими правилами это скрепляем.</p>
+<hr />
+
+<h3>2.1. Откуда взялась реляционная модель</h3>
+<p>В 1970 году Эдгар Кодд предложил хранить данные как <strong>отношения (relations)</strong> — математические множества кортежей — и манипулировать ими через операции реляционной алгебры. Практический результат: таблицы, ключи, язык запросов SQL и независимость приложения от физического расположения байтов на диске.</p>
+<p>Идея победила, потому что:</p>
+<ul>
+<li>данные структурированы и предсказуемы;</li>
+<li>связи выражаются явно (через ключи), а не копированием одних и тех же полей повсюду;</li>
+<li>СУБД может проверять правила целостности;</li>
+<li>один и тот же набор таблиц обслуживает много разных запросов и приложений.</li>
+</ul>
+<hr />
+
+<h3>2.2. Отношение, кортеж, атрибут, домен</h3>
+<figure class="figure">
+  <img src="images/l02_01_relation.svg" alt="Таблица students как отношение">
+  <figcaption>Рис. 1. Отношение на практике выглядит как таблица: атрибуты — столбцы, кортежи — строки.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Термин Кодда</th><th>Практика SQL</th><th>Смысл</th></tr>
+</thead>
+<tbody>
+<tr><td>Relation (отношение)</td><td>Table</td><td>Набор строк одной структуры</td></tr>
+<tr><td>Tuple (кортеж)</td><td>Row</td><td>Одна запись</td></tr>
+<tr><td>Attribute (атрибут)</td><td>Column</td><td>Поле / столбец</td></tr>
+<tr><td>Domain (домен)</td><td>тип + ограничения</td><td>Множество допустимых значений столбца</td></tr>
+<tr><td>Degree</td><td>число столбцов</td><td>«Ширина» отношения</td></tr>
+<tr><td>Cardinality</td><td>число строк</td><td>«Высота» отношения (в другой смысле — ещё и мощность связи)</td></tr>
+</tbody>
+</table>
+<p><strong>Важно:</strong> в строгой теории отношение — <em>множество</em> (дубликатов нет). В реальном SQL таблицы допускают одинаковые строки, пока вы сами не запретите это ключами/`DISTINCT`. Поэтому на практике мы всегда проектируем так, чтобы у строки был явный идентификатор.</p>
+<hr />
+
+<h3>2.3. Первичный ключ и кандидаты в ключи</h3>
+<figure class="figure">
+  <img src="images/l02_02_keys.svg" alt="Primary key, unique и foreign key">
+  <figcaption>Рис. 2. PK однозначно называет строку; UNIQUE — альтернативный уникальный атрибут; FK — ссылка наружу.</figcaption>
+</figure>
+
+<p><strong>Ключ-кандидат (candidate key)</strong> — минимальный набор атрибутов, который <em>уникально</em> определяет строку. Примеры для студента: <code>student_id</code>, или <code>email</code> (если email обязателен и уникален).</p>
+<p><strong>Первичный ключ (primary key, PK)</strong> — тот кандидат, который мы выбрали «официальным» идентификатором. Свойства на практике:</p>
+<ul>
+<li>уникален;</li>
+<li>не NULL;</li>
+<li>стабилен (плохо менять PK, на который уже ссылаются другие таблицы).</li>
+</ul>
+<p><strong>Суррогатный ключ</strong> — искусственный номер (<code>id SERIAL</code>, UUID), не взятый из жизни. Удобен, когда натуральный ключ длинный, составной или может меняться (ФИО — плохой PK).</p>
+<p><strong>Натуральный ключ</strong> — из предметной области (ISBN книги, ИНН). Иногда уместен, но чаще в приложениях комбинируют: суррогатный PK + UNIQUE на натуральный атрибут.</p>
+<hr />
+
+<h3>2.4. Внешний ключ: как таблицы «связываются»</h3>
+<figure class="figure">
+  <img src="images/l02_03_fk_link.svg" alt="students.group_id ссылается на groups.group_id">
+  <figcaption>Рис. 3. Внешний ключ хранит ссылку на первичный ключ другой таблицы — вместо копирования названия группы в каждую строку студента.</figcaption>
+</figure>
+
+<p><strong>Внешний ключ (foreign key, FK)</strong> — атрибут (или набор), значения которого должны совпадать с PK (или UNIQUE) в родительской таблице — либо быть NULL, если связь необязательна.</p>
+<p>Зачем это нужно:</p>
+<ul>
+<li><strong>нет рассинхрона:</strong> переименовали группу один раз в <code>groups</code> — у всех студентов ссылка осталась верной;</li>
+<li><strong>нет «сирот»:</strong> нельзя поставить <code>group_id = 999</code>, если такой группы нет (при включённом FK);</li>
+<li><strong>понятная модель:</strong> связи читаются из схемы, а не из догадок в Java-коде.</li>
+</ul>
+<p>Поведение при удалении родителя задают правилами: <code>ON DELETE RESTRICT/NO ACTION</code> (запретить), <code>CASCADE</code> (удалить детей), <code>SET NULL</code> (обнулить FK). Выбор — решение предметной области, не «магия СУБД».</p>
+<hr />
+
+<h3>2.5. Кардинальность связей: 1:1, 1:N, M:N</h3>
+<figure class="figure">
+  <img src="images/l02_04_cardinalities.svg" alt="Примеры связей один-к-одному, один-ко-многим и многие-ко-многим">
+  <figcaption>Рис. 4. Три базовых вида связей между сущностями.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Связь</th><th>Смысл</th><th>Как обычно моделируют</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>1 : 1</strong></td><td>Одной записи A соответствует не больше одной B</td><td>PK/FK в одной из таблиц или общий PK</td></tr>
+<tr><td><strong>1 : N</strong></td><td>Одна A — много B</td><td>FK в «многих» (студент → группа)</td></tr>
+<tr><td><strong>M : N</strong></td><td>Много A связано с многими B</td><td>Отдельная таблица-связка (student_course)</td></tr>
+</tbody>
+</table>
+<p><strong>Пример M:N.</strong> Студент посещает много курсов, курс читают много студентов. Таблица <code>enrollments(student_id, course_id, enrolled_at)</code> с PK из пары ключей (или суррогатом + UNIQUE пары) — правильный путь. Пытаться хранить «список курсов через запятую» в одной ячейке — антипаттерн.</p>
+<hr />
+
+<h3>2.6. Целостность данных</h3>
+<figure class="figure">
+  <img src="images/l02_05_integrity.svg" alt="Entity, referential и domain integrity">
+  <figcaption>Рис. 5. Три классических вида целостности, которые держит реляционная СУБД.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Целостность сущности (entity integrity):</strong> у каждой строки есть идентичность; PK не NULL и уникален.</li>
+<li><strong>Ссылочная целостность (referential integrity):</strong> FK не указывает «в никуда».</li>
+<li><strong>Доменная целостность (domain integrity):</strong> значения соответствуют типу и ограничениям (<code>NOT NULL</code>, <code>CHECK</code>, <code>UNIQUE</code>).</li>
+</ul>
+<p>Часть правил можно дублировать в Java, но <strong>правила в БД</strong> защищают и от бага в приложении, и от ручного SQL в консоли, и от второго клиента (отчёт, админка).</p>
+<hr />
+
+<h3>2.7. NULL — не ноль и не пустая строка</h3>
+<p><code>NULL</code> означает «значение неизвестно / неприменимо». Сравнения с NULL в SQL трёхзначны: <code>NULL = NULL</code> не даёт TRUE. Отсюда:</p>
+<ul>
+<li>для поиска «пустых» используют <code>IS NULL</code> / <code>IS NOT NULL</code>;</li>
+<li>агрегаты вроде <code>AVG</code> обычно игнорируют NULL;</li>
+<li>в ключах и обязательных бизнес-поляхях NULL часто запрещают.</li>
+</ul>
+<p>Путать NULL с <code>0</code> или <code>""</code> — частая ошибка проектирования и запросов.</p>
+<hr />
+
+<h3>2.8. Почему не одна широкая таблица</h3>
+<p>Антипаттерн новичка: таблица <code>everything</code> со столбцами <code>student_name, group_title, course1, course2, teacher_phone…</code>.</p>
+<p>Проблемы:</p>
+<ul>
+<li>дублирование (название группы повторяется сотни раз);</li>
+<li>аномалии обновления (переименовали группу — забыли в части строк);</li>
+<li>аномалии вставки/удаления;</li>
+<li>негибкость (третий курс некуда писать).</li>
+</ul>
+<p>Реляционный подход: <strong>сущности в своих таблицах + связи ключами</strong>. Полная теория нормализации — в уроке Data Modeling; уже сейчас принцип ясен: одна правда в одном месте, ссылки — через ключи.</p>
+<hr />
+
+<h3>2.9. Идея соединения (JOIN) без синтаксиса</h3>
+<figure class="figure">
+  <img src="images/l02_06_join_idea.svg" alt="JOIN объединяет students и groups">
+  <figcaption>Рис. 6. Запрос «имя студента и название группы» — это соединение двух отношений по ключу.</figcaption>
+</figure>
+
+<p>Когда данные разнесены по таблицам, ответ на бизнес-вопрос часто требует <strong>соединения</strong>: взять строки из A и B, где <code>A.fk = B.pk</code>. В SQL это <code>JOIN</code> (урок 3). Важно понять заранее: нормализация не «ломает» удобство — она переносит сборку ответа на этап запроса, зато хранение остаётся чистым.</p>
+<hr />
+
+<h3>2.10. Реляционная алгебра (обзор для ориентира)</h3>
+<p>Классические операции (имена встретите в учебниках и оптимизации запросов):</p>
+<ul>
+<li><strong>Selection (σ)</strong> — отбор строк по условию → фильтр <code>WHERE</code>;</li>
+<li><strong>Projection (π)</strong> — выбор столбцов → список в <code>SELECT</code>;</li>
+<li><strong>Join (⋈)</strong> — соединение по условию;</li>
+<li><strong>Union / Difference / Intersection</strong> — операции над множествами строк.</li>
+</ul>
+<p>Планировщик СУБД переписывает ваш SQL в план из таких шагов. Вам как разработчику полезно знать, что «запрос — не магия», а композиция операций над отношениями.</p>
+<hr />
+
+<h3>2.11. Связь с Java</h3>
+<p>В коде вы часто увидите:</p>
+<ul>
+<li>классы-сущности (<code>Student</code>, <code>Group</code>) ≈ таблицы;</li>
+<li>поле <code>Long id</code> ≈ PK;</li>
+<li>поле <code>Long groupId</code> или объект <code>Group group</code> ≈ FK / связь;</li>
+<li>ORM (JPA) описывает <code>@ManyToOne</code>, <code>@OneToMany</code>, <code>@ManyToMany</code> — это кардинальности из этого урока.</li>
+</ul>
+<p>Если модель в голове верная, маппинг в Java становится предсказуемым. Если в БД «каша», никакой Hibernate это красиво не спрячет.</p>
+<hr />
+
+<h3>2.12. Углублённый уровень: для Middle/Senior разработчиков</h3>
+<p><strong>1. Составные ключи.</strong> PK из нескольких столбцов законен (пара в таблице-связке). Суррогат упрощает FK в дочерних таблицах, но составной ключ иногда точнее отражает смысл.</p>
+<p><strong>2. Идентифицирующие vs неидентифицирующие связи.</strong> Иногда PK ребёнка включает FK родителя (сильная зависимость жизненного цикла). Это влияет на каскады и на ER-диаграммы.</p>
+<p><strong>3. Денормализация осознанно.</strong> Иногда дублируют поле ради скорости чтения (кэш названия на заказе). Это компромисс с риском рассинхрона — документируйте и синхронизируйте.</p>
+<p><strong>4. Soft delete.</strong> Флаг <code>deleted_at</code> вместо физического DELETE ломает простые UNIQUE («email свободен?») — нужны частичные индексы / другая стратегия.</p>
+<p><strong>5. Полиморфические ассоциации.</strong> <code>owner_type + owner_id</code> без настоящего FK — гибко в коде, слабо для целостности. Часто лучше отдельные таблицы связей или единый родитель.</p>
+<p><strong>6. Временные и битемпоральные модели.</strong> «Что было верно 1 марта?» требует отдельных приёмов (valid_from/to) — уже не классическая «текущая строка».</p>
+<hr />
+
+<h3>2.13. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Relation / Table</td><td>Отношение / таблица</td></tr>
+<tr><td>Tuple / Row</td><td>Кортеж / строка</td></tr>
+<tr><td>Attribute / Column</td><td>Атрибут / столбец</td></tr>
+<tr><td>Domain</td><td>Допустимые значения атрибута</td></tr>
+<tr><td>Primary Key (PK)</td><td>Главный уникальный идентификатор строки</td></tr>
+<tr><td>Foreign Key (FK)</td><td>Ссылка на ключ другой таблицы</td></tr>
+<tr><td>Candidate / Surrogate key</td><td>Кандидат в ключи / искусственный ключ</td></tr>
+<tr><td>Cardinality 1:1, 1:N, M:N</td><td>Тип связи между сущностями</td></tr>
+<tr><td>Referential integrity</td><td>Ссылочная целостность</td></tr>
+<tr><td>NULL</td><td>Отсутствие значения (неизвестно / неприменимо)</td></tr>
+<tr><td>JOIN</td><td>Соединение таблиц по условию связи</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>2.14. Краткое резюме</h3>
+<ul>
+<li>Реляционная модель хранит данные в отношениях (таблицах) и связывает их ключами.</li>
+<li>PK идентифицирует строку; FK выражает связь и поддерживает ссылочную целостность.</li>
+<li>Связи бывают 1:1, 1:N и M:N (для M:N нужна таблица-связка).</li>
+<li>Целостность сущности, ссылок и домена — правила, которые должна держать СУБД.</li>
+<li>NULL — отдельная семантика; не путать с нулём и пустой строкой.</li>
+<li>Нормальное разбиение на таблицы + JOIN при запросе лучше одной «божественной» таблицы.</li>
+<li>В Java кардинальности отражаются в модели домена и в JPA-аннотациях связей.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>SQL Basics</strong> — язык запросов: SELECT, INSERT, UPDATE, DELETE, фильтры, сортировка и соединения таблиц на практике.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

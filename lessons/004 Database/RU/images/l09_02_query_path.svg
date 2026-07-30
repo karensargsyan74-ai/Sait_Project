@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img">
+  <rect width="760" height="280" fill="#f4f8ff"/>
+  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Путь SQL-запроса внутри СУБД</text>
+  <rect x="30" y="80" width="110" height="70" rx="10" fill="#1450d1"/>
+  <text x="85" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">SQL</text>
+  <path d="M145 115 H175" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="180" y="80" width="110" height="70" rx="10" fill="#1450d1"/>
+  <text x="235" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Parser</text>
+  <text x="235" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">AST</text>
+  <path d="M295 115 H325" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="330" y="80" width="120" height="70" rx="10" fill="#0e2a63"/>
+  <text x="390" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Optimizer</text>
+  <text x="390" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">план</text>
+  <path d="M455 115 H485" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="490" y="80" width="110" height="70" rx="10" fill="#2f6fed"/>
+  <text x="545" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Executor</text>
+  <text x="545" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">операторы</text>
+  <path d="M605 115 H635" stroke="#0e2a63" stroke-width="2"/>
+  <rect x="640" y="80" width="90" height="70" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="685" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">Disk</text>
+  <text x="380" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">EXPLAIN показывает план оптимизатора — мост между SQL и железом</text>
+  <text x="380" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">Статистика таблиц влияет на выбор Index Scan vs Seq Scan</text>
+</svg>

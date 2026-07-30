@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Транзакция = одна логическая единица работы</text>
+  <rect x="80" y="60" width="600" height="180" rx="14" fill="#fff" stroke="#1450d1" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="380" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1450d1">перевод 100: A → B</text>
+  <rect x="120" y="115" width="200" height="70" rx="10" fill="#1450d1"/>
+  <text x="220" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">1. Списать у A</text>
+  <text x="220" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">UPDATE … −100</text>
+  <path d="M340 150 H400" stroke="#0e2a63" stroke-width="2"/>
+  <polygon points="400,143 418,150 400,157" fill="#0e2a63"/>
+  <rect x="430" y="115" width="200" height="70" rx="10" fill="#0e2a63"/>
+  <text x="530" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">2. Зачислить B</text>
+  <text x="530" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">UPDATE … +100</text>
+  <text x="380" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Либо оба шага успешны, либо ни одного — иначе деньги «исчезают»</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Где держать бизнес-логику</text>
+  <rect x="40" y="60" width="320" height="190" rx="12" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="200" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1450d1">В приложении (Java)</text>
+  <text x="70" y="140" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">+ тесты, CI, рефакторинг</text>
+  <text x="70" y="165" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">+ переносимость между СУБД</text>
+  <text x="70" y="190" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">− больше round-trip</text>
+  <rect x="400" y="60" width="320" height="190" rx="12" fill="#0e2a63"/>
+  <text x="560" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">В СУБД (proc/view)</text>
+  <text x="430" y="140" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">+ близко к данным</text>
+  <text x="430" y="165" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">+ единые правила для клиентов</text>
+  <text x="430" y="190" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">− диалект, сложный деплой</text>
+  <text x="380" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">Частый баланс: VIEW/ограничения в БД, оркестрация сценариев — в сервисе</text>
+</svg>

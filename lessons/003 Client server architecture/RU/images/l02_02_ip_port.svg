@@ -1,18 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="t2">
-  <title id="t2">IP-04@5A 8 ?>@B</title>
+  <title id="t2">IP-адрес и порт</title>
   <rect width="760" height="280" fill="#f4f8ff"/>
+  <text x="380" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#0e2a63">Адрес сокета = IP + порт</text>
   <rect x="60" y="90" width="280" height="100" rx="14" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
-  <text x="200" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">IP-04@5A</text>
-  <text x="200" y="158" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1450d1">203.0.113.10</text>
-  <text x="200" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#4b5768">:0:>9 :><?LNB5@ 2 A5B8</text>
-
-  <text x="380" y="145" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#0e2a63">:</text>
-
+  <text x="200" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">IP-адрес</text>
+  <text x="200" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1450d1">203.0.113.10</text>
+  <text x="200" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">какой компьютер в сети</text>
+  <text x="380" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0e2a63">:</text>
   <rect x="420" y="90" width="280" height="100" rx="14" fill="#1450d1"/>
-  <text x="560" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">>@B</text>
-  <text x="560" y="158" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#fff">443</text>
-  <text x="560" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#dbe7ff">:0:0O ?@>3@0<<0 =0 =Q<</text>
-
-  <text x="380" y="50" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0e2a63">4@5A A>:5B0 H IP + ?>@B</text>
-  <text x="380" y="240" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#4b5768">@8<5@: 203.0.113.10:443  HTTPS =0 MB>< E>AB5</text>
+  <text x="560" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">Порт</text>
+  <text x="560" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#fff">443</text>
+  <text x="560" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">какая программа на нём</text>
+  <text x="380" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#4b5768">Пример: 203.0.113.10:443 — HTTPS на этом хосте</text>
 </svg>

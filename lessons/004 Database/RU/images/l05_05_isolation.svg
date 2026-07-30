@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img">
+  <rect width="760" height="320" fill="#f4f8ff"/>
+  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Уровни изоляции (от слабого к строгому)</text>
+  <rect x="80" y="55" width="600" height="44" rx="8" fill="#e8f0fe" stroke="#2f6fed"/>
+  <text x="100" y="82" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e2a63">READ UNCOMMITTED</text>
+  <text x="520" y="82" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">грязные чтения возможны</text>
+  <rect x="80" y="110" width="600" height="44" rx="8" fill="#dbe7ff" stroke="#1450d1"/>
+  <text x="100" y="137" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e2a63">READ COMMITTED</text>
+  <text x="480" y="137" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">часто default (PG, Oracle…)</text>
+  <rect x="80" y="165" width="600" height="44" rx="8" fill="#2f6fed"/>
+  <text x="100" y="192" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">REPEATABLE READ</text>
+  <text x="500" y="192" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">снимок / повтор строк</text>
+  <rect x="80" y="220" width="600" height="44" rx="8" fill="#0e2a63"/>
+  <text x="100" y="247" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">SERIALIZABLE</text>
+  <text x="480" y="247" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">как по очереди</text>
+  <text x="380" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">Строже = безопаснее семантика, но больше блокировок / отказов / цена</text>
+</svg>

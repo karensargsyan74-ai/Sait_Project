@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img">
+  <rect width="760" height="320" fill="#f4f8ff"/>
+  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Нормализация: путь к «одной правде»</text>
+  <rect x="40" y="55" width="200" height="200" rx="12" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="140" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1450d1">1NF</text>
+  <text x="140" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">атомарные</text>
+  <text x="140" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">значения ячеек</text>
+  <text x="140" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">нет списков</text>
+  <text x="140" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">в одной ячейке</text>
+  <path d="M250 155 H280" stroke="#1450d1" stroke-width="3"/>
+  <polygon points="280,148 298,155 280,162" fill="#1450d1"/>
+  <rect x="310" y="55" width="200" height="200" rx="12" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="410" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1450d1">2NF</text>
+  <text x="410" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">нет частичной</text>
+  <text x="410" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">зависимости от</text>
+  <text x="410" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">части составного</text>
+  <text x="410" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">ключа</text>
+  <path d="M520 155 H550" stroke="#1450d1" stroke-width="3"/>
+  <polygon points="550,148 568,155 550,162" fill="#1450d1"/>
+  <rect x="580" y="55" width="140" height="200" rx="12" fill="#0e2a63"/>
+  <text x="650" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">3NF</text>
+  <text x="650" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">нет транзитивных</text>
+  <text x="650" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">зависимостей</text>
+  <text x="650" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">неключевых</text>
+  <text x="650" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">атрибутов</text>
+  <text x="380" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">На практике до 3NF — рабочий стандарт большинства OLTP-схем</text>
+</svg>

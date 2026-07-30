@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="t1">
+  <title id="t1">Файлы против базы данных</title>
+  <rect width="760" height="280" fill="#f4f8ff"/>
+  <text x="190" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">Только файлы</text>
+  <text x="570" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">База данных + СУБД</text>
+  <rect x="50" y="60" width="280" height="180" rx="14" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="190" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">data1.csv</text>
+  <text x="190" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">data2.txt</text>
+  <text x="190" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">дубликаты, гонки, хрупкий поиск</text>
+  <text x="190" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">приложение само «управляет»</text>
+  <rect x="430" y="60" width="280" height="180" rx="14" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="570" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1450d1">СУБД</text>
+  <text x="570" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">запросы, целостность,</text>
+  <text x="570" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">много пользователей,</text>
+  <text x="570" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">резервные копии</text>
+</svg>

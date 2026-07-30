@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img">
+  <rect width="760" height="280" fill="#f4f8ff"/>
+  <text x="380" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">WHERE отбирает строки</text>
+  <rect x="40" y="55" width="280" height="180" rx="12" fill="#fff" stroke="#e2e7f0" stroke-width="2"/>
+  <text x="180" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">students (все)</text>
+  <text x="80" y="120" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">1 Anna  group 10</text>
+  <text x="80" y="145" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">2 Levon group 10</text>
+  <text x="80" y="170" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">3 Nare  group 20</text>
+  <text x="80" y="195" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">4 Armen group 20</text>
+  <path d="M340 145 H400" stroke="#1450d1" stroke-width="3"/>
+  <polygon points="400,138 418,145 400,152" fill="#1450d1"/>
+  <text x="370" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1450d1" font-weight="700">WHERE</text>
+  <text x="370" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">group_id = 10</text>
+  <rect x="440" y="55" width="280" height="180" rx="12" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="580" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">результат</text>
+  <text x="480" y="130" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">1 Anna  group 10</text>
+  <text x="480" y="155" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">2 Levon group 10</text>
+  <text x="480" y="195" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">остальные отброшены</text>
+</svg>

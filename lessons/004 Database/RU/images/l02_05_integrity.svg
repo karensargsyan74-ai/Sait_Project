@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img">
+  <rect width="760" height="260" fill="#f4f8ff"/>
+  <rect x="40" y="50" width="210" height="160" rx="14" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="145" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">Entity</text>
+  <text x="145" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">строка существует</text>
+  <text x="145" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">PK не NULL</text>
+  <text x="145" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">PK уникален</text>
+  <rect x="275" y="50" width="210" height="160" rx="14" fill="#fff" stroke="#2f6fed" stroke-width="2"/>
+  <text x="380" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">Referential</text>
+  <text x="380" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">FK указывает</text>
+  <text x="380" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">на существующий PK</text>
+  <text x="380" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">или NULL (если можно)</text>
+  <rect x="510" y="50" width="210" height="160" rx="14" fill="#1450d1"/>
+  <text x="615" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Domain</text>
+  <text x="615" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">типы и CHECK</text>
+  <text x="615" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">age &gt;= 0</text>
+  <text x="615" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">email UNIQUE</text>
+</svg>

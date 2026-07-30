@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Fundamentals — Lesson 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 4: Базы данных</h1>
+      <h2>Основы баз данных<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Database Fundamentals</span></h2>
+
+<p>После Java, алгоритмов и клиент–серверной модели следующий большой кирпич любой системы — <strong>данные</strong>. Сервер без надёжного хранилища — как банк без сейфа: логику можно написать, но деньги (и заказы, и профили) негде безопасно держать.</p>
+<p>Этот урок — <strong>фундамент</strong>: зачем вообще нужны базы данных, чем они отличаются от файлов, что такое СУБД, как выглядит идея таблицы и CRUD, где здесь Java. SQL, нормализация, транзакции и индексы — в следующих уроках модуля; здесь мы строим картину целиком, как в учебной книге, а не краткий обзор.</p>
+
+<figure class="figure">
+  <img src="images/m4_l01_database_overview.png" alt="Несколько приложений работают с общей базой данных">
+  <figcaption>Рис. 1. Идея: много программ-клиентов обращаются к общему хранилищу данных через СУБД.</figcaption>
+</figure>
+
+<hr />
+
+<h3>1.1. Зачем базы данных, если есть файлы</h3>
+<p>Самый простой способ сохранить данные — записать их в файл: <code>users.txt</code>, <code>orders.csv</code>, JSON на диске. Для домашней утилиты этого часто достаточно.</p>
+<p>Но представьте интернет-магазин или банк:</p>
+<ul>
+<li>одновременно пишут и читают <strong>тысячи</strong> пользователей;</li>
+<li>нужно быстро найти «все заказы клиента №42 за март»;</li>
+<li>нельзя дважды списать одну и ту же оплату из‑за сбоя;</li>
+<li>данные должны переживать перезапуск сервера и ошибку диска;</li>
+<li>права доступа: кассир видит не то же, что администратор.</li>
+</ul>
+<p>Самописная «файловая БД» быстро превращается в хаос: дубликаты, гонки при параллельной записи, медленный поиск перебором, нет единого языка запросов, сложно делать резервные копии «на лету».</p>
+
+<figure class="figure">
+  <img src="images/l01_01_files_vs_db.svg" alt="Сравнение хранения в файлах и через СУБД">
+  <figcaption>Рис. 2. Файлы перекладывают всю сложность на приложение. СУБД берёт на себя поиск, целостность, многопользовательский доступ и многое другое.</figcaption>
+</figure>
+
+<p><strong>База данных</strong> — организованное хранилище данных плюс правила работы с ними. На практике почти всегда рядом стоит программа-посредник — <strong>СУБД</strong>.</p>
+<hr />
+
+<h3>1.2. Данные, информация, база данных, СУБД</h3>
+<p>Разделим термины, которые новички часто смешивают:</p>
+<ul>
+<li><strong>Данные (data)</strong> — сырые факты: числа, строки, даты («Анна», <code>20</code>, <code>2026-03-01</code>).</li>
+<li><strong>Информация</strong> — данные в контексте, полезные для решения («Анне 20 лет, она из Еревана»).</li>
+<li><strong>База данных (database, БД)</strong> — набор связанных данных, организованных так, чтобы ими можно было эффективно пользоваться.</li>
+<li><strong>СУБД (DBMS — Database Management System)</strong> — программная система, которая создаёт, хранит, защищает БД и выполняет запросы: PostgreSQL, MySQL, SQL Server, Oracle, SQLite и др.</li>
+</ul>
+<p>Говоря «подключились к PostgreSQL», обычно имеют в виду: подключились к <strong>СУБД</strong>, а внутри неё работают с конкретной <strong>базой</strong> (например <code>shop</code>) и её объектами (таблицами).</p>
+<hr />
+
+<h3>1.3. Кто с кем говорит: приложение → СУБД → диск</h3>
+<figure class="figure">
+  <img src="images/l01_02_app_dbms.svg" alt="Приложение обращается к СУБД, СУБД — к файлам на диске">
+  <figcaption>Рис. 3. Ваш Java-код почти никогда не пишет «байты таблицы» напрямую. Он отправляет команды СУБД.</figcaption>
+</figure>
+
+<p>Это ровно модель из модуля 3: <strong>ваше приложение — клиент</strong>, <strong>СУБД — сервер</strong> (часто на отдельной машине, порт вроде 5432 у PostgreSQL). СУБД сама решает, как разложить данные по файлам на диске, как кэшировать страницы в RAM, как не дать двум транзакциям испортить друг друга.</p>
+<p>Отсюда важный вывод для Java-разработчика: вы учитесь мыслить запросами и моделями данных, а не «открыть FileWriter и дописать строку».</p>
+<hr />
+
+<h3>1.4. Модели данных: краткий горизонт</h3>
+<p>Исторически данные описывали по-разному: иерархические и сетевые модели, затем победила <strong>реляционная</strong> (таблицы и связи) — ей посвящён следующий урок. Позже широко разошлись <strong>документо-ориентированные</strong>, <strong>ключ–значение</strong>, <strong>колоночные</strong>, графовые СУБД (обзор NoSQL — отдельный урок модуля).</p>
+<p>На старте достаточно знать:</p>
+<ul>
+<li>большая часть бизнес-систем, которые вы встретите как Java-разработчик, опирается на <strong>реляционные</strong> СУБД и язык <strong>SQL</strong>;</li>
+<li>«одна модель на все случаи» не существует — выбор зависит от нагрузки, структуры данных и команды.</li>
+</ul>
+<p>В этом уроке мы опираемся на интуицию <strong>таблицы</strong> — она пригодится сразу и в реляционном мире.</p>
+<hr />
+
+<h3>1.5. Таблица: строки и столбцы (идея)</h3>
+<figure class="figure">
+  <img src="images/l01_03_table.svg" alt="Пример таблицы students со столбцами и строками">
+  <figcaption>Рис. 4. Таблица похожа на аккуратный Excel: столбцы задают структуру, строки — конкретные факты.</figcaption>
+</figure>
+
+<p><strong>Столбец (column / поле)</strong> — характеристика: имя, возраст, город. У столбца обычно есть тип (целое, строка, дата) — подробнее в реляционном уроке.</p>
+<p><strong>Строка (row / запись / кортеж)</strong> — один объект предметной области: один студент, один заказ, один товар.</p>
+<p><strong>Таблица (table / отношение)</strong> — набор строк одной структуры.</p>
+<p>Пока не углубляемся в ключи, внешние ключи и нормализацию — это уроки 2 и 4. Здесь важно увидеть: БД хранит не «простыню текста», а <strong>структурированные</strong> наборы записей, по которым можно искать и связывать данные.</p>
+<hr />
+
+<h3>1.6. CRUD — четыре базовых действия</h3>
+<figure class="figure">
+  <img src="images/l01_04_crud.svg" alt="Create Read Update Delete">
+  <figcaption>Рис. 5. Почти любой экран приложения сводится к комбинации этих четырёх операций над данными.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Операция</th><th>Смысл</th><th>Пример в жизни</th><th>Позже в SQL (намёк)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Create</strong></td><td>Добавить новую запись</td><td>Регистрация пользователя</td><td><code>INSERT</code></td></tr>
+<tr><td><strong>Read</strong></td><td>Прочитать / найти</td><td>Список заказов</td><td><code>SELECT</code></td></tr>
+<tr><td><strong>Update</strong></td><td>Изменить существующую</td><td>Смена адреса доставки</td><td><code>UPDATE</code></td></tr>
+<tr><td><strong>Delete</strong></td><td>Удалить</td><td>Удаление черновика</td><td><code>DELETE</code></td></tr>
+</tbody>
+</table>
+<p>В REST API из модуля 3 те же идеи отражаются в HTTP-методах (<code>POST</code>/<code>GET</code>/<code>PUT</code>/<code>DELETE</code>), но <strong>источник истины</strong> для бизнес-данных почти всегда — база, а не память процесса сервера.</p>
+<hr />
+
+<h3>1.7. Что даёт хорошая СУБД (свойства, которые важны сразу)</h3>
+<p>Даже не зная SQL наизусть, полезно понимать, за что вы «платите» выбором СУБД:</p>
+<ol>
+<li><strong>Независимость данных.</strong> Приложение описывает <em>что</em> нужно («студенты старше 18»), а не <em>как</em> байты лежат на диске. Схему и физическое хранение можно улучшать, не переписывая весь Java-код.</li>
+<li><strong>Целостность.</strong> Правила вроде «возраст не отрицательный», «заказ ссылается на существующего клиента» можно закрепить в БД — не только в UI.</li>
+<li><strong>Совместный доступ.</strong> Много клиентов одновременно; СУБД координирует чтение/запись (глубже — урок про транзакции).</li>
+<li><strong>Безопасность.</strong> Учётные записи СУБД, права на таблицы, аудит.</li>
+<li><strong>Надёжность и восстановление.</strong> Журналы, бэкапы, точка восстановления после сбоя.</li>
+<li><strong>Производительность поиска.</strong> Индексы и планировщик запросов (урок про indexes) — чтобы не сканировать миллионы строк впустую.</li>
+</ol>
+<hr />
+
+<h3>1.8. Схема, экземпляр, метаданные (коротко, но точно)</h3>
+<ul>
+<li><strong>Схема (schema)</strong> — описание структуры: какие таблицы, какие столбцы, какие типы и ограничения. Это «чертёж».</li>
+<li><strong>Экземпляр / данные</strong> — фактическое содержимое на сейчас: конкретные строки.</li>
+<li><strong>Метаданные</strong> — «данные о данных»: словарь схемы, который СУБД хранит о самой себе.</li>
+</ul>
+<p>Аналогия: схема — бланк анкеты; строки — заполненные анкеты; метаданные — инструкция «поле возраст — целое число».</p>
+<hr />
+
+<h3>1.9. Где здесь Java-разработчик</h3>
+<figure class="figure">
+  <img src="images/l01_05_java_jdbc.svg" alt="Java-приложение отправляет запрос в СУБД и получает результат">
+  <figcaption>Рис. 6. С точки зрения СУБД ваше приложение — клиент (как браузер для веб-сервера).</figcaption>
+</figure>
+
+<p>Типичный путь в Java-мире:</p>
+<ol>
+<li>Подключить <strong>драйвер</strong> СУБД (например PostgreSQL JDBC Driver).</li>
+<li>Открыть соединение (URL вроде <code>jdbc:postgresql://host:5432/dbname</code>).</li>
+<li>Выполнить SQL (или использовать ORM вроде JPA/Hibernate — поверх тех же идей).</li>
+<li>Прочитать результат в объекты Java.</li>
+<li>Закрыть ресурсы (try-with-resources — из модуля 1 про исключения).</li>
+</ol>
+<p>Стандартный API для этого — <strong>JDBC</strong> (<code>Connection</code>, <code>PreparedStatement</code>, <code>ResultSet</code>). Подробный SQL — урок 3; здесь важно закрепить роль: <em>Java говорит с СУБД запросами, СУБД хранит и ищет данные</em>.</p>
+<p>Мини-иллюстрация идеи (без деталей драйвера):</p>
+<pre><code class="language-java">// Идея, не полный рабочий пример подключения:
+// Connection conn = DriverManager.getConnection(url, user, password);
+// PreparedStatement ps = conn.prepareStatement("SELECT name FROM students WHERE id = ?");
+// ps.setInt(1, 1);
+// ResultSet rs = ps.executeQuery();
+</code></pre>
+<hr />
+
+<h3>1.10. Когда база нужна — и когда ещё нет</h3>
+<p><strong>БД обычно нужна, если:</strong> данные разделяются между пользователями/сервисами, важны целостность и поиск, объём растёт, нужен бэкап и аудит.</p>
+<p><strong>Иногда достаточно файла/конфига:</strong> крошечная утилита, редкие чтения, нет конкурентной записи, данные по сути «настройки».</p>
+<p>Ошибка новичка — тащить SQLite/PostgreSQL в каждый Hello World; другая ошибка — хранить заказы интернет-магазина в CSV «пока временное».</p>
+<hr />
+
+<h3>1.11. Углублённый уровень: для Middle/Senior разработчиков</h3>
+<p><strong>1. ACID как обещание (намёк).</strong> Классические реляционные СУБД стремятся к свойствам транзакций Atomicity, Consistency, Isolation, Durability. Полный разбор — урок Transactions; уже сейчас понимайте: «записал» ≠ «дописал в файл без гарантий».</p>
+<p><strong>2. OLTP vs OLAP.</strong> OLTP — много коротких операций «сейчас» (заказ, платёж). OLAP — аналитика по большим объёмам (отчёты за год). Часто разные системы/схемы; путать их в одной тяжёлой таблице — источник боли.</p>
+<p><strong>3. Logical vs physical.</strong> Логическая модель (таблицы, смысл) отделена от физического (файлы, страницы, индексы на диске). Хороший проектировщик думает сначала о смысле, потом о железе.</p>
+<p><strong>4. Shared database как интеграция.</strong> Несколько сервисов, пишущих в одни и те же таблицы, — антипаттерн микросервисов: жёсткая связанность. Лучше явные API/события; БД — деталь сервиса.</p>
+<p><strong>5. CAP / распределённость (горизонт).</strong> В распределённых хранилищах приходится выбирать компромиссы между согласованностью и доступностью при разрывах сети. Для старта хватит осознания: «одна PostgreSQL на одном узле» и «кластер Cassandra» — разные миры.</p>
+<p><strong>6. Миграции схемы.</strong> Схема эволюционирует вместе с кодом (Flyway/Liquibase). Прод без миграций = ручной хаос на сервере.</p>
+<hr />
+
+<h3>1.12. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Database (БД)</td><td>Организованный набор связанных данных</td></tr>
+<tr><td>DBMS / СУБД</td><td>Система управления базами данных</td></tr>
+<tr><td>Table / Row / Column</td><td>Таблица / строка / столбец</td></tr>
+<tr><td>CRUD</td><td>Create, Read, Update, Delete</td></tr>
+<tr><td>Schema</td><td>Описание структуры БД</td></tr>
+<tr><td>Metadata</td><td>Данные о структуре и объектах БД</td></tr>
+<tr><td>Integrity</td><td>Согласованность и корректность данных по правилам</td></tr>
+<tr><td>JDBC</td><td>Java API для работы с СУБД</td></tr>
+<tr><td>OLTP / OLAP</td><td>Операционная нагрузка / аналитическая</td></tr>
+<tr><td>ACID</td><td>Свойства надёжных транзакций (разбор позже)</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>1.13. Краткое резюме</h3>
+<ul>
+<li>Файлы просты, но плохо масштабируются для многопользовательских бизнес-данных.</li>
+<li>БД — организованные данные; СУБД — программа, которая ими управляет.</li>
+<li>Приложение (часто Java) — клиент СУБД; СУБД хранит данные на диске и отвечает на запросы.</li>
+<li>Таблица = структура (столбцы) + факты (строки); CRUD — базовые операции.</li>
+<li>СУБД даёт целостность, совместный доступ, безопасность, восстановление, эффективный поиск.</li>
+<li>Java работает через JDBC/ORM; SQL и проектирование — следующие уроки модуля.</li>
+<li>На продвинутом уровне: ACID, OLTP/OLAP, границы сервисов, миграции схемы.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Relational Database Concepts</strong> — реляционная модель: отношения, ключи, связи, целостность и почему таблицы «связывают», а не копируют данные бездумно.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

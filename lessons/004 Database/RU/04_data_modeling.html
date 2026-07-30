@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Modeling — Lesson 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#0e2a63;
+    --blue-700:#1450d1;
+    --blue-500:#2f6fed;
+    --blue-100:#e8f0fe;
+    --blue-50:#f4f8ff;
+    --ink:#182233;
+    --ink-soft:#4b5768;
+    --line:#e2e7f0;
+    --code-bg:#0f1b33;
+    --code-text:#dbe7ff;
+    --paper:#ffffff;
+    --page-bg:#eef2f9;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:820px;
+    margin:0 auto;
+    padding:56px 24px 120px;
+  }
+
+  .lesson-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:56px 64px;
+    box-shadow:0 1px 2px rgba(20,40,90,.04), 0 12px 40px -18px rgba(20,40,90,.18);
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--blue-700);
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+
+  h2{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:700;
+    line-height:1.25;
+    color:var(--ink);
+    margin:0 0 36px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+
+  h3{
+    font-family:'Source Serif 4',serif;
+    font-size:22px;
+    font-weight:600;
+    color:var(--ink);
+    margin:48px 0 16px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h3::before{
+    content:"";
+    width:4px;height:20px;
+    background:var(--blue-500);
+    border-radius:2px;
+    display:inline-block;
+    transform:translateY(3px);
+  }
+
+  p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin:0 0 16px;
+  }
+
+  strong{color:var(--blue-900); font-weight:600;}
+
+  ul,ol{
+    margin:0 0 20px;
+    padding-left:22px;
+  }
+  li{
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    background:var(--blue-50);
+    color:var(--blue-900);
+    padding:2px 6px;
+    border-radius:5px;
+    border:1px solid var(--blue-100);
+  }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    padding:22px 24px;
+    border-radius:12px;
+    overflow-x:auto;
+    margin:0 0 24px;
+    box-shadow:0 8px 24px -12px rgba(15,27,51,.5);
+  }
+  pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    padding:0;
+    font-size:13.5px;
+    line-height:1.7;
+  }
+
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:44px 0;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 28px;
+    font-size:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  thead tr{
+    background:var(--blue-700);
+  }
+  th{
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    padding:12px 16px;
+  }
+  td{
+    padding:12px 16px;
+    border-top:1px solid var(--line);
+  }
+  tbody tr:nth-child(even){
+    background:var(--blue-50);
+  }
+  td code, th code{
+    font-size:13px;
+  }
+
+  .next-topic{
+    margin-top:52px;
+    padding:20px 24px;
+    background:var(--blue-50);
+    border:1px dashed var(--blue-500);
+    border-radius:12px;
+    font-size:15px;
+    color:var(--blue-900);
+  }
+  .next-topic em{ font-style:normal; }
+  .next-topic strong{ color:var(--blue-700); }
+
+  @media (max-width:680px){
+    .lesson-card{padding:32px 22px;}
+    h2{font-size:26px;}
+  }
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#1a73e8;color:#fff;padding:12px 20px;box-shadow:0 2px 6px rgba(0,0,0,0.12);margin-bottom:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+  .icon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1a73e8;border-radius:8px;font-size:18px}
+  .menu{display:flex;gap:18px;align-items:center}
+  .menu-item{color:#fff;text-decoration:none;cursor:pointer}
+  .menu-item.active{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .menu-item.soon{opacity:.55;cursor:default;pointer-events:none}
+  .lang-switcher{display:flex;gap:8px}
+  .lang-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+  .lang-button.active{background:#fff;color:#1a73e8;border-color:#fff}
+
+  .figure{
+    margin:12px 0 28px;
+  }
+  .figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+  }
+  .figure figcaption{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.45;
+  }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="logo" href="../../../index.html?lang=RU" aria-label="На главную">
+      <div class="icon">J</div>
+      <div>
+        <div>Уроки Java</div>
+        <div style="font-size:13px;opacity:.9">Обучающий сайт</div>
+      </div>
+    </a>
+
+    <div class="menu">
+      <a class="menu-item active" href="../../../index.html?lang=RU">Уроки и задания</a>
+      <a class="menu-item soon" href="#" title="Скоро">Тесты</a>
+    </div>
+
+    <div class="lang-switcher">
+      <button type="button" class="lang-button" data-lang="EN">EN</button>
+      <button type="button" class="lang-button active" data-lang="RU">RU</button>
+      <button type="button" class="lang-button" data-lang="AM">AM</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="lesson-card">
+
+      <h1>Модуль 4: Базы данных</h1>
+      <h2>Моделирование данных<br><span style="font-size:20px; font-weight:400; color:var(--ink-soft);">Data Modeling</span></h2>
+
+<p>Вы уже знаете реляционную модель и умеете писать SQL. Но откуда берутся «правильные» таблицы? Их не диктует СУБД — их <strong>проектируют</strong>. Моделирование данных — это перевод предметной области (студенты, заказы, счета) в сущности, связи и схему, которая выдержит рост, изменения и чужой код через год.</p>
+<p>Цель урока — пройти путь от требований к нормализованной схеме: ER, аномалии «широкой» таблицы, 1NF–3NF, таблица-связка для M:N и практический процесс проектирования. Индексы и физическая оптимизация — позже; здесь важна <em>логическая</em> правильность.</p>
+<hr />
+
+<h3>4.1. Зачем моделировать, а не «сразу CREATE TABLE»</h3>
+<p>Схема — контракт между данными и всеми клиентами (Java-сервис, отчёты, админка). Плохая схема даёт:</p>
+<ul>
+<li>дубли и рассинхрон («телефон преподавателя» в десяти местах);</li>
+<li>хрупкие запросы и баги при UPDATE;</li>
+<li>невозможность выразить новый сценарий без костылей;</li>
+<li>дорогие миграции, когда прод уже полный данных.</li>
+</ul>
+<p>Хорошая модель не обязана быть «идеальной теорией навсегда» — она должна честно отражать правила бизнеса и допускать эволюцию.</p>
+<hr />
+
+<h3>4.2. Три уровня: концептуальный → логический → физический</h3>
+<figure class="figure">
+  <img src="images/l04_01_levels.svg" alt="Уровни моделирования данных">
+  <figcaption>Рис. 1. Сначала смысл предметной области, затем таблицы и ключи, затем нюансы конкретной СУБД.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr><th>Уровень</th><th>Вопрос</th><th>Артефакт</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Концептуальный</strong></td><td>Что существует в мире задачи?</td><td>Сущности, связи, словарь терминов</td></tr>
+<tr><td><strong>Логический</strong></td><td>Как это представлено реляционно?</td><td>Таблицы, PK/FK, нормализация, ограничения</td></tr>
+<tr><td><strong>Физический</strong></td><td>Как это живёт в этой СУБД?</td><td>Типы, индексы, партиции, настройки хранения</td></tr>
+</tbody>
+</table>
+<p>Новичок часто прыгает сразу в физику («какой VARCHAR?»). Сначала убедитесь, что сущности и связи верны — иначе идеальный индекс на кривой схеме не спасёт.</p>
+<hr />
+
+<h3>4.3. ER: сущности, атрибуты, связи</h3>
+<figure class="figure">
+  <img src="images/l04_02_er.svg" alt="Фрагмент ER-диаграммы">
+  <figcaption>Рис. 2. Сущность — прямоугольник; связь — линия с кардинальностью; M:N потребует отдельной таблицы на логическом уровне.</figcaption>
+</figure>
+
+<p><strong>Сущность (entity)</strong> — объект предметной области, о котором хранят данные: Student, Group, Course, Order.</p>
+<p><strong>Атрибут</strong> — свойство сущности: name, email, title. Отделяйте атрибуты от «чужих» сущностей: телефон преподавателя — атрибут Teacher, а не Course (если преподаватель может вести много курсов).</p>
+<p><strong>Связь (relationship)</strong> — осмысленное отношение: «студент учится в группе», «студент записан на курс». Кардинальность (1:1, 1:N, M:N) вы уже знаете из урока 2 — при моделировании она становится решением о том, <em>где</em> будет FK и нужна ли связка.</p>
+<p><strong>Слабая сущность</strong> — не имеет смысла без родителя (например, «позиция заказа» без заказа). Часто её PK включает FK родителя.</p>
+<hr />
+
+<h3>4.4. Аномалии: почему «одна большая таблица» ломается</h3>
+<figure class="figure">
+  <img src="images/l04_03_anomalies.svg" alt="Аномалии обновления вставки удаления">
+  <figcaption>Рис. 3. Классические аномалии на денормализованной «простыне».</figcaption>
+</figure>
+
+<ul>
+<li><strong>Аномалия обновления:</strong> одно и то же факт (телефон) повторяется; обновили не везде — данные противоречивы.</li>
+<li><strong>Аномалия вставки:</strong> нельзя сохранить курс/преподавателя, пока нет «подходящей» строки студента.</li>
+<li><strong>Аномалия удаления:</strong> удаляя последнюю запись со студентом, случайно теряете единственное упоминание курса.</li>
+</ul>
+<p>Нормализация — систематический способ убрать эти аномалии, разнеся факты по таблицам так, чтобы каждый факт хранился один раз.</p>
+<hr />
+
+<h3>4.5. Нормальные формы: 1NF, 2NF, 3NF</h3>
+<figure class="figure">
+  <img src="images/l04_04_normalization.svg" alt="1NF 2NF 3NF">
+  <figcaption>Рис. 4. Практический минимум для OLTP — довести схему до третьей нормальной формы.</figcaption>
+</figure>
+
+<p><strong>1NF (первая нормальная форма).</strong> В ячейке — одно атомарное значение. Не храните <code>courses = "SQL, OOP, Java"</code> и не делайте столбцы <code>course1, course2, course3</code>. Повторяющиеся группы → отдельные строки / таблицы.</p>
+<p><strong>2NF.</strong> Таблица уже в 1NF, и нет атрибутов, зависящих только от <em>части</em> составного ключа. Пример: в <code>(student_id, course_id, student_name, grade)</code> имя зависит только от студента — его надо вынести в <code>students</code>.</p>
+<p><strong>3NF.</strong> Нет транзитивных зависимостей между неключевыми атрибутами. Пример: <code>student_id → group_id → group_title</code> — название группы хранят в <code>groups</code>, а не копируют в каждую строку студента.</p>
+<p><strong>BCNF</strong> и более высокие формы — уточнения для особых ключей; в большинстве бизнес-систем достаточно дисциплины 3NF + здравый смысл предметной области.</p>
+<hr />
+
+<h3>4.6. Как «разложить» M:N</h3>
+<figure class="figure">
+  <img src="images/l04_05_junction.svg" alt="Таблица-связка enrollments">
+  <figcaption>Рис. 5. Многие-ко-многим всегда дают третью таблицу; атрибуты самой связи живут в ней.</figcaption>
+</figure>
+
+<pre><code>students(student_id PK, name, …)
+courses(course_id PK, title, …)
+enrollments(
+  student_id FK → students,
+  course_id  FK → courses,
+  enrolled_at,
+  PRIMARY KEY (student_id, course_id)
+)</code></pre>
+<p>Если у записи на курс есть собственные поля (дата, статус, итоговая оценка) — они <em>принадлежат связи</em>, а не «пришиваются» к студенту или курсу. Иногда связке дают суррогатный <code>enrollment_id</code> — удобно, если на неё ссылаются другие таблицы (платежи, посещаемость).</p>
+<hr />
+
+<h3>4.7. Практический процесс проектирования</h3>
+<figure class="figure">
+  <img src="images/l04_06_process.svg" alt="Процесс проектирования схемы">
+  <figcaption>Рис. 6. Итеративный цикл: требования → сущности → ключи/нормализация → DDL → проверка запросами.</figcaption>
+</figure>
+
+<ol>
+<li><strong>Соберите сценарии:</strong> «записать студента на курс», «посчитать средний балл», «сменить группу». Модель должна отвечать на эти вопросы без трюков.</li>
+<li><strong>Выпишите существительные</strong> из требований — кандидаты в сущности; глаголы — кандидаты в связи.</li>
+<li><strong>Для каждой сущности</strong> определите идентификатор и атрибуты; уберите то, что относится к другой сущности.</li>
+<li><strong>Проставьте кардинальности</strong> и решите, где FK / нужна ли связка.</li>
+<li><strong>Проверьте аномалии</strong> мысленно: «поменяли название группы — сколько мест править?»</li>
+<li><strong>Напишите DDL/миграцию</strong> и прогоните типовые SELECT/INSERT из сценариев.</li>
+</ol>
+<hr />
+
+<h3>4.8. Частые ловушки проектирования</h3>
+<ul>
+<li><strong>Список в ячейке</strong> (<code>tags</code> через запятую) — почти всегда ошибка для данных, по которым ищут и считают.</li>
+<li><strong>Универсальная таблица</strong> <code>entities(id, type, json)</code> без нужды — гибко на старте, боль для целостности и отчётов.</li>
+<li><strong>«Умный» натуральный ключ</strong> вроде кода, который кодирует регион и год — ломается при смене правил нумерации.</li>
+<li><strong>Смешение фактов разных уровней</strong> (заказ + текущий курс валюты + ФИО менеджера) в одной строке без ссылок.</li>
+<li><strong>Игнор истории:</strong> иногда бизнес спрашивает «как было на дату» — тогда одной «текущей» строки мало (см. углублённый блок).</li>
+</ul>
+<hr />
+
+<h3>4.9. Связь с Java и JPA</h3>
+<p>Логическая модель почти один-в-один ложится на домен:</p>
+<ul>
+<li>сущность → класс / <code>@Entity</code>;</li>
+<li>1:N → <code>@ManyToOne</code> / <code>@OneToMany</code>;</li>
+<li>M:N → <code>@ManyToMany</code> или явная сущность-связка, если у связи есть поля;</li>
+<li>ограничения UNIQUE/NOT NULL → валидация + ограничения в БД (оба слоя полезны).</li>
+</ul>
+<p>ORM не заменяет моделирование: она отображает уже принятые решения. Если в голове M:N, а в БД список id в VARCHAR — Hibernate лишь закрепит антипаттерн.</p>
+<hr />
+
+<h3>4.10. Углублённый уровень: для Middle/Senior</h3>
+<p><strong>1. Осознанная денормализация.</strong> После 3NF иногда дублируют поле ради чтения (снимок названия товара в позиции заказа на момент покупки). Это не «лень», а решение: история важнее live-ссылки. Документируйте источник истины и синхронизацию.</p>
+<p><strong>2. Моделирование наследования.</strong> Joined / Single Table / Table Per Class в JPA — разные компромиссы NULL vs JOIN vs числа таблиц. Выбор зависит от запросов, не от «красоты UML».</p>
+<p><strong>3. Временные данные (SCD).</strong> Slowly Changing Dimensions: хранить историю изменений справочника (тип 2 — новая версия строки с valid_from/to).</p>
+<p><strong>4. Event sourcing / append-only.</strong> Иногда модель — поток событий, а таблицы-проекции строятся отдельно. Это уже архитектурный стиль, не классическая CRUD-схема.</p>
+<p><strong>5. Ограничения как часть модели.</strong> <code>CHECK</code>, исключающие ограничения, частичные UNIQUE («email уникален среди неудалённых») — логика, которую стоит держать ближе к данным.</p>
+<p><strong>6. Эволюция схемы.</strong> Expand/contract миграции, совместимость старых и новых версий приложения, zero-downtime — проектируйте с запасом на изменение, не только на «день запуска».</p>
+<hr />
+
+<h3>4.11. Основные термины этой темы</h3>
+<table>
+<thead>
+<tr><th>Термин</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td>Data modeling</td><td>Проектирование структуры данных под предметную область</td></tr>
+<tr><td>Conceptual / Logical / Physical</td><td>Уровни модели: смысл → отношения → реализация в СУБД</td></tr>
+<tr><td>ER-диаграмма</td><td>Сущности, атрибуты и связи</td></tr>
+<tr><td>Аномалии вставки/обновления/удаления</td><td>Проблемы плохо нормализованной схемы</td></tr>
+<tr><td>1NF / 2NF / 3NF</td><td>Нормальные формы (атомарность → полная зависимость от ключа → нет транзитивностей)</td></tr>
+<tr><td>Functional dependency</td><td>Функциональная зависимость атрибутов</td></tr>
+<tr><td>Junction / bridge table</td><td>Таблица-связка для M:N</td></tr>
+<tr><td>Weak entity</td><td>Сущность, зависящая от родителя</td></tr>
+<tr><td>Denormalization</td><td>Осознанное введение избыточности ради скорости/истории</td></tr>
+<tr><td>Schema migration</td><td>Версионируемое изменение DDL</td></tr>
+</tbody>
+</table>
+<hr />
+
+<h3>4.12. Краткое резюме</h3>
+<ul>
+<li>Моделирование идёт от смысла (концепт) к таблицам (логика) и лишь затем к физике СУБД.</li>
+<li>ER фиксирует сущности и кардинальности; M:N реализуется таблицей-связкой.</li>
+<li>«Широкая» таблица порождает аномалии; нормализация до 3NF убирает лишнюю избыточность.</li>
+<li>Атрибуты связи принадлежат связке; чужие факты не копируют без причины.</li>
+<li>Процесс итеративен: сценарии → модель → DDL → проверка запросами.</li>
+<li>В Java/JPA схема отражается в сущностях и связях; ORM не заменяет проектирование.</li>
+</ul>
+
+      <div class="next-topic">
+        <em>Следующая тема:</em> <strong>Transactions</strong> — атомарность, изоляция, COMMIT/ROLLBACK и то, как несколько операций становятся одной логической единицей работы.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/');
+    const currentLang = pathParts[pathParts.length - 2];
+
+    const ui = {
+      RU: { logoTitle: 'Уроки Java', logoSubtitle: 'Обучающий сайт', menu: ['Уроки и задания', 'Тесты'], testsSoon: 'Скоро' },
+      EN: { logoTitle: 'Java Lessons', logoSubtitle: 'Learning site', menu: ['Lessons & Tasks', 'Tests'], testsSoon: 'Coming soon' },
+      AM: { logoTitle: 'Java Դաս', logoSubtitle: 'Ուսուցողական կայք', menu: ['Դասեր և առաջադրանքներ', 'Թեստեր'], testsSoon: 'Շուտով' }
+    };
+
+    const dict = ui[currentLang] || ui.RU;
+    const logoTitle = document.querySelector('.logo > div > div:first-child');
+    const logoSubtitle = document.querySelector('.logo > div > div:last-child');
+    const menuEls = document.querySelectorAll('.menu-item');
+
+    if (logoTitle) logoTitle.textContent = dict.logoTitle;
+    if (logoSubtitle) logoSubtitle.textContent = dict.logoSubtitle;
+    menuEls.forEach((m, i) => {
+      if (dict.menu && dict.menu[i]) m.textContent = dict.menu[i];
+      m.classList.toggle('active', i === 0);
+      m.classList.toggle('soon', i === 1);
+      if (i === 1) m.title = dict.testsSoon || '';
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        const currentFile = pathParts[pathParts.length - 1];
+        const baseName = currentFile.replace(/(_EN|_AM)?\.html$/i, '');
+        const targetFile = targetLang === 'RU' ? `${baseName}.html` : `${baseName}_${targetLang}.html`;
+        const newPath = pathParts.slice(0, -2).concat(targetLang, targetFile).join('/');
+        window.location.href = newPath;
+      });
+    });
+
+    document.querySelectorAll('.lang-button').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  </script>
+
+</body>
+</html>

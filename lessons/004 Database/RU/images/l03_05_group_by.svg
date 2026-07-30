@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">GROUP BY: строки → группы → агрегаты</text>
+  <rect x="40" y="55" width="200" height="200" rx="12" fill="#fff" stroke="#e2e7f0" stroke-width="2"/>
+  <text x="140" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">строки оценок</text>
+  <text x="70" y="120" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">course A · 5</text>
+  <text x="70" y="145" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">course A · 4</text>
+  <text x="70" y="170" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">course B · 3</text>
+  <text x="70" y="195" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">course B · 5</text>
+  <text x="70" y="220" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">course B · 4</text>
+  <path d="M260 155 H310" stroke="#1450d1" stroke-width="3"/>
+  <polygon points="310,148 328,155 310,162" fill="#1450d1"/>
+  <rect x="340" y="70" width="160" height="70" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="420" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">группа A</text>
+  <text x="420" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">5, 4</text>
+  <rect x="340" y="160" width="160" height="70" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="420" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0e2a63">группа B</text>
+  <text x="420" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">3, 5, 4</text>
+  <path d="M520 105 H560" stroke="#1450d1" stroke-width="2"/>
+  <path d="M520 195 H560" stroke="#1450d1" stroke-width="2"/>
+  <rect x="570" y="55" width="160" height="200" rx="12" fill="#0e2a63"/>
+  <text x="650" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">AVG(score)</text>
+  <text x="650" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#dbe7ff">A → 4.5</text>
+  <text x="650" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#dbe7ff">B → 4.0</text>
+  <text x="650" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#fff">одна строка на группу</text>
+</svg>

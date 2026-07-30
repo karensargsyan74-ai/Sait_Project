@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img">
+  <rect width="760" height="300" fill="#f4f8ff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0e2a63">Популярные СУБД (карта ориентиров)</text>
+  <rect x="30" y="55" width="220" height="100" rx="10" fill="#1450d1"/>
+  <text x="140" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">PostgreSQL</text>
+  <text x="140" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">открытая, SQL+</text>
+  <rect x="270" y="55" width="220" height="100" rx="10" fill="#0e2a63"/>
+  <text x="380" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">MySQL / MariaDB</text>
+  <text x="380" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">веб, InnoDB</text>
+  <rect x="510" y="55" width="220" height="100" rx="10" fill="#2f6fed"/>
+  <text x="620" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">SQL Server</text>
+  <text x="620" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#dbe7ff">экосистема MS</text>
+  <rect x="30" y="175" width="220" height="80" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="140" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e2a63">Oracle</text>
+  <text x="140" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">enterprise</text>
+  <rect x="270" y="175" width="220" height="80" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="380" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0e2a63">SQLite</text>
+  <text x="380" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">встроенная</text>
+  <rect x="510" y="175" width="220" height="80" rx="10" fill="#e8f0fe" stroke="#1450d1" stroke-width="2"/>
+  <text x="620" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0e2a63">Managed cloud</text>
+  <text x="620" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#4b5768">RDS, Cloud SQL…</text>
+</svg>

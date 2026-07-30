@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img">
+  <rect width="760" height="320" fill="#f4f8ff"/>
+  <text x="380" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">Одна «широкая» таблица → аномалии</text>
+  <rect x="40" y="50" width="680" height="40" fill="#1450d1"/>
+  <text x="100" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">name</text>
+  <text x="250" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">group</text>
+  <text x="420" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">course</text>
+  <text x="600" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">teacher_phone</text>
+  <rect x="40" y="90" width="680" height="32" fill="#fff" stroke="#e2e7f0"/>
+  <text x="100" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">Anna</text>
+  <text x="250" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">Java-101</text>
+  <text x="420" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">SQL</text>
+  <text x="600" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">111-22</text>
+  <rect x="40" y="122" width="680" height="32" fill="#e8f0fe" stroke="#e2e7f0"/>
+  <text x="100" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">Anna</text>
+  <text x="250" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">Java-101</text>
+  <text x="420" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">OOP</text>
+  <text x="600" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0e2a63">111-22</text>
+  <rect x="40" y="180" width="210" height="100" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="145" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#c0392b">Update</text>
+  <text x="145" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">телефон в 2 местах</text>
+  <text x="145" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">легко забыть одну</text>
+  <rect x="275" y="180" width="210" height="100" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="380" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#c0392b">Insert</text>
+  <text x="380" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">курс без студента?</text>
+  <text x="380" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">некуда писать</text>
+  <rect x="510" y="180" width="210" height="100" rx="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+  <text x="615" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#c0392b">Delete</text>
+  <text x="615" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">удалили последнего</text>
+  <text x="615" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#4b5768">— потеряли курс</text>
+</svg>

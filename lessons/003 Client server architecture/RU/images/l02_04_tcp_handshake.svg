@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="t4">
   <title id="t4">TCP three-way handshake</title>
   <rect width="760" height="260" fill="#f4f8ff"/>
-  <text x="140" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">;85=B</text>
-  <text x="620" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">!5@25@</text>
+  <text x="140" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">Клиент</text>
+  <text x="620" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0e2a63">Сервер</text>
   <line x1="140" y1="55" x2="140" y2="230" stroke="#c5d0e0" stroke-width="2"/>
   <line x1="620" y1="55" x2="620" y2="230" stroke="#c5d0e0" stroke-width="2"/>
-  <defs>
-    <marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1450d1"/></marker>
-  </defs>
+  <defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1450d1"/></marker></defs>
   <line x1="150" y1="90" x2="610" y2="90" stroke="#1450d1" stroke-width="2.5" marker-end="url(#a4)"/>
-  <text x="380" y="78" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">1. SYN  �E>GC A>548=8BLAO�</text>
+  <text x="380" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">1. SYN — «хочу соединиться»</text>
   <line x1="610" y1="140" x2="150" y2="140" stroke="#1450d1" stroke-width="2.5" marker-end="url(#a4)"/>
-  <text x="380" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">2. SYN-ACK  �A>3;0A5=�</text>
+  <text x="380" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">2. SYN-ACK — «согласен»</text>
   <line x1="150" y1="190" x2="610" y2="190" stroke="#1450d1" stroke-width="2.5" marker-end="url(#a4)"/>
-  <text x="380" y="178" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">3. ACK  �>:, :0=0; 3>B>2�</text>
-  <text x="380" y="235" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4b5768">>A;5 @C:>?>60B8O <>6=> =04Q6=> ?5@54020BL 40==K5 (HTTP 8 4@.)</text>
+  <text x="380" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#1450d1">3. ACK — «ок, канал готов»</text>
+  <text x="380" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5768">После рукопожатия можно надёжно передавать данные (HTTP и др.)</text>
 </svg>
